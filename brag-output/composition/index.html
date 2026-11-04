@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+<meta charset="utf-8">
+<title>Jhora Studio launch video</title>
+<!-- The real app stylesheet gives the chart colours (theme variables) to the reveal scene. -->
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  /* Video tokens. Night sky from the app's Night theme: indigo accent, gold Lagna. */
+  :root {
+    --v-bg-1: #0b0e1a;
+    --v-bg-2: #141a33;
+    --v-ink: #eef0f8;
+    --v-muted: #9aa3bd;
+    --v-accent: #a8b3ff;
+    --v-gold: #fbbf24;
+    --v-card: rgba(255, 255, 255, 0.05);
+    --v-line: rgba(168, 179, 255, 0.22);
+  }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--v-bg-1); }
+  body { font-family: "Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: var(--v-ink); }
+  #stage { position: absolute; inset: 0; overflow: hidden;
+    background: radial-gradient(1200px 800px at 50% 40%, var(--v-bg-2), var(--v-bg-1) 70%); }
+  #stars { position: absolute; inset: 0; }
+  .star { position: absolute; border-radius: 50%; background: #dfe4ff; }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+
+  /* Hook */
+  #hook { display: grid; place-content: center; text-align: center; gap: 18px; }
+  #hook .l1 { font-size: 64px; font-weight: 500; color: var(--v-muted); letter-spacing: -0.5px; }
+  #hook .l2 { font-size: 132px; font-weight: 700; letter-spacing: -3px; line-height: 1.05; }
+  #hook .l2 em { font-style: normal; color: var(--v-gold); }
+
+  /* Reveal */
+  #reveal .chart-wrap { position: absolute; left: 230px; top: 250px; width: 580px; height: 580px; }
+  #reveal .chart-wrap svg, #outro .mark svg { width: 100%; height: 100%; overflow: visible; }
+  #reveal .copy { position: absolute; left: 900px; top: 360px; width: 860px; }
+  #reveal h1 { margin: 0; font-size: 136px; font-weight: 700; letter-spacing: -3.5px; line-height: 1; }
+  #reveal .tag { margin-top: 34px; font-size: 44px; line-height: 1.32; color: #c9cee0; font-weight: 400; }
+  #reveal .tag b { color: var(--v-ink); font-weight: 600; }
+
+  /* App window */
+  #captions { position: absolute; left: 0; right: 0; top: 52px; height: 90px; }
+  .cap { position: absolute; left: 0; right: 0; text-align: center; font-size: 54px; font-weight: 600; letter-spacing: -1px; opacity: 0; }
+  .cap span { color: var(--v-accent); }
+  #win { position: absolute; left: 224px; top: 168px; width: 1472px; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08); opacity: 0; background: #1b2030; }
+  #win .bar { height: 40px; display: flex; align-items: center; gap: 9px; padding: 0 18px; background: #1b2030; color: #c3c9da; font-size: 17px; }
+  #win .dot { width: 13px; height: 13px; border-radius: 50%; background: #3a4155; }
+  #win .bar .t { margin-left: 12px; font-weight: 600; }
+  #win .bar .chip { margin-left: auto; padding: 3px 14px; border-radius: 99px; background: rgba(168, 179, 255, 0.16); color: var(--v-accent); font-weight: 600; opacity: 0; }
+  #win .view { width: 1472px; height: 828px; overflow: hidden; position: relative; }
+  #win iframe { border: 0; width: 1600px; height: 900px; transform: scale(0.92); transform-origin: 0 0; display: block; }
+  #cursor { position: absolute; left: 0; top: 0; width: 44px; height: 44px; opacity: 0; filter: drop-shadow(0 4px 8px rgba(0,0,0,.45)); }
+  #ripple { position: absolute; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; border: 4px solid var(--v-accent); opacity: 0; }
+
+  /* Proof */
+  #proof h2 { position: absolute; top: 150px; left: 0; right: 0; text-align: center; margin: 0; font-size: 80px; font-weight: 700; letter-spacing: -2px; }
+  #proof .sub { position: absolute; top: 262px; left: 0; right: 0; text-align: center; font-size: 42px; color: #c9cee0; }
+  #proof .sub b { color: var(--v-gold); font-weight: 600; }
+  #proof .cards { position: absolute; top: 400px; left: 160px; right: 160px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; }
+  .card { background: var(--v-card); border: 1px solid var(--v-line); border-radius: 26px; padding: 46px 40px 44px; opacity: 0; }
+  .card .n { font-size: 128px; font-weight: 700; letter-spacing: -4px; line-height: 1; color: var(--v-accent); font-variant-numeric: tabular-nums; }
+  .card .n small { font-size: 72px; letter-spacing: 0; }
+  .card .k { margin-top: 18px; font-size: 38px; font-weight: 600; line-height: 1.25; }
+  .card .d { margin-top: 8px; font-size: 28px; color: var(--v-muted); }
+  #proof .foot { position: absolute; bottom: 120px; left: 0; right: 0; text-align: center; font-size: 30px; color: var(--v-muted); }
+
+  /* Outro */
+  #outro .mark { position: absolute; left: 50%; top: 150px; width: 260px; height: 260px; margin-left: -130px; }
+  #outro h1 { position: absolute; top: 460px; left: 0; right: 0; text-align: center; margin: 0; font-size: 150px; font-weight: 700; letter-spacing: -4px; line-height: 1; }
+  #outro .l { position: absolute; left: 0; right: 0; text-align: center; font-size: 46px; color: #c9cee0; }
+  #outro .l b { color: var(--v-gold); font-weight: 600; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="stars"></div>
+
+  <section id="hook" class="scene">
+    <div class="l1">Jagannatha Hora's numbers.</div>
+    <div class="l2">Rebuilt from <em>zero.</em></div>
+  </section>
+
+  <section id="reveal" class="scene">
+    <div class="chart-wrap" id="reveal-chart"></div>
+    <div class="copy">
+      <h1>Jhora Studio</h1>
+      <p class="tag">The screens of Jagannatha Hora, easy to read, with <b>its own calculation engine.</b></p>
+    </div>
+  </section>
+
+  <section id="appscene" class="scene">
+    <div id="captions">
+      <div class="cap" id="capA">The <span>Basics</span> tab. JHora's layout, bigger and clearer.</div>
+      <div class="cap" id="capB">Five themes, including <span>high contrast.</span></div>
+      <div class="cap" id="capC">The <span>Dasas</span> tab. Vimsottari periods, to the second.</div>
+    </div>
+    <div id="win">
+      <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t">Jhora Studio</span><span class="chip" id="chip">Daylight</span></div>
+      <div class="view"><iframe id="app" src="app.html" title="Jhora Studio screens"></iframe></div>
+    </div>
+    <div id="ripple"></div>
+    <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2 L4 19 L8.6 14.8 L11.6 21.5 L14.6 20.2 L11.6 13.6 L18 13.6 Z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>
+  </section>
+
+  <section id="proof" class="scene">
+    <h2>Checked against JHora's own output.</h2>
+    <p class="sub"><b>200 hidden hold-out charts.</b> Nobody tunes against them.</p>
+    <div class="cards">
+      <div class="card"><div class="n"><span data-to="100">0</span><small>%</small></div><div class="k">Lagna + 9 planets</div><div class="d">longitude, nakshatra, pada</div></div>
+      <div class="card"><div class="n"><span data-to="100">0</span><small>%</small></div><div class="k">Vimsottari dasas</div><div class="d">maha dasa lords, antardasa dates</div></div>
+      <div class="card"><div class="n"><span data-to="100">0</span><small>%</small></div><div class="k">Panchanga</div><div class="d">tithi, nakshatra, yoga, lunar month</div></div>
+    </div>
+    <p class="foot">Generated test charts only · early preview 0.1.0</p>
+  </section>
+
+  <section id="outro" class="scene">
+    <div class="mark" id="outro-chart"></div>
+    <h1>Jhora Studio</h1>
+    <div class="l" id="o1" style="top: 650px">Free and open source · <b>AGPL-3.0</b></div>
+    <div class="l" id="o2" style="top: 730px">Rust engine · Tauri 2 · Basics and Dasas tabs today</div>
+  </section>
+</div>
+
+<script>
+  // Every frame is a pure function of time t (seconds). The renderer calls seek(t), then takes a picture.
+  const DURATION = 23.2;
+  const $ = (id) => document.getElementById(id);
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  const prog = (t, a, b) => clamp((t - a) / (b - a));
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const lerp = (a, b, k) => a + (b - a) * k;
+  // Opacity of an element that comes in at a (for d seconds) and goes out at o (for od seconds).
+  const inOut = (t, a, d, o, od) => easeOut(prog(t, a, a + d)) * (1 - prog(t, o, o + od));
+  function rise(el, t, a, o, dist = 40, d = 0.55, od = 0.3) {
+    const k = easeOut(prog(t, a, a + d));
+    el.style.opacity = inOut(t, a, d, o, od);
+    el.style.transform = `translateY(${(1 - k) * dist}px)`;
+  }
+
+  // Stars: fixed seed, so every render is the same.
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const stars = [];
+  for (let i = 0; i < 140; i++) {
+    const s = document.createElement("div");
+    s.className = "star";
+    const size = 1 + rnd() * 2.4;
+    Object.assign(s.style, { width: size + "px", height: size + "px" });
+    stars.push({ el: s, x: rnd() * 1920, y: rnd() * 1080, a: 0.15 + rnd() * 0.55, p: rnd() * 6.28, v: 4 + rnd() * 10 });
+    $("stars").append(s);
+  }
+
+  // The views and the pointer targets inside the app (in app pixels, 1600 x 900).
+  const app = $("app");
+  const S = 0.92, WIN_X = 224, WIN_Y = 168 + 40;
+  const targets = {};
+  let chartLabels = [];
+  window.ready = (async () => {
+    await new Promise((r) => (app.contentDocument?.readyState === "complete" ? r() : app.addEventListener("load", r, { once: true })));
+    const svg = await (await fetch("assets/rasi-chart.svg.html")).text();
+    $("reveal-chart").innerHTML = svg;
+    $("outro-chart").innerHTML = svg;
+    for (const host of [$("reveal-chart"), $("outro-chart")]) {
+      host.querySelector(".chart-lines").setAttribute("pathLength", "1");
+      host.querySelector(".chart-frame").setAttribute("pathLength", "1");
+    }
+    chartLabels = [...$("reveal-chart").querySelectorAll("svg > g")];
+    const w = app.contentWindow;
+    w.setState({ view: "basics", theme: "night" });
+    targets.dasasTab = w.rectOf('#main-tabs button[data-tab="dasas"]');
+    w.setState({ view: "dasas", theme: "night" });
+    targets.rah = w.rectOf("#dasa-view .dasa-table tbody tr:nth-child(3) button.link");
+    await document.fonts.ready;
+    await app.contentDocument.fonts.ready;
+  })();
+  const toStage = (p) => ({ x: WIN_X + p.x * S, y: WIN_Y + p.y * S });
+
+  function drawChart(host, t, start, labelsFrom) {
+    const k = easeInOut(prog(t, start, start + 1.1));
+    const frame = host.querySelector(".chart-frame");
+    const lines = host.querySelector(".chart-lines");
+    for (const el of [frame, lines]) {
+      el.style.strokeDasharray = "1";
+      el.style.strokeDashoffset = String(1 - k);
+    }
+    frame.style.fillOpacity = k;
+    host.querySelectorAll("svg > g").forEach((g, i) => {
+      const a = labelsFrom + i * 0.08;
+      g.style.opacity = easeOut(prog(t, a, a + 0.35));
+    });
+  }
+
+  window.seek = function (t) {
+    // Background stars drift slowly and twinkle.
+    for (const s of stars) {
+      s.el.style.opacity = s.a * (0.65 + 0.35 * Math.sin(t * 1.3 + s.p));
+      s.el.style.transform = `translate(${s.x - t * s.v * 0.4}px, ${s.y}px)`;
+    }
+
+    // 1. Hook (0 - 3.0)
+    const hook = $("hook");
+    hook.style.opacity = 1 - prog(t, 2.7, 3.0);
+    rise(hook.querySelector(".l1"), t, 0.1, 99, 30);
+    const l2 = hook.querySelector(".l2");
+    rise(l2, t, 0.65, 99, 50, 0.7);
+    l2.style.letterSpacing = lerp(6, -3, easeOut(prog(t, 0.65, 1.6))) + "px";
+
+    // 2. Reveal (3.0 - 6.8)
+    const reveal = $("reveal");
+    reveal.style.opacity = t < 3.0 ? 0 : 1 - prog(t, 6.45, 6.8);
+    drawChart($("reveal-chart"), t, 3.05, 3.7);
+    const rc = $("reveal-chart");
+    rc.style.transform = `scale(${lerp(0.94, 1, easeOut(prog(t, 3.0, 6.8)))}) rotate(${lerp(-4, 0, easeOut(prog(t, 3.0, 4.6)))}deg)`;
+    rise(reveal.querySelector("h1"), t, 3.35, 99, 50, 0.6);
+    rise(reveal.querySelector(".tag"), t, 3.8, 99, 30, 0.6);
+
+    // 3 + 4. The app (6.8 - 16.0)
+    const scene = $("appscene");
+    scene.style.opacity = t < 6.8 ? 0 : 1 - prog(t, 15.75, 16.05);
+    const win = $("win");
+    const wk = easeOut(prog(t, 6.85, 7.55));
+    win.style.opacity = wk;
+    win.style.transform = `translateY(${(1 - wk) * 70}px) scale(${lerp(0.95, 1, wk)})`;
+    rise($("capA"), t, 7.2, 9.55, 24);
+    rise($("capB"), t, 9.85, 11.85, 24);
+    rise($("capC"), t, 12.1, 99, 24);
+
+    let theme = "daylight", chip = "Daylight";
+    if (t >= 10.15) { theme = "parchment"; chip = "Parchment"; }
+    if (t >= 10.8) { theme = "contrast"; chip = "High contrast"; }
+    if (t >= 11.45) { theme = "night"; chip = "Night"; }
+    $("chip").textContent = chip;
+    $("chip").style.opacity = inOut(t, 9.95, 0.3, 11.95, 0.3);
+    // A short pulse at each theme change.
+    const pulse = [10.15, 10.8, 11.45].reduce((m, c) => Math.max(m, 1 - Math.abs(t - c) / 0.18), 0);
+    $("app").parentElement.style.filter = `brightness(${1 + 0.12 * Math.max(0, pulse)})`;
+
+    let view = "basics";
+    if (t >= 12.75) view = "dasas";
+    if (t >= 14.15) view = "antardasas";
+    const w = app.contentWindow;
+    w.setState({
+      view,
+      theme,
+      rows: (t - 7.45) * 9,
+      hot: view === "antardasas" ? "#dasa-view .dasa-table button, #dasa-view tbody tr:first-child th" : null,
+    });
+
+    // Pointer: to the Dasas tab, click; to the Mars maha dasa, click; then move away from the table.
+    const cursor = $("cursor");
+    const start = { x: 1250, y: 760 };
+    const p1 = toStage(targets.dasasTab), p2 = toStage(targets.rah);
+    let pos = start;
+    if (t < 12.7) pos = { x: lerp(start.x, p1.x, easeInOut(prog(t, 12.05, 12.65))), y: lerp(start.y, p1.y, easeInOut(prog(t, 12.05, 12.65))) };
+    else { const k = easeInOut(prog(t, 13.35, 14.05)); const m = easeInOut(prog(t, 14.4, 15.1)); pos = { x: lerp(p1.x, p2.x, k) + m * 620, y: lerp(p1.y, p2.y, k) + m * 40 }; }
+    const press = [12.72, 14.12].reduce((m, c) => Math.max(m, 1 - Math.abs(t - c) / 0.09), 0);
+    cursor.style.opacity = inOut(t, 11.95, 0.25, 15.4, 0.3);
+    cursor.style.transform = `translate(${pos.x - 6}px, ${pos.y - 4}px) scale(${1 - 0.15 * press})`;
+    const ripple = $("ripple");
+    let rp = -1;
+    for (const c of [12.72, 14.12]) if (t >= c && t < c + 0.45) rp = (t - c) / 0.45;
+    ripple.style.opacity = rp < 0 ? 0 : (1 - rp) * 0.9;
+    ripple.style.left = pos.x + "px";
+    ripple.style.top = pos.y + "px";
+    ripple.style.transform = `scale(${0.4 + rp * 0.9})`;
+
+    // 5. Proof (16.0 - 20.2)
+    const proof = $("proof");
+    proof.style.opacity = t < 16.0 ? 0 : 1 - prog(t, 19.9, 20.2);
+    rise(proof.querySelector("h2"), t, 16.15, 99, 40);
+    rise(proof.querySelector(".sub"), t, 16.5, 99, 26);
+    proof.querySelectorAll(".card").forEach((card, i) => {
+      const a = 16.85 + i * 0.18;
+      rise(card, t, a, 99, 50, 0.6);
+      const n = card.querySelector("[data-to]");
+      n.textContent = Math.round(100 * easeOut(prog(t, a + 0.1, a + 1.0)));
+    });
+    rise(proof.querySelector(".foot"), t, 17.6, 99, 16);
+
+    // 6. Outro (20.2 - end)
+    const outro = $("outro");
+    outro.style.opacity = t < 20.2 ? 0 : 1;
+    drawChart($("outro-chart"), t, 20.25, 20.7);
+    rise(outro.querySelector("h1"), t, 20.4, 99, 50, 0.6);
+    rise($("o1"), t, 20.8, 99, 24);
+    rise($("o2"), t, 21.05, 99, 24);
+  };
+  window.DURATION = DURATION;
+</script>
+</body>
+</html>

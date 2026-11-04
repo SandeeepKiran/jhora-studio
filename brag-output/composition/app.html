@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en" data-theme="daylight" data-text-size="standard">
+<head>
+<meta charset="utf-8">
+<title>Jhora Studio (captured screens)</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  html, body { overflow: hidden; }
+  /* Hide the scroll bars: the video shows a still screen. */
+  * { scrollbar-width: none; }
+  tr.pending { opacity: 0; }
+  .hot { outline: 0.18rem solid var(--accent); outline-offset: 0.1rem; border-radius: 0.3rem; }
+</style>
+</head>
+<body>
+<div id="mount"></div>
+<template id="view-basics">
+<div id="app" class="screen">
+      <header class="topbar">
+        <nav class="tabs" id="main-tabs" aria-label="JHora tabs">
+          <button type="button" aria-disabled="true" title="Not built yet.">Chakras</button>
+          <button type="button" data-tab="basics" aria-current="page">Basics</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Strengths</button>
+          <button type="button" data-tab="dasas" aria-current="false">Dasas</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Transits</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Tajaka</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Tithi Pravesha</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Mundane</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Miscellany</button>
+        </nav>
+        <span class="topbar-actions">
+          <button type="button" class="quiet open-settings">Settings</button>
+          <button type="button" id="back">Open chart…</button>
+        </span>
+      </header>
+      <p id="screen-error" class="error banner" role="alert" hidden=""></p>
+
+      <div class="workspace" id="workspace" data-tab="basics">
+        <section class="charts side" aria-label="Natal charts">
+          <figure class="chart-box">
+            <figcaption><span class="chart-name">Rasi</span> Natal Chart</figcaption>
+            <div id="rasi-chart" class="chart-area"><svg viewBox="-1 -1 102 102" role="img" class="chart" aria-label="Rasi chart. House 1, Leo: As, Ma, Md, Gk. House 2, Virgo: Ju. House 3, Libra: HL. House 4, Scorpio: Ra. House 5, Sagittarius: empty. House 6, Capricorn: empty. House 7, Aquarius: Sa retrograde, BB. House 8, Pisces: GL. House 9, Aries: SL. House 10, Taurus: Mo, Ve, Ke. House 11, Gemini: Su, Me retrograde. House 12, Cancer: empty."><rect x="0" y="0" width="100" height="100" rx="1.2" class="chart-frame"></rect><path d="M0 0 L100 100 M100 0 L0 100 M50 0 L100 50 L50 100 L0 50 Z" class="chart-lines"></path><g><text x="50" y="45" font-size="4.6" class="chart-sign">5</text><text x="50" y="15.110000000000001" font-size="6.20" class="chart-label chart-special">Gk</text><text x="38.40599999999999" y="25" font-size="8.60" class="chart-label chart-lagna">As</text><text x="51.39199999999999" y="25" font-size="8.60" class="chart-label chart-planet">Ma</text><text x="62.98599999999998" y="25" font-size="6.20" class="chart-label chart-special">Md</text></g><g><text x="25" y="20.5" font-size="4.6" class="chart-sign">6</text><text x="25" y="8.333333333333334" font-size="8.60" class="chart-label chart-planet">Ju</text></g><g><text x="20.5" y="25" font-size="4.6" class="chart-sign">7</text><text x="5.577000000000001" y="15.110000000000001" font-size="6.20" class="chart-label chart-special">HL</text></g><g><text x="45" y="50" font-size="4.6" class="chart-sign">8</text><text x="25" y="40.11" font-size="8.60" class="chart-label chart-planet">Ra</text></g><g><text x="20.5" y="75" font-size="4.6" class="chart-sign">9</text></g><g><text x="25" y="79.5" font-size="4.6" class="chart-sign">10</text></g><g><text x="50" y="55" font-size="4.6" class="chart-sign">11</text><text x="44.899" y="75" font-size="8.60" class="chart-label chart-planet">(Sa)</text><text x="61.480999999999995" y="75" font-size="6.20" class="chart-label chart-special">BB</text></g><g><text x="75" y="79.5" font-size="4.6" class="chart-sign">12</text><text x="75" y="91.66666666666667" font-size="6.20" class="chart-label chart-special">GL</text></g><g><text x="79.5" y="75" font-size="4.6" class="chart-sign">1</text><text x="94.423" y="65.11" font-size="6.20" class="chart-label chart-special">SL</text></g><g><text x="55" y="50" font-size="4.6" class="chart-sign">2</text><text x="69.1563" y="41.099000000000004" font-size="7.74" class="chart-label chart-planet">Mo</text><text x="80.8437" y="41.099000000000004" font-size="7.74" class="chart-label chart-planet">Ve</text><text x="75" y="58.900999999999996" font-size="7.74" class="chart-label chart-planet">Ke</text></g><g><text x="79.5" y="25" font-size="4.6" class="chart-sign">3</text><text x="92.0421803" y="18.511171" font-size="5.64" class="chart-label chart-planet">Su</text><text x="92.0421803" y="31.488829" font-size="5.64" class="chart-label chart-planet">(Me)</text></g><g><text x="75" y="20.5" font-size="4.6" class="chart-sign">4</text></g></svg></div>
+          </figure>
+          <figure class="chart-box">
+            <figcaption><span class="chart-name">D-9</span> Natal Chart</figcaption>
+            <div id="navamsa-chart" class="chart-area"><svg viewBox="-1 -1 102 102" role="img" class="chart" aria-label="Navamsa (D-9) chart. House 1, Virgo: As, Ma. House 2, Libra: empty. House 3, Scorpio: Sa retrograde, Ra, Md, GL. House 4, Sagittarius: empty. House 5, Capricorn: HL, BB. House 6, Aquarius: Mo. House 7, Pisces: empty. House 8, Aries: empty. House 9, Taurus: Ju, Ve, Ke, SL. House 10, Gemini: Su, Me retrograde. House 11, Cancer: empty. House 12, Leo: Gk."><rect x="0" y="0" width="100" height="100" rx="1.2" class="chart-frame"></rect><path d="M0 0 L100 100 M100 0 L0 100 M50 0 L100 50 L50 100 L0 50 Z" class="chart-lines"></path><g><text x="50" y="45" font-size="4.6" class="chart-sign">6</text><text x="43.50699999999999" y="25" font-size="8.60" class="chart-label chart-lagna">As</text><text x="56.49299999999999" y="25" font-size="8.60" class="chart-label chart-planet">Ma</text></g><g><text x="25" y="20.5" font-size="4.6" class="chart-sign">7</text></g><g><text x="20.5" y="25" font-size="4.6" class="chart-sign">8</text><text x="4.7134052" y="12.022342" font-size="4.07" class="chart-label chart-special">Md</text><text x="7.9578197" y="18.511171" font-size="5.64" class="chart-label chart-planet">(Sa)</text><text x="7.957819700000002" y="31.488829" font-size="5.64" class="chart-label chart-planet">Ra</text><text x="4.7134052" y="37.977658" font-size="4.07" class="chart-label chart-special">GL</text></g><g><text x="45" y="50" font-size="4.6" class="chart-sign">9</text></g><g><text x="20.5" y="75" font-size="4.6" class="chart-sign">10</text><text x="5.576999999999998" y="65.11" font-size="6.20" class="chart-label chart-special">HL</text><text x="5.576999999999998" y="84.89" font-size="6.20" class="chart-label chart-special">BB</text></g><g><text x="25" y="79.5" font-size="4.6" class="chart-sign">11</text><text x="25" y="91.66666666666667" font-size="8.60" class="chart-label chart-planet">Mo</text></g><g><text x="50" y="55" font-size="4.6" class="chart-sign">12</text></g><g><text x="75" y="79.5" font-size="4.6" class="chart-sign">1</text></g><g><text x="79.5" y="75" font-size="4.6" class="chart-sign">2</text><text x="95.2865948" y="62.022342" font-size="5.64" class="chart-label chart-planet">Ke</text><text x="92.0421803" y="68.511171" font-size="5.64" class="chart-label chart-planet">Ju</text><text x="92.0421803" y="81.488829" font-size="5.64" class="chart-label chart-planet">Ve</text><text x="95.2865948" y="87.977658" font-size="4.07" class="chart-label chart-special">SL</text></g><g><text x="55" y="50" font-size="4.6" class="chart-sign">3</text><text x="75" y="41.099000000000004" font-size="7.74" class="chart-label chart-planet">Su</text><text x="75" y="58.900999999999996" font-size="7.74" class="chart-label chart-planet">(Me)</text></g><g><text x="79.5" y="25" font-size="4.6" class="chart-sign">4</text></g><g><text x="75" y="20.5" font-size="4.6" class="chart-sign">5</text><text x="75" y="8.333333333333334" font-size="6.20" class="chart-label chart-special">Gk</text></g></svg></div>
+          </figure>
+          <p class="chart-notes">Arudha padas (AL, A2 … A12, UL) and Pranapada (PP): not built yet.</p>
+        </section>
+
+        <!-- Basics -->
+        <div class="panel keyinfo" data-panel="basics/keyinfo">
+          <section class="bodies" aria-labelledby="bodies-heading">
+            <h2 id="bodies-heading">Bodies</h2>
+            <p class="legend"><span class="approx-mark">≈</span> The sign, nakshatra, pada and navamsa match JHora. The seconds can differ by up to 0.3″.</p>
+            <div class="table-wrap" tabindex="0" role="region" aria-labelledby="bodies-heading">
+              <table>
+                <caption class="visually-hidden">Bodies: longitude, nakshatra, pada, rasi and navamsa</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Body</th>
+                    <th scope="col" class="num">Longitude</th>
+                    <th scope="col">Nakshatra</th>
+                    <th scope="col">Pada</th>
+                    <th scope="col">Rasi</th>
+                    <th scope="col">Navamsa</th>
+                  </tr>
+                </thead>
+                <tbody id="body-rows"><tr><th scope="row">Lagna</th><td class="num">17 Le 18' 22.29"</td><td>PPha</td><td>2</td><td>Le</td><td>Vi</td></tr><tr><th scope="row">Sun - AK</th><td class="num">28 Ge 56' 13.16"</td><td>Puna</td><td>3</td><td>Ge</td><td>Ge</td></tr><tr><th scope="row">Moon - DK</th><td class="num">5 Ta 08' 22.52"</td><td>Krit</td><td>3</td><td>Ta</td><td>Aq</td></tr><tr><th scope="row">Mars - BK</th><td class="num">19 Le 06' 26.98"</td><td>PPha</td><td>2</td><td>Le</td><td>Vi</td></tr><tr><th scope="row">Mercury (R) - AmK</th><td class="num">28 Ge 44' 10.33"</td><td>Puna</td><td>3</td><td>Ge</td><td>Ge</td></tr><tr><th scope="row">Jupiter - PiK</th><td class="num">13 Vi 44' 23.59"</td><td>Hast</td><td>2</td><td>Vi</td><td>Ta</td></tr><tr><th scope="row">Venus - MK</th><td class="num">16 Ta 14' 36.57"</td><td>Rohi</td><td>2</td><td>Ta</td><td>Ta</td></tr><tr><th scope="row">Saturn (R) - GK</th><td class="num">5 Aq 36' 46.45"</td><td>Dhan</td><td>4</td><td>Aq</td><td>Sc</td></tr><tr><th scope="row">Rahu - PK</th><td class="num">16 Sc 20' 05.52"</td><td>Anu</td><td>4</td><td>Sc</td><td>Sc</td></tr><tr><th scope="row">Ketu</th><td class="num">16 Ta 20' 05.52"</td><td>Rohi</td><td>2</td><td>Ta</td><td>Ta</td></tr><tr><th scope="row">Maandi</th><td class="num">25 Le 10' 38.91"<span class="approx-mark" title="The seconds can differ from JHora by up to 0.3″."> ≈</span></td><td>PPha</td><td>4</td><td>Le</td><td>Sc</td></tr><tr><th scope="row">Gulika</th><td class="num">13 Le 28' 29.44"<span class="approx-mark" title="The seconds can differ from JHora by up to 0.3″."> ≈</span></td><td>PPha</td><td>1</td><td>Le</td><td>Le</td></tr><tr><th scope="row">Bhava Lagna</th><td class="num">20 Le 19' 17.73"<span class="approx-mark" title="The seconds can differ from JHora by up to 0.3″."> ≈</span></td><td>PPha</td><td>3</td><td>Le</td><td>Li</td></tr><tr><th scope="row">Hora Lagna</th><td class="num">11 Li 50' 33.85"<span class="approx-mark" title="The seconds can differ from JHora by up to 0.3″."> ≈</span></td><td>Swat</td><td>2</td><td>Li</td><td>Cp</td></tr><tr><th scope="row">Ghati Lagna</th><td class="num">16 Pi 24' 22.21"<span class="approx-mark" title="The seconds can differ from JHora by up to 0.3″."> ≈</span></td><td>UBha</td><td>4</td><td>Pi</td><td>Sc</td></tr><tr><th scope="row">Vighati Lagna</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Varnada Lagna</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Sree Lagna</th><td class="num">6 Ar 04' 30.42"<span class="approx-mark" title="The seconds can differ from JHora by up to 0.3″."> ≈</span></td><td>Aswi</td><td>2</td><td>Ar</td><td>Ta</td></tr><tr><th scope="row">Pranapada Lagna</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Indu Lagna</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Bhrigu Bindu</th><td class="num">10 Aq 44' 14.02"</td><td>Sata</td><td>2</td><td>Aq</td><td>Cp</td></tr><tr><th scope="row">Dhooma</th><td class="num">12 Sc 16' 13.16"</td><td>Anu</td><td>3</td><td>Sc</td><td>Li</td></tr><tr><th scope="row">Vyatipata</th><td class="num">17 Le 43' 46.84"</td><td>PPha</td><td>2</td><td>Le</td><td>Vi</td></tr><tr><th scope="row">Parivesha</th><td class="num">17 Aq 43' 46.84"</td><td>Sata</td><td>4</td><td>Aq</td><td>Pi</td></tr><tr><th scope="row">Indra Chapa</th><td class="num">12 Ta 16' 13.16"</td><td>Rohi</td><td>1</td><td>Ta</td><td>Ar</td></tr><tr><th scope="row">Upaketu</th><td class="num">28 Ta 56' 13.16"</td><td>Mrig</td><td>2</td><td>Ta</td><td>Vi</td></tr><tr><th scope="row">Kaala</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Mrityu</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Artha Prahara</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Yama Ghantaka</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Prana Sphuta</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Deha Sphuta</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Mrityu Sphuta</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Sookshma TriSphuta</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Tithi Sphuta</th><td class="num">6 Aq 12' 09.36"</td><td>Dhan</td><td>4</td><td>Aq</td><td>Sc</td></tr><tr><th scope="row">Yoga Sphuta (Sun-Moon)</th><td class="num">4 Le 04' 35.69"</td><td>Magh</td><td>2</td><td>Le</td><td>Ta</td></tr><tr><th scope="row">Rahu Tithi Sphuta</th><td class="num">17 Le 23' 52.36"</td><td>PPha</td><td>2</td><td>Le</td><td>Vi</td></tr><tr><th scope="row">Kshetra Sphuta</th><td class="num">7 Pi 59' 13.10"</td><td>UBha</td><td>2</td><td>Pi</td><td>Vi</td></tr><tr><th scope="row">Beeja Sphuta</th><td class="num">28 Cp 55' 13.33"</td><td>Dhan</td><td>2</td><td>Cp</td><td>Vi</td></tr><tr><th scope="row">TriSphuta</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">ChatusSphuta</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">PanchaSphuta</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V2</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V3</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V4</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V5</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V6</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V7</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V8</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V9</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V10</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V11</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V12</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Kunda</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Yoga Sphuta</th><td class="num">7 Sc 24' 35.69"</td><td>Anu</td><td>2</td><td>Sc</td><td>Vi</td></tr><tr><th scope="row">Avayoga Sphuta</th><td class="num">14 Ta 04' 35.69"</td><td>Rohi</td><td>2</td><td>Ta</td><td>Ta</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="natal" tabindex="0" aria-labelledby="natal-heading">
+            <h2 id="natal-heading">Natal Chart</h2>
+            <dl id="natal-fields"><dt>Date:</dt><dd>July 15, 1993</dd><dt>Time:</dt><dd>9:30:45</dd><dt>Time Zone:</dt><dd>5:30:00 (East of GMT)</dd><dt>Place:</dt><dd>77 E 35' 30", 12 N 58' 15"
+TestCityA, TestLand</dd><dt>Altitude:</dt><dd>0.00 meters</dd><dt class="group-start">Lunar Yr-Mo:</dt><dd class="group-start">Sreemukha - Ashadha</dd><dt>Tithi:</dt><dd>Krishna Ekadasi (Ma) (48.31% left)</dd><dt>Vedic Weekday:</dt><dd>Thursday (Ju)</dd><dt>Nakshatra:</dt><dd>Krittika (Su) (36.45% left)</dd><dt>Yoga:</dt><dd>Ganda (Sa) (69.43% left)</dd><dt>Karana:</dt><dd>Balava (Mo) (96.62% left)</dd><dt>Hora Lord:</dt><dd>Venus (5 min sign: not built yet)</dd><dt>Mahakala Hora:</dt><dd>Venus (5 min sign: not built yet)</dd><dt>Kaala Lord:</dt><dd>Venus (Mahakala: not built yet)</dd><dt class="group-start">Sunrise:</dt><dd class="group-start">6:04:40</dd><dt>Sunset:</dt><dd>18:46:22</dd><dt>Janma Ghatis:</dt><dd>8.5869</dd><dt class="group-start">Ayanamsa:</dt><dd class="group-start">23-45-04.05</dd><dt>Sidereal Time:</dt><dd>4:43:13</dd></dl>
+          </section>
+          <section class="bav" tabindex="0" aria-labelledby="bav-heading">
+            <h2 id="bav-heading">D-1 of the Natal Chart</h2>
+            <p class="not-available"><strong>Not built yet.</strong> Bhinna and sarva ashtakavarga.</p>
+          </section>
+        </div>
+        <section tabindex="0" class="panel" data-panel="basics/houses" aria-labelledby="houses-heading" hidden="">
+          <h2 id="houses-heading">Houses</h2>
+          <p class="not-available"><strong>Not built yet.</strong> House cusps and the planets in each house.</p>
+        </section>
+        <section tabindex="0" class="panel" data-panel="basics/amsa" aria-labelledby="amsa-heading" hidden="">
+          <h2 id="amsa-heading">Amsa rulers</h2>
+          <p class="not-available"><strong>Not built yet.</strong> The ruler of each body in the divisional charts.</p>
+        </section>
+        <section tabindex="0" class="panel" data-panel="basics/kp" aria-labelledby="kp-heading" hidden="">
+          <h2 id="kp-heading">KP</h2>
+          <p class="not-available"><strong>Not built yet.</strong> KP nakshatra lords and sub lords.</p>
+        </section>
+
+        <!-- Dasas -->
+        <section tabindex="0" class="panel dasa-panel" data-panel="dasas/nakshatra" aria-label="Nakshatra dasas" hidden="">
+          <div id="dasa-view"><div class="dasa-toolbar"><span class="note">Using true sidereal solar years</span><span class="note">Started from Moon</span></div><h2 class="dasa-title">Vimsottari Dasa:</h2><p class="dasa-subtitle">Maha Dasas:</p><table class="dasa-table"><tbody><tr><th scope="row"><button type="button" class="link">Sun:</button></th><td class="date">1989-09-23</td><td class="time">(7:16:51)</td><td class="dash" aria-hidden="true">-</td><td class="date">1995-09-23</td><td class="time">(20:12:35)</td></tr><tr><th scope="row"><button type="button" class="link">Moon:</button></th><td class="date">1995-09-23</td><td class="time">(20:12:35)</td><td class="dash" aria-hidden="true">-</td><td class="date">2005-09-23</td><td class="time">(9:43:07)</td></tr><tr><th scope="row"><button type="button" class="link">Mars:</button></th><td class="date">2005-09-23</td><td class="time">(9:43:07)</td><td class="dash" aria-hidden="true">-</td><td class="date">2012-09-23</td><td class="time">(4:40:31)</td></tr><tr><th scope="row"><button type="button" class="link">Rah:</button></th><td class="date">2012-09-23</td><td class="time">(4:40:31)</td><td class="dash" aria-hidden="true">-</td><td class="date">2030-09-23</td><td class="time">(19:28:21)</td></tr><tr><th scope="row"><button type="button" class="link">Jup:</button></th><td class="date">2030-09-23</td><td class="time">(19:28:21)</td><td class="dash" aria-hidden="true">-</td><td class="date">2046-09-23</td><td class="time">(21:51:00)</td></tr><tr><th scope="row"><button type="button" class="link">Sat:</button></th><td class="date">2046-09-23</td><td class="time">(21:51:00)</td><td class="dash" aria-hidden="true">-</td><td class="date">2065-09-23</td><td class="time">(18:42:44)</td></tr><tr><th scope="row"><button type="button" class="link">Merc:</button></th><td class="date">2065-09-23</td><td class="time">(18:42:44)</td><td class="dash" aria-hidden="true">-</td><td class="date">2082-09-24</td><td class="time">(3:09:38)</td></tr><tr><th scope="row"><button type="button" class="link">Ket:</button></th><td class="date">2082-09-24</td><td class="time">(3:09:38)</td><td class="dash" aria-hidden="true">-</td><td class="date">2089-09-23</td><td class="time">(22:16:08)</td></tr><tr><th scope="row"><button type="button" class="link">Ven:</button></th><td class="date">2089-09-23</td><td class="time">(22:16:08)</td><td class="dash" aria-hidden="true">-</td><td class="date">2109-09-25</td><td class="time">(1:14:48)</td></tr></tbody></table><p class="note">Dates: checked against JHora on 300 generated charts. Times: they can differ from JHora by a few seconds.</p><ul class="dasa-help note"><li>Want to divide a period further? Select its lord.</li><li>Deeper levels, the entry chart of a period and other dasas: not built yet.</li></ul></div>
+        </section>
+        <section tabindex="0" class="panel" data-panel="dasas/rasi" aria-labelledby="rasi-dasa-heading" hidden="">
+          <h2 id="rasi-dasa-heading">Rasi dasas</h2>
+          <p class="not-available"><strong>Not built yet.</strong> Sudasa (JHora's default here), Narayana and the other rasi dasas.</p>
+        </section>
+        <section tabindex="0" class="panel" data-panel="dasas/other" aria-labelledby="other-dasa-heading" hidden="">
+          <h2 id="other-dasa-heading">Other dasas</h2>
+          <p class="not-available"><strong>Not built yet.</strong> Moola (JHora's default here), Ashtottari, Kalachakra and the others.</p>
+        </section>
+      </div>
+
+      <footer class="bottombar">
+        <nav class="tabs subtabs" id="bottom-subtabs" aria-label="Sub-tabs"><button type="button" aria-current="page">Key Info</button><button type="button" aria-current="false">Houses</button><button type="button" aria-current="false">Amsa rulers</button><button type="button" aria-current="false">KP</button></nav>
+        <span id="chart-label" class="chart-label" tabindex="-1">TestCityA, July 15, 1993</span>
+      </footer>
+    </div>
+</template>
+<template id="view-dasas">
+<div id="app" class="screen">
+      <header class="topbar">
+        <nav class="tabs" id="main-tabs" aria-label="JHora tabs">
+          <button type="button" aria-disabled="true" title="Not built yet.">Chakras</button>
+          <button type="button" data-tab="basics" aria-current="false">Basics</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Strengths</button>
+          <button type="button" data-tab="dasas" aria-current="page">Dasas</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Transits</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Tajaka</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Tithi Pravesha</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Mundane</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Miscellany</button>
+        </nav>
+        <span class="topbar-actions">
+          <button type="button" class="quiet open-settings">Settings</button>
+          <button type="button" id="back">Open chart…</button>
+        </span>
+      </header>
+      <p id="screen-error" class="error banner" role="alert" hidden=""></p>
+
+      <div class="workspace" id="workspace" data-tab="dasas">
+        <section class="charts side" aria-label="Natal charts">
+          <figure class="chart-box">
+            <figcaption><span class="chart-name">Rasi</span> Natal Chart</figcaption>
+            <div id="rasi-chart" class="chart-area"><svg viewBox="-1 -1 102 102" role="img" class="chart" aria-label="Rasi chart. House 1, Leo: As, Ma, Md, Gk. House 2, Virgo: Ju. House 3, Libra: HL. House 4, Scorpio: Ra. House 5, Sagittarius: empty. House 6, Capricorn: empty. House 7, Aquarius: Sa retrograde, BB. House 8, Pisces: GL. House 9, Aries: SL. House 10, Taurus: Mo, Ve, Ke. House 11, Gemini: Su, Me retrograde. House 12, Cancer: empty."><rect x="0" y="0" width="100" height="100" rx="1.2" class="chart-frame"></rect><path d="M0 0 L100 100 M100 0 L0 100 M50 0 L100 50 L50 100 L0 50 Z" class="chart-lines"></path><g><text x="50" y="45" font-size="4.6" class="chart-sign">5</text><text x="50" y="15.110000000000001" font-size="6.20" class="chart-label chart-special">Gk</text><text x="38.40599999999999" y="25" font-size="8.60" class="chart-label chart-lagna">As</text><text x="51.39199999999999" y="25" font-size="8.60" class="chart-label chart-planet">Ma</text><text x="62.98599999999998" y="25" font-size="6.20" class="chart-label chart-special">Md</text></g><g><text x="25" y="20.5" font-size="4.6" class="chart-sign">6</text><text x="25" y="8.333333333333334" font-size="8.60" class="chart-label chart-planet">Ju</text></g><g><text x="20.5" y="25" font-size="4.6" class="chart-sign">7</text><text x="5.577000000000001" y="15.110000000000001" font-size="6.20" class="chart-label chart-special">HL</text></g><g><text x="45" y="50" font-size="4.6" class="chart-sign">8</text><text x="25" y="40.11" font-size="8.60" class="chart-label chart-planet">Ra</text></g><g><text x="20.5" y="75" font-size="4.6" class="chart-sign">9</text></g><g><text x="25" y="79.5" font-size="4.6" class="chart-sign">10</text></g><g><text x="50" y="55" font-size="4.6" class="chart-sign">11</text><text x="44.899" y="75" font-size="8.60" class="chart-label chart-planet">(Sa)</text><text x="61.480999999999995" y="75" font-size="6.20" class="chart-label chart-special">BB</text></g><g><text x="75" y="79.5" font-size="4.6" class="chart-sign">12</text><text x="75" y="91.66666666666667" font-size="6.20" class="chart-label chart-special">GL</text></g><g><text x="79.5" y="75" font-size="4.6" class="chart-sign">1</text><text x="94.423" y="65.11" font-size="6.20" class="chart-label chart-special">SL</text></g><g><text x="55" y="50" font-size="4.6" class="chart-sign">2</text><text x="69.1563" y="41.099000000000004" font-size="7.74" class="chart-label chart-planet">Mo</text><text x="80.8437" y="41.099000000000004" font-size="7.74" class="chart-label chart-planet">Ve</text><text x="75" y="58.900999999999996" font-size="7.74" class="chart-label chart-planet">Ke</text></g><g><text x="79.5" y="25" font-size="4.6" class="chart-sign">3</text><text x="92.0421803" y="18.511171" font-size="5.64" class="chart-label chart-planet">Su</text><text x="92.0421803" y="31.488829" font-size="5.64" class="chart-label chart-planet">(Me)</text></g><g><text x="75" y="20.5" font-size="4.6" class="chart-sign">4</text></g></svg></div>
+          </figure>
+          <figure class="chart-box">
+            <figcaption><span class="chart-name">D-9</span> Natal Chart</figcaption>
+            <div id="navamsa-chart" class="chart-area"><svg viewBox="-1 -1 102 102" role="img" class="chart" aria-label="Navamsa (D-9) chart. House 1, Virgo: As, Ma. House 2, Libra: empty. House 3, Scorpio: Sa retrograde, Ra, Md, GL. House 4, Sagittarius: empty. House 5, Capricorn: HL, BB. House 6, Aquarius: Mo. House 7, Pisces: empty. House 8, Aries: empty. House 9, Taurus: Ju, Ve, Ke, SL. House 10, Gemini: Su, Me retrograde. House 11, Cancer: empty. House 12, Leo: Gk."><rect x="0" y="0" width="100" height="100" rx="1.2" class="chart-frame"></rect><path d="M0 0 L100 100 M100 0 L0 100 M50 0 L100 50 L50 100 L0 50 Z" class="chart-lines"></path><g><text x="50" y="45" font-size="4.6" class="chart-sign">6</text><text x="43.50699999999999" y="25" font-size="8.60" class="chart-label chart-lagna">As</text><text x="56.49299999999999" y="25" font-size="8.60" class="chart-label chart-planet">Ma</text></g><g><text x="25" y="20.5" font-size="4.6" class="chart-sign">7</text></g><g><text x="20.5" y="25" font-size="4.6" class="chart-sign">8</text><text x="4.7134052" y="12.022342" font-size="4.07" class="chart-label chart-special">Md</text><text x="7.9578197" y="18.511171" font-size="5.64" class="chart-label chart-planet">(Sa)</text><text x="7.957819700000002" y="31.488829" font-size="5.64" class="chart-label chart-planet">Ra</text><text x="4.7134052" y="37.977658" font-size="4.07" class="chart-label chart-special">GL</text></g><g><text x="45" y="50" font-size="4.6" class="chart-sign">9</text></g><g><text x="20.5" y="75" font-size="4.6" class="chart-sign">10</text><text x="5.576999999999998" y="65.11" font-size="6.20" class="chart-label chart-special">HL</text><text x="5.576999999999998" y="84.89" font-size="6.20" class="chart-label chart-special">BB</text></g><g><text x="25" y="79.5" font-size="4.6" class="chart-sign">11</text><text x="25" y="91.66666666666667" font-size="8.60" class="chart-label chart-planet">Mo</text></g><g><text x="50" y="55" font-size="4.6" class="chart-sign">12</text></g><g><text x="75" y="79.5" font-size="4.6" class="chart-sign">1</text></g><g><text x="79.5" y="75" font-size="4.6" class="chart-sign">2</text><text x="95.2865948" y="62.022342" font-size="5.64" class="chart-label chart-planet">Ke</text><text x="92.0421803" y="68.511171" font-size="5.64" class="chart-label chart-planet">Ju</text><text x="92.0421803" y="81.488829" font-size="5.64" class="chart-label chart-planet">Ve</text><text x="95.2865948" y="87.977658" font-size="4.07" class="chart-label chart-special">SL</text></g><g><text x="55" y="50" font-size="4.6" class="chart-sign">3</text><text x="75" y="41.099000000000004" font-size="7.74" class="chart-label chart-planet">Su</text><text x="75" y="58.900999999999996" font-size="7.74" class="chart-label chart-planet">(Me)</text></g><g><text x="79.5" y="25" font-size="4.6" class="chart-sign">4</text></g><g><text x="75" y="20.5" font-size="4.6" class="chart-sign">5</text><text x="75" y="8.333333333333334" font-size="6.20" class="chart-label chart-special">Gk</text></g></svg></div>
+          </figure>
+          <p class="chart-notes">Arudha padas (AL, A2 … A12, UL) and Pranapada (PP): not built yet.</p>
+        </section>
+
+        <!-- Basics -->
+        <div class="panel keyinfo" data-panel="basics/keyinfo" hidden="">
+          <section class="bodies" aria-labelledby="bodies-heading">
+            <h2 id="bodies-heading">Bodies</h2>
+            <p class="legend"><span class="approx-mark">≈</span> The sign, nakshatra, pada and navamsa match JHora. The seconds can differ by up to 0.3″.</p>
+            <div class="table-wrap" tabindex="0" role="region" aria-labelledby="bodies-heading">
+              <table>
+                <caption class="visually-hidden">Bodies: longitude, nakshatra, pada, rasi and navamsa</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Body</th>
+                    <th scope="col" class="num">Longitude</th>
+                    <th scope="col">Nakshatra</th>
+                    <th scope="col">Pada</th>
+                    <th scope="col">Rasi</th>
+                    <th scope="col">Navamsa</th>
+                  </tr>
+                </thead>
+                <tbody id="body-rows"><tr><th scope="row">Lagna</th><td class="num">17 Le 18' 22.29"</td><td>PPha</td><td>2</td><td>Le</td><td>Vi</td></tr><tr><th scope="row">Sun - AK</th><td class="num">28 Ge 56' 13.16"</td><td>Puna</td><td>3</td><td>Ge</td><td>Ge</td></tr><tr><th scope="row">Moon - DK</th><td class="num">5 Ta 08' 22.52"</td><td>Krit</td><td>3</td><td>Ta</td><td>Aq</td></tr><tr><th scope="row">Mars - BK</th><td class="num">19 Le 06' 26.98"</td><td>PPha</td><td>2</td><td>Le</td><td>Vi</td></tr><tr><th scope="row">Mercury (R) - AmK</th><td class="num">28 Ge 44' 10.33"</td><td>Puna</td><td>3</td><td>Ge</td><td>Ge</td></tr><tr><th scope="row">Jupiter - PiK</th><td class="num">13 Vi 44' 23.59"</td><td>Hast</td><td>2</td><td>Vi</td><td>Ta</td></tr><tr><th scope="row">Venus - MK</th><td class="num">16 Ta 14' 36.57"</td><td>Rohi</td><td>2</td><td>Ta</td><td>Ta</td></tr><tr><th scope="row">Saturn (R) - GK</th><td class="num">5 Aq 36' 46.45"</td><td>Dhan</td><td>4</td><td>Aq</td><td>Sc</td></tr><tr><th scope="row">Rahu - PK</th><td class="num">16 Sc 20' 05.52"</td><td>Anu</td><td>4</td><td>Sc</td><td>Sc</td></tr><tr><th scope="row">Ketu</th><td class="num">16 Ta 20' 05.52"</td><td>Rohi</td><td>2</td><td>Ta</td><td>Ta</td></tr><tr><th scope="row">Maandi</th><td class="num">25 Le 10' 38.91"<span class="approx-mark" title="The seconds can differ from JHora by up to 0.3″."> ≈</span></td><td>PPha</td><td>4</td><td>Le</td><td>Sc</td></tr><tr><th scope="row">Gulika</th><td class="num">13 Le 28' 29.44"<span class="approx-mark" title="The seconds can differ from JHora by up to 0.3″."> ≈</span></td><td>PPha</td><td>1</td><td>Le</td><td>Le</td></tr><tr><th scope="row">Bhava Lagna</th><td class="num">20 Le 19' 17.73"<span class="approx-mark" title="The seconds can differ from JHora by up to 0.3″."> ≈</span></td><td>PPha</td><td>3</td><td>Le</td><td>Li</td></tr><tr><th scope="row">Hora Lagna</th><td class="num">11 Li 50' 33.85"<span class="approx-mark" title="The seconds can differ from JHora by up to 0.3″."> ≈</span></td><td>Swat</td><td>2</td><td>Li</td><td>Cp</td></tr><tr><th scope="row">Ghati Lagna</th><td class="num">16 Pi 24' 22.21"<span class="approx-mark" title="The seconds can differ from JHora by up to 0.3″."> ≈</span></td><td>UBha</td><td>4</td><td>Pi</td><td>Sc</td></tr><tr><th scope="row">Vighati Lagna</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Varnada Lagna</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Sree Lagna</th><td class="num">6 Ar 04' 30.42"<span class="approx-mark" title="The seconds can differ from JHora by up to 0.3″."> ≈</span></td><td>Aswi</td><td>2</td><td>Ar</td><td>Ta</td></tr><tr><th scope="row">Pranapada Lagna</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Indu Lagna</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Bhrigu Bindu</th><td class="num">10 Aq 44' 14.02"</td><td>Sata</td><td>2</td><td>Aq</td><td>Cp</td></tr><tr><th scope="row">Dhooma</th><td class="num">12 Sc 16' 13.16"</td><td>Anu</td><td>3</td><td>Sc</td><td>Li</td></tr><tr><th scope="row">Vyatipata</th><td class="num">17 Le 43' 46.84"</td><td>PPha</td><td>2</td><td>Le</td><td>Vi</td></tr><tr><th scope="row">Parivesha</th><td class="num">17 Aq 43' 46.84"</td><td>Sata</td><td>4</td><td>Aq</td><td>Pi</td></tr><tr><th scope="row">Indra Chapa</th><td class="num">12 Ta 16' 13.16"</td><td>Rohi</td><td>1</td><td>Ta</td><td>Ar</td></tr><tr><th scope="row">Upaketu</th><td class="num">28 Ta 56' 13.16"</td><td>Mrig</td><td>2</td><td>Ta</td><td>Vi</td></tr><tr><th scope="row">Kaala</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Mrityu</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Artha Prahara</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Yama Ghantaka</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Prana Sphuta</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Deha Sphuta</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Mrityu Sphuta</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Sookshma TriSphuta</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Tithi Sphuta</th><td class="num">6 Aq 12' 09.36"</td><td>Dhan</td><td>4</td><td>Aq</td><td>Sc</td></tr><tr><th scope="row">Yoga Sphuta (Sun-Moon)</th><td class="num">4 Le 04' 35.69"</td><td>Magh</td><td>2</td><td>Le</td><td>Ta</td></tr><tr><th scope="row">Rahu Tithi Sphuta</th><td class="num">17 Le 23' 52.36"</td><td>PPha</td><td>2</td><td>Le</td><td>Vi</td></tr><tr><th scope="row">Kshetra Sphuta</th><td class="num">7 Pi 59' 13.10"</td><td>UBha</td><td>2</td><td>Pi</td><td>Vi</td></tr><tr><th scope="row">Beeja Sphuta</th><td class="num">28 Cp 55' 13.33"</td><td>Dhan</td><td>2</td><td>Cp</td><td>Vi</td></tr><tr><th scope="row">TriSphuta</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">ChatusSphuta</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">PanchaSphuta</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V2</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V3</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V4</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V5</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V6</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V7</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V8</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V9</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V10</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V11</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V12</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Kunda</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Yoga Sphuta</th><td class="num">7 Sc 24' 35.69"</td><td>Anu</td><td>2</td><td>Sc</td><td>Vi</td></tr><tr><th scope="row">Avayoga Sphuta</th><td class="num">14 Ta 04' 35.69"</td><td>Rohi</td><td>2</td><td>Ta</td><td>Ta</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="natal" tabindex="0" aria-labelledby="natal-heading">
+            <h2 id="natal-heading">Natal Chart</h2>
+            <dl id="natal-fields"><dt>Date:</dt><dd>July 15, 1993</dd><dt>Time:</dt><dd>9:30:45</dd><dt>Time Zone:</dt><dd>5:30:00 (East of GMT)</dd><dt>Place:</dt><dd>77 E 35' 30", 12 N 58' 15"
+TestCityA, TestLand</dd><dt>Altitude:</dt><dd>0.00 meters</dd><dt class="group-start">Lunar Yr-Mo:</dt><dd class="group-start">Sreemukha - Ashadha</dd><dt>Tithi:</dt><dd>Krishna Ekadasi (Ma) (48.31% left)</dd><dt>Vedic Weekday:</dt><dd>Thursday (Ju)</dd><dt>Nakshatra:</dt><dd>Krittika (Su) (36.45% left)</dd><dt>Yoga:</dt><dd>Ganda (Sa) (69.43% left)</dd><dt>Karana:</dt><dd>Balava (Mo) (96.62% left)</dd><dt>Hora Lord:</dt><dd>Venus (5 min sign: not built yet)</dd><dt>Mahakala Hora:</dt><dd>Venus (5 min sign: not built yet)</dd><dt>Kaala Lord:</dt><dd>Venus (Mahakala: not built yet)</dd><dt class="group-start">Sunrise:</dt><dd class="group-start">6:04:40</dd><dt>Sunset:</dt><dd>18:46:22</dd><dt>Janma Ghatis:</dt><dd>8.5869</dd><dt class="group-start">Ayanamsa:</dt><dd class="group-start">23-45-04.05</dd><dt>Sidereal Time:</dt><dd>4:43:13</dd></dl>
+          </section>
+          <section class="bav" tabindex="0" aria-labelledby="bav-heading">
+            <h2 id="bav-heading">D-1 of the Natal Chart</h2>
+            <p class="not-available"><strong>Not built yet.</strong> Bhinna and sarva ashtakavarga.</p>
+          </section>
+        </div>
+        <section tabindex="0" class="panel" data-panel="basics/houses" aria-labelledby="houses-heading" hidden="">
+          <h2 id="houses-heading">Houses</h2>
+          <p class="not-available"><strong>Not built yet.</strong> House cusps and the planets in each house.</p>
+        </section>
+        <section tabindex="0" class="panel" data-panel="basics/amsa" aria-labelledby="amsa-heading" hidden="">
+          <h2 id="amsa-heading">Amsa rulers</h2>
+          <p class="not-available"><strong>Not built yet.</strong> The ruler of each body in the divisional charts.</p>
+        </section>
+        <section tabindex="0" class="panel" data-panel="basics/kp" aria-labelledby="kp-heading" hidden="">
+          <h2 id="kp-heading">KP</h2>
+          <p class="not-available"><strong>Not built yet.</strong> KP nakshatra lords and sub lords.</p>
+        </section>
+
+        <!-- Dasas -->
+        <section tabindex="0" class="panel dasa-panel" data-panel="dasas/nakshatra" aria-label="Nakshatra dasas">
+          <div id="dasa-view"><div class="dasa-toolbar"><span class="note">Using true sidereal solar years</span><span class="note">Started from Moon</span></div><h2 class="dasa-title">Vimsottari Dasa:</h2><p class="dasa-subtitle">Maha Dasas:</p><table class="dasa-table"><tbody><tr><th scope="row"><button type="button" class="link">Sun:</button></th><td class="date">1989-09-23</td><td class="time">(7:16:51)</td><td class="dash" aria-hidden="true">-</td><td class="date">1995-09-23</td><td class="time">(20:12:35)</td></tr><tr><th scope="row"><button type="button" class="link">Moon:</button></th><td class="date">1995-09-23</td><td class="time">(20:12:35)</td><td class="dash" aria-hidden="true">-</td><td class="date">2005-09-23</td><td class="time">(9:43:07)</td></tr><tr><th scope="row"><button type="button" class="link">Mars:</button></th><td class="date">2005-09-23</td><td class="time">(9:43:07)</td><td class="dash" aria-hidden="true">-</td><td class="date">2012-09-23</td><td class="time">(4:40:31)</td></tr><tr><th scope="row"><button type="button" class="link">Rah:</button></th><td class="date">2012-09-23</td><td class="time">(4:40:31)</td><td class="dash" aria-hidden="true">-</td><td class="date">2030-09-23</td><td class="time">(19:28:21)</td></tr><tr><th scope="row"><button type="button" class="link">Jup:</button></th><td class="date">2030-09-23</td><td class="time">(19:28:21)</td><td class="dash" aria-hidden="true">-</td><td class="date">2046-09-23</td><td class="time">(21:51:00)</td></tr><tr><th scope="row"><button type="button" class="link">Sat:</button></th><td class="date">2046-09-23</td><td class="time">(21:51:00)</td><td class="dash" aria-hidden="true">-</td><td class="date">2065-09-23</td><td class="time">(18:42:44)</td></tr><tr><th scope="row"><button type="button" class="link">Merc:</button></th><td class="date">2065-09-23</td><td class="time">(18:42:44)</td><td class="dash" aria-hidden="true">-</td><td class="date">2082-09-24</td><td class="time">(3:09:38)</td></tr><tr><th scope="row"><button type="button" class="link">Ket:</button></th><td class="date">2082-09-24</td><td class="time">(3:09:38)</td><td class="dash" aria-hidden="true">-</td><td class="date">2089-09-23</td><td class="time">(22:16:08)</td></tr><tr><th scope="row"><button type="button" class="link">Ven:</button></th><td class="date">2089-09-23</td><td class="time">(22:16:08)</td><td class="dash" aria-hidden="true">-</td><td class="date">2109-09-25</td><td class="time">(1:14:48)</td></tr></tbody></table><p class="note">Dates: checked against JHora on 300 generated charts. Times: they can differ from JHora by a few seconds.</p><ul class="dasa-help note"><li>Want to divide a period further? Select its lord.</li><li>Deeper levels, the entry chart of a period and other dasas: not built yet.</li></ul></div>
+        </section>
+        <section tabindex="0" class="panel" data-panel="dasas/rasi" aria-labelledby="rasi-dasa-heading" hidden="">
+          <h2 id="rasi-dasa-heading">Rasi dasas</h2>
+          <p class="not-available"><strong>Not built yet.</strong> Sudasa (JHora's default here), Narayana and the other rasi dasas.</p>
+        </section>
+        <section tabindex="0" class="panel" data-panel="dasas/other" aria-labelledby="other-dasa-heading" hidden="">
+          <h2 id="other-dasa-heading">Other dasas</h2>
+          <p class="not-available"><strong>Not built yet.</strong> Moola (JHora's default here), Ashtottari, Kalachakra and the others.</p>
+        </section>
+      </div>
+
+      <footer class="bottombar">
+        <nav class="tabs subtabs" id="bottom-subtabs" aria-label="Sub-tabs"><button type="button" aria-current="page">Nakshatra dasas</button><button type="button" aria-current="false">Rasi dasas</button><button type="button" aria-current="false">Other dasas</button></nav>
+        <span id="chart-label" class="chart-label" tabindex="-1">TestCityA, July 15, 1993</span>
+      </footer>
+    </div>
+</template>
+<template id="view-antardasas">
+<div id="app" class="screen">
+      <header class="topbar">
+        <nav class="tabs" id="main-tabs" aria-label="JHora tabs">
+          <button type="button" aria-disabled="true" title="Not built yet.">Chakras</button>
+          <button type="button" data-tab="basics" aria-current="false">Basics</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Strengths</button>
+          <button type="button" data-tab="dasas" aria-current="page">Dasas</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Transits</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Tajaka</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Tithi Pravesha</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Mundane</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Miscellany</button>
+        </nav>
+        <span class="topbar-actions">
+          <button type="button" class="quiet open-settings">Settings</button>
+          <button type="button" id="back">Open chart…</button>
+        </span>
+      </header>
+      <p id="screen-error" class="error banner" role="alert" hidden=""></p>
+
+      <div class="workspace" id="workspace" data-tab="dasas">
+        <section class="charts side" aria-label="Natal charts">
+          <figure class="chart-box">
+            <figcaption><span class="chart-name">Rasi</span> Natal Chart</figcaption>
+            <div id="rasi-chart" class="chart-area"><svg viewBox="-1 -1 102 102" role="img" class="chart" aria-label="Rasi chart. House 1, Leo: As, Ma, Md, Gk. House 2, Virgo: Ju. House 3, Libra: HL. House 4, Scorpio: Ra. House 5, Sagittarius: empty. House 6, Capricorn: empty. House 7, Aquarius: Sa retrograde, BB. House 8, Pisces: GL. House 9, Aries: SL. House 10, Taurus: Mo, Ve, Ke. House 11, Gemini: Su, Me retrograde. House 12, Cancer: empty."><rect x="0" y="0" width="100" height="100" rx="1.2" class="chart-frame"></rect><path d="M0 0 L100 100 M100 0 L0 100 M50 0 L100 50 L50 100 L0 50 Z" class="chart-lines"></path><g><text x="50" y="45" font-size="4.6" class="chart-sign">5</text><text x="50" y="15.110000000000001" font-size="6.20" class="chart-label chart-special">Gk</text><text x="38.40599999999999" y="25" font-size="8.60" class="chart-label chart-lagna">As</text><text x="51.39199999999999" y="25" font-size="8.60" class="chart-label chart-planet">Ma</text><text x="62.98599999999998" y="25" font-size="6.20" class="chart-label chart-special">Md</text></g><g><text x="25" y="20.5" font-size="4.6" class="chart-sign">6</text><text x="25" y="8.333333333333334" font-size="8.60" class="chart-label chart-planet">Ju</text></g><g><text x="20.5" y="25" font-size="4.6" class="chart-sign">7</text><text x="5.577000000000001" y="15.110000000000001" font-size="6.20" class="chart-label chart-special">HL</text></g><g><text x="45" y="50" font-size="4.6" class="chart-sign">8</text><text x="25" y="40.11" font-size="8.60" class="chart-label chart-planet">Ra</text></g><g><text x="20.5" y="75" font-size="4.6" class="chart-sign">9</text></g><g><text x="25" y="79.5" font-size="4.6" class="chart-sign">10</text></g><g><text x="50" y="55" font-size="4.6" class="chart-sign">11</text><text x="44.899" y="75" font-size="8.60" class="chart-label chart-planet">(Sa)</text><text x="61.480999999999995" y="75" font-size="6.20" class="chart-label chart-special">BB</text></g><g><text x="75" y="79.5" font-size="4.6" class="chart-sign">12</text><text x="75" y="91.66666666666667" font-size="6.20" class="chart-label chart-special">GL</text></g><g><text x="79.5" y="75" font-size="4.6" class="chart-sign">1</text><text x="94.423" y="65.11" font-size="6.20" class="chart-label chart-special">SL</text></g><g><text x="55" y="50" font-size="4.6" class="chart-sign">2</text><text x="69.1563" y="41.099000000000004" font-size="7.74" class="chart-label chart-planet">Mo</text><text x="80.8437" y="41.099000000000004" font-size="7.74" class="chart-label chart-planet">Ve</text><text x="75" y="58.900999999999996" font-size="7.74" class="chart-label chart-planet">Ke</text></g><g><text x="79.5" y="25" font-size="4.6" class="chart-sign">3</text><text x="92.0421803" y="18.511171" font-size="5.64" class="chart-label chart-planet">Su</text><text x="92.0421803" y="31.488829" font-size="5.64" class="chart-label chart-planet">(Me)</text></g><g><text x="75" y="20.5" font-size="4.6" class="chart-sign">4</text></g></svg></div>
+          </figure>
+          <figure class="chart-box">
+            <figcaption><span class="chart-name">D-9</span> Natal Chart</figcaption>
+            <div id="navamsa-chart" class="chart-area"><svg viewBox="-1 -1 102 102" role="img" class="chart" aria-label="Navamsa (D-9) chart. House 1, Virgo: As, Ma. House 2, Libra: empty. House 3, Scorpio: Sa retrograde, Ra, Md, GL. House 4, Sagittarius: empty. House 5, Capricorn: HL, BB. House 6, Aquarius: Mo. House 7, Pisces: empty. House 8, Aries: empty. House 9, Taurus: Ju, Ve, Ke, SL. House 10, Gemini: Su, Me retrograde. House 11, Cancer: empty. House 12, Leo: Gk."><rect x="0" y="0" width="100" height="100" rx="1.2" class="chart-frame"></rect><path d="M0 0 L100 100 M100 0 L0 100 M50 0 L100 50 L50 100 L0 50 Z" class="chart-lines"></path><g><text x="50" y="45" font-size="4.6" class="chart-sign">6</text><text x="43.50699999999999" y="25" font-size="8.60" class="chart-label chart-lagna">As</text><text x="56.49299999999999" y="25" font-size="8.60" class="chart-label chart-planet">Ma</text></g><g><text x="25" y="20.5" font-size="4.6" class="chart-sign">7</text></g><g><text x="20.5" y="25" font-size="4.6" class="chart-sign">8</text><text x="4.7134052" y="12.022342" font-size="4.07" class="chart-label chart-special">Md</text><text x="7.9578197" y="18.511171" font-size="5.64" class="chart-label chart-planet">(Sa)</text><text x="7.957819700000002" y="31.488829" font-size="5.64" class="chart-label chart-planet">Ra</text><text x="4.7134052" y="37.977658" font-size="4.07" class="chart-label chart-special">GL</text></g><g><text x="45" y="50" font-size="4.6" class="chart-sign">9</text></g><g><text x="20.5" y="75" font-size="4.6" class="chart-sign">10</text><text x="5.576999999999998" y="65.11" font-size="6.20" class="chart-label chart-special">HL</text><text x="5.576999999999998" y="84.89" font-size="6.20" class="chart-label chart-special">BB</text></g><g><text x="25" y="79.5" font-size="4.6" class="chart-sign">11</text><text x="25" y="91.66666666666667" font-size="8.60" class="chart-label chart-planet">Mo</text></g><g><text x="50" y="55" font-size="4.6" class="chart-sign">12</text></g><g><text x="75" y="79.5" font-size="4.6" class="chart-sign">1</text></g><g><text x="79.5" y="75" font-size="4.6" class="chart-sign">2</text><text x="95.2865948" y="62.022342" font-size="5.64" class="chart-label chart-planet">Ke</text><text x="92.0421803" y="68.511171" font-size="5.64" class="chart-label chart-planet">Ju</text><text x="92.0421803" y="81.488829" font-size="5.64" class="chart-label chart-planet">Ve</text><text x="95.2865948" y="87.977658" font-size="4.07" class="chart-label chart-special">SL</text></g><g><text x="55" y="50" font-size="4.6" class="chart-sign">3</text><text x="75" y="41.099000000000004" font-size="7.74" class="chart-label chart-planet">Su</text><text x="75" y="58.900999999999996" font-size="7.74" class="chart-label chart-planet">(Me)</text></g><g><text x="79.5" y="25" font-size="4.6" class="chart-sign">4</text></g><g><text x="75" y="20.5" font-size="4.6" class="chart-sign">5</text><text x="75" y="8.333333333333334" font-size="6.20" class="chart-label chart-special">Gk</text></g></svg></div>
+          </figure>
+          <p class="chart-notes">Arudha padas (AL, A2 … A12, UL) and Pranapada (PP): not built yet.</p>
+        </section>
+
+        <!-- Basics -->
+        <div class="panel keyinfo" data-panel="basics/keyinfo" hidden="">
+          <section class="bodies" aria-labelledby="bodies-heading">
+            <h2 id="bodies-heading">Bodies</h2>
+            <p class="legend"><span class="approx-mark">≈</span> The sign, nakshatra, pada and navamsa match JHora. The seconds can differ by up to 0.3″.</p>
+            <div class="table-wrap" tabindex="0" role="region" aria-labelledby="bodies-heading">
+              <table>
+                <caption class="visually-hidden">Bodies: longitude, nakshatra, pada, rasi and navamsa</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Body</th>
+                    <th scope="col" class="num">Longitude</th>
+                    <th scope="col">Nakshatra</th>
+                    <th scope="col">Pada</th>
+                    <th scope="col">Rasi</th>
+                    <th scope="col">Navamsa</th>
+                  </tr>
+                </thead>
+                <tbody id="body-rows"><tr><th scope="row">Lagna</th><td class="num">17 Le 18' 22.29"</td><td>PPha</td><td>2</td><td>Le</td><td>Vi</td></tr><tr><th scope="row">Sun - AK</th><td class="num">28 Ge 56' 13.16"</td><td>Puna</td><td>3</td><td>Ge</td><td>Ge</td></tr><tr><th scope="row">Moon - DK</th><td class="num">5 Ta 08' 22.52"</td><td>Krit</td><td>3</td><td>Ta</td><td>Aq</td></tr><tr><th scope="row">Mars - BK</th><td class="num">19 Le 06' 26.98"</td><td>PPha</td><td>2</td><td>Le</td><td>Vi</td></tr><tr><th scope="row">Mercury (R) - AmK</th><td class="num">28 Ge 44' 10.33"</td><td>Puna</td><td>3</td><td>Ge</td><td>Ge</td></tr><tr><th scope="row">Jupiter - PiK</th><td class="num">13 Vi 44' 23.59"</td><td>Hast</td><td>2</td><td>Vi</td><td>Ta</td></tr><tr><th scope="row">Venus - MK</th><td class="num">16 Ta 14' 36.57"</td><td>Rohi</td><td>2</td><td>Ta</td><td>Ta</td></tr><tr><th scope="row">Saturn (R) - GK</th><td class="num">5 Aq 36' 46.45"</td><td>Dhan</td><td>4</td><td>Aq</td><td>Sc</td></tr><tr><th scope="row">Rahu - PK</th><td class="num">16 Sc 20' 05.52"</td><td>Anu</td><td>4</td><td>Sc</td><td>Sc</td></tr><tr><th scope="row">Ketu</th><td class="num">16 Ta 20' 05.52"</td><td>Rohi</td><td>2</td><td>Ta</td><td>Ta</td></tr><tr><th scope="row">Maandi</th><td class="num">25 Le 10' 38.91"<span class="approx-mark" title="The seconds can differ from JHora by up to 0.3″."> ≈</span></td><td>PPha</td><td>4</td><td>Le</td><td>Sc</td></tr><tr><th scope="row">Gulika</th><td class="num">13 Le 28' 29.44"<span class="approx-mark" title="The seconds can differ from JHora by up to 0.3″."> ≈</span></td><td>PPha</td><td>1</td><td>Le</td><td>Le</td></tr><tr><th scope="row">Bhava Lagna</th><td class="num">20 Le 19' 17.73"<span class="approx-mark" title="The seconds can differ from JHora by up to 0.3″."> ≈</span></td><td>PPha</td><td>3</td><td>Le</td><td>Li</td></tr><tr><th scope="row">Hora Lagna</th><td class="num">11 Li 50' 33.85"<span class="approx-mark" title="The seconds can differ from JHora by up to 0.3″."> ≈</span></td><td>Swat</td><td>2</td><td>Li</td><td>Cp</td></tr><tr><th scope="row">Ghati Lagna</th><td class="num">16 Pi 24' 22.21"<span class="approx-mark" title="The seconds can differ from JHora by up to 0.3″."> ≈</span></td><td>UBha</td><td>4</td><td>Pi</td><td>Sc</td></tr><tr><th scope="row">Vighati Lagna</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Varnada Lagna</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Sree Lagna</th><td class="num">6 Ar 04' 30.42"<span class="approx-mark" title="The seconds can differ from JHora by up to 0.3″."> ≈</span></td><td>Aswi</td><td>2</td><td>Ar</td><td>Ta</td></tr><tr><th scope="row">Pranapada Lagna</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Indu Lagna</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Bhrigu Bindu</th><td class="num">10 Aq 44' 14.02"</td><td>Sata</td><td>2</td><td>Aq</td><td>Cp</td></tr><tr><th scope="row">Dhooma</th><td class="num">12 Sc 16' 13.16"</td><td>Anu</td><td>3</td><td>Sc</td><td>Li</td></tr><tr><th scope="row">Vyatipata</th><td class="num">17 Le 43' 46.84"</td><td>PPha</td><td>2</td><td>Le</td><td>Vi</td></tr><tr><th scope="row">Parivesha</th><td class="num">17 Aq 43' 46.84"</td><td>Sata</td><td>4</td><td>Aq</td><td>Pi</td></tr><tr><th scope="row">Indra Chapa</th><td class="num">12 Ta 16' 13.16"</td><td>Rohi</td><td>1</td><td>Ta</td><td>Ar</td></tr><tr><th scope="row">Upaketu</th><td class="num">28 Ta 56' 13.16"</td><td>Mrig</td><td>2</td><td>Ta</td><td>Vi</td></tr><tr><th scope="row">Kaala</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Mrityu</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Artha Prahara</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Yama Ghantaka</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Prana Sphuta</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Deha Sphuta</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Mrityu Sphuta</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Sookshma TriSphuta</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Tithi Sphuta</th><td class="num">6 Aq 12' 09.36"</td><td>Dhan</td><td>4</td><td>Aq</td><td>Sc</td></tr><tr><th scope="row">Yoga Sphuta (Sun-Moon)</th><td class="num">4 Le 04' 35.69"</td><td>Magh</td><td>2</td><td>Le</td><td>Ta</td></tr><tr><th scope="row">Rahu Tithi Sphuta</th><td class="num">17 Le 23' 52.36"</td><td>PPha</td><td>2</td><td>Le</td><td>Vi</td></tr><tr><th scope="row">Kshetra Sphuta</th><td class="num">7 Pi 59' 13.10"</td><td>UBha</td><td>2</td><td>Pi</td><td>Vi</td></tr><tr><th scope="row">Beeja Sphuta</th><td class="num">28 Cp 55' 13.33"</td><td>Dhan</td><td>2</td><td>Cp</td><td>Vi</td></tr><tr><th scope="row">TriSphuta</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">ChatusSphuta</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">PanchaSphuta</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V2</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V3</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V4</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V5</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V6</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V7</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V8</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V9</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V10</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V11</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">V12</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Kunda</th><td colspan="5" class="not-built">Not built yet</td></tr><tr><th scope="row">Yoga Sphuta</th><td class="num">7 Sc 24' 35.69"</td><td>Anu</td><td>2</td><td>Sc</td><td>Vi</td></tr><tr><th scope="row">Avayoga Sphuta</th><td class="num">14 Ta 04' 35.69"</td><td>Rohi</td><td>2</td><td>Ta</td><td>Ta</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="natal" tabindex="0" aria-labelledby="natal-heading">
+            <h2 id="natal-heading">Natal Chart</h2>
+            <dl id="natal-fields"><dt>Date:</dt><dd>July 15, 1993</dd><dt>Time:</dt><dd>9:30:45</dd><dt>Time Zone:</dt><dd>5:30:00 (East of GMT)</dd><dt>Place:</dt><dd>77 E 35' 30", 12 N 58' 15"
+TestCityA, TestLand</dd><dt>Altitude:</dt><dd>0.00 meters</dd><dt class="group-start">Lunar Yr-Mo:</dt><dd class="group-start">Sreemukha - Ashadha</dd><dt>Tithi:</dt><dd>Krishna Ekadasi (Ma) (48.31% left)</dd><dt>Vedic Weekday:</dt><dd>Thursday (Ju)</dd><dt>Nakshatra:</dt><dd>Krittika (Su) (36.45% left)</dd><dt>Yoga:</dt><dd>Ganda (Sa) (69.43% left)</dd><dt>Karana:</dt><dd>Balava (Mo) (96.62% left)</dd><dt>Hora Lord:</dt><dd>Venus (5 min sign: not built yet)</dd><dt>Mahakala Hora:</dt><dd>Venus (5 min sign: not built yet)</dd><dt>Kaala Lord:</dt><dd>Venus (Mahakala: not built yet)</dd><dt class="group-start">Sunrise:</dt><dd class="group-start">6:04:40</dd><dt>Sunset:</dt><dd>18:46:22</dd><dt>Janma Ghatis:</dt><dd>8.5869</dd><dt class="group-start">Ayanamsa:</dt><dd class="group-start">23-45-04.05</dd><dt>Sidereal Time:</dt><dd>4:43:13</dd></dl>
+          </section>
+          <section class="bav" tabindex="0" aria-labelledby="bav-heading">
+            <h2 id="bav-heading">D-1 of the Natal Chart</h2>
+            <p class="not-available"><strong>Not built yet.</strong> Bhinna and sarva ashtakavarga.</p>
+          </section>
+        </div>
+        <section tabindex="0" class="panel" data-panel="basics/houses" aria-labelledby="houses-heading" hidden="">
+          <h2 id="houses-heading">Houses</h2>
+          <p class="not-available"><strong>Not built yet.</strong> House cusps and the planets in each house.</p>
+        </section>
+        <section tabindex="0" class="panel" data-panel="basics/amsa" aria-labelledby="amsa-heading" hidden="">
+          <h2 id="amsa-heading">Amsa rulers</h2>
+          <p class="not-available"><strong>Not built yet.</strong> The ruler of each body in the divisional charts.</p>
+        </section>
+        <section tabindex="0" class="panel" data-panel="basics/kp" aria-labelledby="kp-heading" hidden="">
+          <h2 id="kp-heading">KP</h2>
+          <p class="not-available"><strong>Not built yet.</strong> KP nakshatra lords and sub lords.</p>
+        </section>
+
+        <!-- Dasas -->
+        <section tabindex="0" class="panel dasa-panel" data-panel="dasas/nakshatra" aria-label="Nakshatra dasas">
+          <div id="dasa-view"><div class="dasa-toolbar"><button type="button">&lt; Back to the maha dasas</button><span class="note">Using true sidereal solar years</span><span class="note">Started from Moon</span></div><h2 class="dasa-title">Vimsottari Dasa:</h2><table class="dasa-table"><tbody><tr><th scope="row">Mars MD:</th><td class="date">2005-09-23</td><td class="time">(9:43:07)</td><td class="dash" aria-hidden="true">-</td><td class="date">2012-09-23</td><td class="time">(4:40:31)</td></tr></tbody></table><p class="dasa-subtitle">Antardasas in this MD:</p><table class="dasa-table"><tbody><tr><th scope="row">Mars:</th><td class="date">2005-09-23</td><td class="time">(9:43:07)</td><td class="dash" aria-hidden="true">-</td><td class="date">2006-02-16</td><td class="time">(7:22:40)</td></tr><tr><th scope="row">Rah:</th><td class="date">2006-02-16</td><td class="time">(7:22:40)</td><td class="dash" aria-hidden="true">-</td><td class="date">2007-03-06</td><td class="time">(11:02:42)</td></tr><tr><th scope="row">Jup:</th><td class="date">2007-03-06</td><td class="time">(11:02:42)</td><td class="dash" aria-hidden="true">-</td><td class="date">2008-02-10</td><td class="time">(21:05:21)</td></tr><tr><th scope="row">Sat:</th><td class="date">2008-02-10</td><td class="time">(21:05:21)</td><td class="dash" aria-hidden="true">-</td><td class="date">2009-03-21</td><td class="time">(0:16:14)</td></tr><tr><th scope="row">Merc:</th><td class="date">2009-03-21</td><td class="time">(0:16:14)</td><td class="dash" aria-hidden="true">-</td><td class="date">2010-03-18</td><td class="time">(6:01:54)</td></tr><tr><th scope="row">Ket:</th><td class="date">2010-03-18</td><td class="time">(6:01:54)</td><td class="dash" aria-hidden="true">-</td><td class="date">2010-08-17</td><td class="time">(13:06:30)</td></tr><tr><th scope="row">Ven:</th><td class="date">2010-08-17</td><td class="time">(13:06:30)</td><td class="dash" aria-hidden="true">-</td><td class="date">2011-10-18</td><td class="time">(7:04:28)</td></tr><tr><th scope="row">Sun:</th><td class="date">2011-10-18</td><td class="time">(7:04:28)</td><td class="dash" aria-hidden="true">-</td><td class="date">2012-02-19</td><td class="time">(19:43:24)</td></tr><tr><th scope="row">Moon:</th><td class="date">2012-02-19</td><td class="time">(19:43:24)</td><td class="dash" aria-hidden="true">-</td><td class="date">2012-09-23</td><td class="time">(4:40:31)</td></tr></tbody></table><p class="note">Dates: checked against JHora on 300 generated charts. Times: they can differ from JHora by a few seconds.</p><ul class="dasa-help note"><li>Want to divide a period further? Select its lord.</li><li>Deeper levels, the entry chart of a period and other dasas: not built yet.</li></ul></div>
+        </section>
+        <section tabindex="0" class="panel" data-panel="dasas/rasi" aria-labelledby="rasi-dasa-heading" hidden="">
+          <h2 id="rasi-dasa-heading">Rasi dasas</h2>
+          <p class="not-available"><strong>Not built yet.</strong> Sudasa (JHora's default here), Narayana and the other rasi dasas.</p>
+        </section>
+        <section tabindex="0" class="panel" data-panel="dasas/other" aria-labelledby="other-dasa-heading" hidden="">
+          <h2 id="other-dasa-heading">Other dasas</h2>
+          <p class="not-available"><strong>Not built yet.</strong> Moola (JHora's default here), Ashtottari, Kalachakra and the others.</p>
+        </section>
+      </div>
+
+      <footer class="bottombar">
+        <nav class="tabs subtabs" id="bottom-subtabs" aria-label="Sub-tabs"><button type="button" aria-current="page">Nakshatra dasas</button><button type="button" aria-current="false">Rasi dasas</button><button type="button" aria-current="false">Other dasas</button></nav>
+        <span id="chart-label" class="chart-label" tabindex="-1">TestCityA, July 15, 1993</span>
+      </footer>
+    </div>
+</template>
+<script>
+  // The video calls setState for each frame. The result depends only on the state.
+  let current = null;
+  window.setState = function (s) {
+    if (s.view !== current) {
+      const mount = document.getElementById("mount");
+      mount.replaceChildren(document.getElementById("view-" + s.view).content.cloneNode(true));
+      current = s.view;
+    }
+    document.documentElement.dataset.theme = s.theme;
+    const rows = document.querySelectorAll("#body-rows tr");
+    rows.forEach((row, i) => {
+      const k = Math.max(0, Math.min(1, (s.rows ?? 99) - i));
+      row.style.opacity = k;
+      row.style.transform = "translateX(" + ((1 - k) * 1.2) + "rem)";
+    });
+    document.querySelectorAll(".hot").forEach((n) => n.classList.remove("hot"));
+    if (s.hot) document.querySelector(s.hot)?.classList.add("hot");
+  };
+  // The video asks where a target is, to move the pointer there.
+  window.rectOf = function (selector) {
+    const r = document.querySelector(selector)?.getBoundingClientRect();
+    return r ? { x: r.x + r.width / 2, y: r.y + r.height / 2 } : null;
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Installed tools and render dumps. Everything else in this folder is source.
+node_modules/
+work/frames/
+work/stills/
+work/check/
+work/webview-data/
+*.cache
+.cache/

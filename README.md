@@ -4,6 +4,10 @@ A free, open-source rebuild of the screens and calculations of **Jagannatha Hora
 (Jyotish) program by P.V.R. Narasimha Rao, with its **own calculation engine**. The author agreed to a free,
 open-source rewrite. No JHora source code is used.
 
+[![Jhora Studio launch video: JHora's numbers, rebuilt from zero](brag-output/brag.gif)](brag-output/brag.mp4)
+
+*23-second video with the built-in sample chart: [MP4 with sound](brag-output/brag.mp4) · [poster](brag-output/brag.jpg)*
+
 **Status: early (0.1.0).** The engine calculates the main values of JHora's Basics and Dasas tabs, and the app shows
 them in JHora's layout. Every value is compared with JHora's own output on generated charts; see
 [`docs/00-status.md`](docs/00-status.md).
