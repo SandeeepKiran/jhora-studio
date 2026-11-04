@@ -1,0 +1,8 @@
+* text=auto
+*.ps1 text eol=crlf
+*.jhd text eol=crlf
+# Keep JHora's exports byte for byte.
+/tests/fixtures/generated/**/*.txt -text
+*.png binary
+*.ico binary
+*.se1 binary

@@ -1,0 +1,1018 @@
+<chart path>
+
+Natal Chart
+
+Date:          December 24, 2425
+Time:          19:05:28
+Time Zone:     2:00:00 (West of GMT)
+Place:         30 W 27' 45", 23 S 56' 28"
+               TestCity0011, TestLand
+Altitude:      0.00 meters
+
+Lunar Yr-Mo:   Parthiva - Margasira
+Tithi:         Pournimasya (Sa) (93.73% left)
+Vedic Weekday: Wednesday (Me)
+Nakshatra:     Rohini (Mo) (8.53% left)
+Yoga:          Subha (Su) (82.71% left)
+Karana:        Vishti (Sa) (87.46% left)
+Hora Lord:     Venus (5 min sign: Aq)
+Mahakala Hora: Venus (5 min sign: Ta)
+Kaala Lord:    Rahu (Mahakala: Rahu)
+
+Sunrise:       5:16:20
+Sunset:        18:44:59
+Janma Ghatis:  34.5469
+
+Ayanamsa:      29-47-32.17
+Sidereal Time: 1:18:44
+
+Body                    Longitude        Nakshatra Pada Rasi Navamsa
+
+Lagna                    8 Ge 14' 46.16" Ardr      1    Ge   Sg
+Sun - GK                 3 Sg 26' 34.70" Mool      2    Sg   Ta
+Moon - BK               22 Ta 11' 43.21" Rohi      4    Ta   Cn
+Mars - AK               25 Vi 34' 10.05" Chit      1    Vi   Le
+Mercury - PiK           13 Sc 44' 34.40" Anu       4    Sc   Sc
+Jupiter - AmK           25 Aq 27' 49.76" PBha      2    Aq   Ta
+Venus - DK               0 Cp 06' 57.39" USha      2    Cp   Cp
+Saturn - MK             21 Li 41' 03.99" Visa      1    Li   Ar
+Rahu - PK               16 Le 24' 16.48" PPha      1    Le   Le
+Ketu                    16 Aq 24' 16.48" Sata      3    Aq   Aq
+Maandi                   5 Sc 15' 00.16" Anu       1    Sc   Le
+Gulika                  24 Li 37' 22.92" Visa      2    Li   Ta
+Bhava Lagna              0 Cn 08' 19.98" Puna      4    Cn   Cn
+Hora Lagna              27 Cp 25' 13.22" Dhan      2    Cp   Vi
+Ghati Lagna             19 Li 15' 52.94" Swat      4    Li   Pi
+Vighati Lagna            8 Ge 29' 11.54" Ardr      1    Ge   Sg
+Varnada Lagna            8 Pi 14' 46.16" UBha      2    Pi   Ta
+Sree Lagna               7 Ta 31' 12.71" Krit      4    Ta   Pi
+Pranapada Lagna          9 Li 04' 19.50" Swat      1    Li   Sg
+Indu Lagna              22 Ge 11' 43.21" Puna      1    Ge   Ar
+Bhrigu Bindu             4 Cp 17' 59.84" USha      3    Cp   Aq
+Dhooma                  16 Ar 46' 34.70" Bhar      2    Ar   Vi
+Vyatipata               13 Pi 13' 25.30" UBha      3    Pi   Li
+Parivesha               13 Vi 13' 25.30" Hast      1    Vi   Ar
+Indra Chapa             16 Li 46' 34.70" Swat      4    Li   Pi
+Upaketu                  3 Sc 26' 34.70" Anu       1    Sc   Le
+Kaala                   12 Ge 49' 20.22" Ardr      2    Ge   Cp
+Mrityu                  26 Cn 13' 34.75" Asre      3    Cn   Aq
+Artha Prahara           21 Le 56' 02.62" PPha      3    Le   Li
+Yama Ghantaka           18 Vi 27' 35.46" Hast      3    Vi   Ge
+Prana Sphuta             5 Li 51' 13.73" Chit      4    Li   Sc
+Deha Sphuta             22 Sg 11' 08.56" PSha      3    Sg   Li
+Mrityu Sphuta           25 Sc 48' 15.12" Jye       3    Sc   Aq
+Sookshma TriSphuta      23 Aq 50' 37.41" PBha      2    Aq   Ta
+Tithi Sphuta            18 Vi 45' 08.50" Hast      3    Vi   Ge
+Yoga Sphuta (Sun-Moon)  25 Cp 38' 17.91" Dhan      1    Cp   Le
+Rahu Tithi Sphuta       12 Sg 57' 41.78" Mool      4    Sg   Cn
+Kshetra Sphuta          13 Li 13' 43.01" Swat      2    Li   Cp
+Beeja Sphuta            29 Cn 01' 21.85" Asre      4    Cn   Pi
+TriSphuta               25 Aq 03' 52.28" PBha      2    Aq   Ta
+ChatusSphuta            28 Li 30' 26.99" Visa      3    Li   Ge
+PanchaSphuta            14 Pi 54' 43.47" UBha      4    Pi   Sc
+V2                       8 Aq 14' 46.16" Sata      1    Aq   Sg
+V3                       8 Cn 14' 46.16" Push      2    Cn   Vi
+V4                       8 Li 14' 46.16" Swat      1    Li   Le
+V5                       8 Cn 14' 46.16" Push      2    Cn   Ta
+V6                       8 Aq 14' 46.16" Sata      1    Aq   Ar
+V7                       8 Pi 14' 46.16" UBha      2    Pi   Ta
+V8                       8 Aq 14' 46.16" Sata      1    Aq   Le
+V9                       8 Cn 14' 46.16" Push      2    Cn   Vi
+V10                      8 Li 14' 46.16" Swat      1    Li   Sg
+V11                      8 Cn 14' 46.16" Push      2    Cn   Ta
+V12                      8 Aq 14' 46.16" Sata      1    Aq   Ar
+Kunda                    7 Le 56' 19.11" Magh      3    Le   Ge
+Yoga Sphuta             28 Ar 58' 17.91" Krit      1    Ar   Sg
+Avayoga Sphuta           5 Sc 38' 17.91" Anu       1    Sc   Le
+
+Chara karaka Planet  Meaning of portfolio
+
+AK           Mars    Self
+AmK          Jupiter Minister (advisor)
+BK           Moon    Brother (associate)
+MK           Saturn  Mother (nourisher)
+PiK          Mercury Father (authority)
+PK           Rahu    Son (follower)
+GK           Sun     Cousin (rival)
+DK           Venus   Spouse (partner)
+
+Ashtakavarga of Rasi Chart:
+
+      Ar  Ta  Ge  Cn  Le  Vi  Li  Sc  Sg  Cp  Aq  Pi
+As   4   3   3*  4   5   4   4   5   3   2   6   6 
+Su   4   3   5   7   4   4   6   2   4*  3   1   5 
+Mo   2   5*  3   4   4   4   4   6   2   3   6   6 
+Ma   5   2   4   4   3   3*  4   3   3   3   1   4 
+Me   6   4   4   5   5   5   5   5*  3   5   2   5 
+Ju   4   2   5   4   3   8   4   5   6   2   6*  7 
+Ve   4   4   4   6   5   5   4   4   4   5*  4   3 
+Sa   2   0   6   5   4   3   3*  3   4   3   2   4 
+
+      Sodhya Pinda  Rasi Pinda  Graha Pinda
+As           173         112           61
+Su           137         104           33
+Mo           188         125           63
+Ma            99          69           30
+Me           110          80           30
+Ju           175          87           88
+Ve            60          40           20
+Sa           167         107           60
+
+Planet  Shadbala In rupas % Strength IshtaPhala KashtaPhala
+
+Sun     367.64   6.13     122.55     4.60       49.81
+Moon    448.55   7.48     124.60     54.91      4.90
+Mars    331.50   5.53     110.50     23.29      35.98
+Mercury 479.94   8.00     114.27     40.80      19.19
+Jupiter 403.15   6.72     103.37     22.28      36.29
+Venus   463.02   7.72     140.31     24.20      34.51
+Saturn  414.27   6.90     138.09     31.06      4.96
+
+Vaiseshikamsas Dasa Varga (10) Shodasa Varga (16)
+
+Sun            2-Paarijaata    3-Kusuma       
+Moon           3-Uttama        4-Nagapurusha  
+Mars           3-Uttama        4-Nagapurusha  
+Mercury                                       
+Jupiter        2-Paarijaata    2-Bhedaka      
+Venus                          2-Bhedaka      
+Saturn                         2-Bhedaka      
+Rahu                           4-Nagapurusha  
+Ketu                           2-Bhedaka      
+
+Vimsopaka Dasa Varga (10) Shodasa Varga (16) Sapta Varga (7) Shad Varga (6)
+
+Sun       10.68  (53.38%) 11.03  (55.13%)    12.45  (62.25%) 13.25  (66.25%)
+Moon      10.00  (50.00%) 11.48  (57.38%)    9.72  (48.62%)  11.35  (56.75%)
+Mars      11.65  (58.25%) 12.23  (61.13%)    12.05  (60.25%) 12.40  (62.00%)
+Mercury   12.45  (62.25%) 12.83  (64.13%)    12.25  (61.25%) 12.50  (62.50%)
+Jupiter   9.55  (47.75%)  8.68  (43.38%)     10.48  (52.38%) 8.30  (41.50%)
+Venus     13.90  (69.50%) 14.50  (72.50%)    14.50  (72.50%) 15.40  (77.00%)
+Saturn    12.18  (60.88%) 11.93  (59.63%)    15.02  (75.13%) 13.95  (69.75%)
+Rahu      8.75  (43.75%)  8.68  (43.38%)     10.00  (50.00%) 9.75  (48.75%)
+Ketu      13.57  (67.88%) 13.10  (65.50%)    11.53  (57.63%) 12.75  (63.75%)
+
+Planet  Age                 Alertness (D-1)   Mood (D-1)
+
+Sun     Baala (infant)      Swapna (dreaming) Mudita (delighted)
+Moon    Kumara (adolescent) Jaagrita (awake)  Deepta (glowing), Duhkhita (distressed), Garvita (proud)
+Mars    Baala (infant)      Sushupta (asleep) Deena (sad)
+Mercury Yuva (young)        Swapna (dreaming) Saanta (peaceful), Khala (mischievous)
+Jupiter Mrita (dead)        Swapna (dreaming) Duhkhita (distressed), Khala (mischievous)
+Venus   Mrita (dead)        Swapna (dreaming) Mudita (delighted), Khala (mischievous)
+Saturn  Vriddha (old)       Jaagrita (awake)  Deepta (glowing), Mudita (delighted), Garvita (proud)
+Rahu    Yuva (young)        Sushupta (asleep) Duhkhita (distressed), Khala (mischievous)
+Ketu    Yuva (young)        Swapna (dreaming) Deena (sad), Khala (mischievous)
+
+Planet  Activity
+
+Sun     Aagama (returning)
+Moon    Upavesana (sitting)
+Mars    Aagamana (coming)
+Mercury NrityaLipsa (desirous of dancing)
+Jupiter NrityaLipsa (desirous of dancing)
+Venus   Nidra (sleeping)
+Saturn  NrityaLipsa (desirous of dancing)
+Rahu    Upavesana (sitting)
+Ketu    Aagamana (coming)
+
+                      Rasi                       
++-----------------------------------------------+
+| \                   /   \                   / |
+|   \               /       \      Mo       /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /         |
+|Ra         x          As           x       AL  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /               \   3   /               \   |
+| /                   \   /                   \ |
+|          Ma           x                       |
+| \                   /   \                   / |
+|   \               /       \               /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|Gk       \   /                   \   /         |
+|Sa   GL    x          Su           x  Ke   Ju  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      Me       \       /      Ve       \   |
+| /     Md            \   /     HL            \ |
++-----------------------------------------------+
+ 
+Navamsa                                       D-9
++-----------------------------------------------+
+| \                   /   \                   / |
+|   \      Ve       /       \      Me       /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /         |
+|Ke         x          As           x       AL  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /               \   9   /               \   |
+| /                   \   /                   \ |
+|          GL           x          HL           |
+| \                   /   \                   / |
+|   \               /       \               /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /     Md  |
+|Sa         x                       x  Ra   Ma  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      Su       \       /      Mo       \   |
+| /     Ju   Gk       \   /                   \ |
++-----------------------------------------------+
+ 
+Hora                                     D-2 (US)
++-----------------------------------------------+
+| \                   /   \     Md            / |
+|   \               /       \      Me       /   |
+|     \           /           \           /     |
+|       \       /      Su       \       /       |
+|         \   /                   \   /         |
+|HL         x          As           x       Mo  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /               \   5   /      GL       \   |
+| /                   \   /                   \ |
+|          Ve           x    AL    Sa           |
+| \                   /   \                   / |
+|   \               /       \      Gk       /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /         |
+|           x          Ma           x           |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      Ju       \       /               \   |
+| /     Ra   Ke       \   /                   \ |
++-----------------------------------------------+
+ 
+Drekkana                                D-3 (Trd)
++-----------------------------------------------+
+| \                   /   \                   / |
+|   \               /       \      Ma       /   |
+|     \           /           \           /     |
+|       \       /      Sa       \       /       |
+|         \   /                   \   /         |
+|           x    Gk    As           x           |
+|         /   \                   /   \         |
+|       /       \      Ke       /       \       |
+|     /           \           /           \     |
+|   /      AL       \   3   /               \   |
+| /                   \   /                   \ |
+|          HL           x          Me           |
+| \                   /   \                   / |
+|   \               /       \               /   |
+|     \           /           \           /     |
+|       \       /      Ra       \       /       |
+|         \   /                   \   /         |
+|Ju         x          Su           x       GL  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      Md       \       /      Mo       \   |
+| /                   \   /     Ve            \ |
++-----------------------------------------------+
+ 
+Chaturthamsa                                  D-4
++-----------------------------------------------+
+| \                   /   \                   / |
+|   \      HL       /       \      Ke       /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|Md       \   /                   \   /         |
+|Mo   Ju    x          As           x  AL   Gk  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /               \   6   /               \   |
+| /                   \   /                   \ |
+|          Su           x          Ma           |
+| \                   /   \                   / |
+|   \               /       \               /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /         |
+|Ve         x                       x           |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      Me       \       /      Sa       \   |
+| /     Ra            \   /     GL            \ |
++-----------------------------------------------+
+ 
+Panchamsa                                     D-5
++-----------------------------------------------+
+| \                   /   \                   / |
+|   \      Me       /       \      Mo       /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /         |
+|Su         x          As           x  Ke   Ra  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      Md       \   11  /      HL       \   |
+| /                   \   /                   \ |
+|          Ve           x          Ma           |
+| \                   /   \                   / |
+|   \               /       \               /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /     AL  |
+|Sa   GL    x                       x  Gk   Ju  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /               \       /               \   |
+| /                   \   /                   \ |
++-----------------------------------------------+
+ 
+Shashthamsa                                   D-6
++-----------------------------------------------+
+| \                   /   \                   / |
+|   \               /       \      Su       /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|GL       \   /                   \   /     AL  |
+|Ra   Ke    x          As           x  HL   Ma  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      Gk       \   2   /               \   |
+| /                   \   /                   \ |
+|          Sa           x          Mo           |
+| \                   /   \                   / |
+|   \               /       \               /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /         |
+|Ju         x          Md           x           |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      Ve       \       /      Me       \   |
+| /                   \   /                   \ |
++-----------------------------------------------+
+ 
+Saptamsa                                D-7 (Trd)
++-----------------------------------------------+
+| \     Me            /   \                   / |
+|   \      Ma       /       \      Md       /   |
+|     \           /           \           /     |
+|       \       /      Ju       \       /       |
+|         \   /                   \   /         |
+|           x          As           x       Ke  |
+|         /   \                   /   \         |
+|       /       \      Ve       /       \       |
+|     /           \           /           \     |
+|   /               \   4   /               \   |
+| /                   \   /                   \ |
+|          AL           x          Mo           |
+| \                   /   \                   / |
+|   \               /       \               /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /         |
+|Ra         x          HL           x  Gk   Sa  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      Su       \       /      GL       \   |
+| /                   \   /                   \ |
++-----------------------------------------------+
+ 
+Ashtamsa                                      D-8
++-----------------------------------------------+
+| \                   /   \     GL            / |
+|   \      HL       /       \      Sa       /   |
+|     \           /           \           /     |
+|       \       /      Gk       \       /       |
+|         \   /                   \   /         |
+|           x          As           x       Su  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /               \   7   /               \   |
+| /                   \   /                   \ |
+|          Md           x          AL           |
+| \                   /   \                   / |
+|   \               /       \               /   |
+|     \           /           \           /     |
+|       \       /      Ra       \       /       |
+|         \   /                   \   /         |
+|Ma         x          Ve           x       Ju  |
+|         /   \                   /   \         |
+|       /       \      Ke       /       \       |
+|     /           \           /           \     |
+|   /      Me       \       /      Mo       \   |
+| /                   \   /                   \ |
++-----------------------------------------------+
+ 
+Dasamsa                                D-10 (Trd)
++-----------------------------------------------+
+| \                   /   \                   / |
+|   \      Ve       /       \      Ke       /   |
+|     \           /           \           /     |
+|       \       /      Mo       \       /       |
+|         \   /                   \   /     AL  |
+|Ju         x          As           x  Gk   HL  |
+|         /   \                   /   \         |
+|       /       \      Md       /       \       |
+|     /           \           /           \     |
+|   /               \   5   /               \   |
+| /                   \   /                   \ |
+|          Me           x          Sa           |
+| \                   /   \                   / |
+|   \               /       \               /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /         |
+|           x                       x       GL  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      Su       \       /               \   |
+| /     Ma   Ra       \   /                   \ |
++-----------------------------------------------+
+ 
+Rudramsa                                     D-11
++-----------------------------------------------+
+| \                   /   \                   / |
+|   \      Ra       /       \               /   |
+|     \           /           \           /     |
+|       \       /      Sa       \       /       |
+|         \   /                   \   /         |
+|Ve   Gk    x    GL    As           x       Ju  |
+|         /   \                   /   \         |
+|       /       \      HL       /       \       |
+|     /           \           /           \     |
+|   /               \   2   /               \   |
+| /                   \   /                   \ |
+|          Ma           x          Me           |
+| \                   /   \                   / |
+|   \               /       \               /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /         |
+|Su   AL    x          Mo           x           |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      Md       \       /      Ke       \   |
+| /                   \   /                   \ |
++-----------------------------------------------+
+ 
+Dwadasamsa                             D-12 (Trd)
++-----------------------------------------------+
+| \                   /   \                   / |
+|   \               /       \      Ke       /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /         |
+|HL   AL    x          As           x  Gk   Ma  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /               \   6   /               \   |
+| /                   \   /                   \ |
+|          Ju           x          Sa           |
+| \                   /   \                   / |
+|   \               /       \               /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|Ve       \   /                   \   /         |
+|Su   Mo    x                       x       GL  |
+|Md       /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      Ra       \       /      Me       \   |
+| /                   \   /                   \ |
++-----------------------------------------------+
+ 
+Shodasamsa                             D-16 (Trd)
++-----------------------------------------------+
+| \                   /   \     Sa            / |
+|   \      Gk       /       \      Me       /   |
+|     \           /           \           /     |
+|       \       /      Ve       \       /       |
+|         \   /                   \   /         |
+|HL         x    Ke    As           x       GL  |
+|         /   \                   /   \         |
+|       /       \      Ra       /       \       |
+|     /           \           /           \     |
+|   /      AL       \   1   /      Ma       \   |
+| /                   \   /                   \ |
+|          Mo           x          Su           |
+| \                   /   \                   / |
+|   \               /       \               /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /         |
+|           x          Md           x           |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      Ju       \       /               \   |
+| /                   \   /                   \ |
++-----------------------------------------------+
+ 
+Vimsamsa                               D-20 (Trd)
++-----------------------------------------------+
+| \                   /   \                   / |
+|   \      Mo       /       \               /   |
+|     \           /           \           /     |
+|       \       /      Ma       \       /       |
+|         \   /                   \   /         |
+|Md         x          As           x       AL  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      Ve       \   10  /      Ra       \   |
+| /                   \   /                   \ |
+|          Ju           x    HL    Su           |
+| \                   /   \                   / |
+|   \      GL       /       \      Ke       /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /         |
+|           x                       x       Me  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      Sa       \       /      Gk       \   |
+| /                   \   /                   \ |
++-----------------------------------------------+
+ 
+Siddhamsa                              D-24 (Trd)
++-----------------------------------------------+
+| \     Gk            /   \                   / |
+|   \      Ma       /       \      Sa       /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|AL       \   /                   \   /         |
+|Ju   HL    x          As           x       Mo  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /               \   11  /      Md       \   |
+| /                   \   /                   \ |
+|          Me           x          GL           |
+| \                   /   \                   / |
+|   \               /       \               /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /         |
+|           x                       x       Su  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      Ve       \       /      Ra       \   |
+| /                   \   /     Ke            \ |
++-----------------------------------------------+
+ 
+Nakshatramsa                           D-27 (Trd)
++-----------------------------------------------+
+| \     Ra            /   \                   / |
+|   \      Ma       /       \               /   |
+|     \           /           \           /     |
+|       \       /      Sa       \       /       |
+|HL       \   /                   \   /         |
+|Su   Ve    x          As           x       GL  |
+|         /   \                   /   \         |
+|       /       \      Md       /       \       |
+|     /           \           /           \     |
+|   /      Gk       \   2   /               \   |
+| /                   \   /                   \ |
+|          Ju           x          Mo           |
+| \                   /   \                   / |
+|   \               /       \               /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /         |
+|AL         x                       x       Me  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /               \       /      Ke       \   |
+| /                   \   /                   \ |
++-----------------------------------------------+
+ 
+Trimsamsa                                    D-30
++-----------------------------------------------+
+| \                   /   \                   / |
+|   \      Me       /       \      Mo       /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /         |
+|Su         x          As           x  Ke   Ra  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /               \   11  /      HL       \   |
+| /                   \   /                   \ |
+|          Ve           x          Ma           |
+| \                   /   \                   / |
+|   \               /       \               /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|Gk       \   /                   \   /         |
+|Sa   GL    x                       x  AL   Ju  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /               \       /      Md       \   |
+| /                   \   /                   \ |
++-----------------------------------------------+
+ 
+Khavedamsa                                   D-40
++-----------------------------------------------+
+| \                   /   \     Ra   Ke       / |
+|   \      Mo       /       \      Ju       /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /         |
+|Me         x          As           x       Gk  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      Md       \   11  /               \   |
+| /                   \   /                   \ |
+|          GL           x          AL           |
+| \                   /   \                   / |
+|   \               /       \               /   |
+|     \           /           \           /     |
+|       \       /      Ma       \       /       |
+|         \   /                   \   /         |
+|           x          Su           x  HL   Ve  |
+|         /   \                   /   \         |
+|       /       \      Sa       /       \       |
+|     /           \           /           \     |
+|   /               \       /               \   |
+| /                   \   /                   \ |
++-----------------------------------------------+
+ 
+Akshavedamsa                                 D-45
++-----------------------------------------------+
+| \                   /   \                   / |
+|   \               /       \               /   |
+|     \           /           \           /     |
+|       \       /      Sa       \       /       |
+|         \   /                   \   /         |
+|Ma         x          As           x       Ju  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /               \   9   /               \   |
+| /                   \   /                   \ |
+|          Md           x          HL           |
+| \                   /   \                   / |
+|   \               /       \               /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|Gk       \   /                   \   /     GL  |
+|Me   Ve    x                       x  Ke   Ra  |
+|         /   \                   /   \     AL  |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      Su       \       /               \   |
+| /     Mo            \   /                   \ |
++-----------------------------------------------+
+ 
+Shashtyamsa                            D-60 (Trd)
++-----------------------------------------------+
+| \                   /   \                   / |
+|   \      Gk       /       \      Md       /   |
+|     \           /           \           /     |
+|       \       /      Ke       \       /       |
+|         \   /                   \   /         |
+|Ma   GL    x          As           x           |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      Ve       \   7   /               \   |
+| /                   \   /                   \ |
+|          Mo           x          HL           |
+| \                   /   \                   / |
+|   \      AL       /       \               /   |
+|     \           /           \           /     |
+|       \       /      Ra       \       /       |
+|         \   /                   \   /         |
+|Me         x          Ju           x       Su  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /               \       /      Sa       \   |
+| /                   \   /                   \ |
++-----------------------------------------------+
+ 
+Navanavamsa                                  D-81
++-----------------------------------------------+
+| \                   /   \                   / |
+|   \      Md       /       \               /   |
+|     \           /           \           /     |
+|       \       /      Me       \       /       |
+|         \   /                   \   /     AL  |
+|Ma         x          As           x  Ke   Ju  |
+|         /   \                   /   \         |
+|       /       \      Sa       /       \       |
+|     /           \           /           \     |
+|   /               \   5   /               \   |
+| /                   \   /                   \ |
+|                       x                       |
+| \                   /   \                   / |
+|   \               /       \               /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /         |
+|Mo   Ra    x          GL           x       Gk  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      Su       \       /      HL       \   |
+| /     Ve            \   /                   \ |
++-----------------------------------------------+
+ 
+Ashtottaramsa                               D-108
++-----------------------------------------------+
+| \                   /   \                   / |
+|   \               /       \      Ma       /   |
+|     \           /           \           /     |
+|       \       /      Su       \       /       |
+|         \   /                   \   /         |
+|Ra         x          As           x           |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /               \   2   /      Md       \   |
+| /                   \   /                   \ |
+|                       x          Mo           |
+| \                   /   \                   / |
+|   \               /       \               /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /         |
+|Gk   AL    x          HL           x  Ke   Ve  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      Sa       \       /      Me       \   |
+| /                   \   /     Ju   GL       \ |
++-----------------------------------------------+
+ 
+Dwadasa-Dwadasamsa                          D-144
++-----------------------------------------------+
+| \     GL            /   \                   / |
+|   \      Ve       /       \      Mo       /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|Ke       \   /                   \   /         |
+|Ju   Sa    x          As           x       HL  |
+|Md       /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /               \   9   /      Me       \   |
+| /                   \   /                   \ |
+|                       x          Ma           |
+| \                   /   \                   / |
+|   \               /       \               /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /         |
+|AL         x                       x       Ra  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      Su       \       /               \   |
+| /     Gk            \   /                   \ |
++-----------------------------------------------+
+ 
+Vimsottari Dasa ():
+
+Moon  Moon 2416-11-02  Mars 2417-09-02  Rah 2418-03-30  
+      Jup 2419-10-03  Sat 2421-01-30  Merc 2422-09-02  
+      Ket 2424-01-30  Ven 2424-09-02  Sun 2426-04-30  
+Mars  Mars 2426-11-02  Rah 2427-03-28  Jup 2428-04-14  
+      Sat 2429-03-21  Merc 2430-04-30  Ket 2431-04-27  
+      Ven 2431-09-27  Sun 2432-11-26  Moon 2433-03-30  
+Rah  Rah 2433-11-02  Jup 2436-07-14  Sat 2438-12-08  
+     Merc 2441-10-15  Ket 2444-04-30  Ven 2445-05-18  
+     Sun 2448-05-18  Moon 2449-04-12  Mars 2450-10-15  
+Jup  Jup 2451-11-03  Sat 2453-12-20  Merc 2456-07-01  
+     Ket 2458-10-09  Ven 2459-09-15  Sun 2462-05-13  
+     Moon 2463-03-01  Mars 2464-07-01  Rah 2465-06-06  
+Sat  Sat 2467-11-03  Merc 2470-11-06  Ket 2473-07-14  
+     Ven 2474-08-24  Sun 2477-10-24  Moon 2478-10-06  
+     Mars 2480-05-03  Rah 2481-06-13  Jup 2484-04-18  
+Merc  Merc 2486-11-03  Ket 2489-03-28  Ven 2490-03-25  
+      Sun 2493-01-24  Moon 2493-12-02  Mars 2495-05-01  
+      Rah 2496-04-27  Jup 2498-11-18  Sat 2501-02-21  
+Ket  Ket 2503-11-04  Ven 2504-03-29  Sun 2505-05-29  
+     Moon 2505-10-07  Mars 2506-05-05  Rah 2506-10-04  
+     Jup 2507-10-23  Sat 2508-09-28  Merc 2509-11-07  
+Ven  Ven 2510-11-04  Sun 2514-03-02  Moon 2515-03-02  
+     Mars 2516-11-03  Rah 2518-01-02  Jup 2521-01-02  
+     Sat 2523-09-04  Merc 2526-11-04  Ket 2529-09-03  
+Sun  Sun 2530-11-04  Moon 2531-02-19  Mars 2531-08-23  
+     Rah 2531-12-28  Jup 2532-11-21  Sat 2533-09-10  
+     Merc 2534-08-22  Ket 2535-06-27  Ven 2535-11-04  
+
+Moola Dasa (dasa showing the root of events - past karma):
+
+Jup  Jup 2425-12-24  Ket 2426-07-21  Moon 2426-09-30  
+     Merc 2426-12-08  Rah 2427-08-08  Sat 2428-09-29  
+     Ven 2430-01-27  Sun 2431-02-13  Mars 2431-04-23  
+Ket  Ket 2431-12-25  Moon 2432-01-16  Merc 2432-02-08  
+     Rah 2432-04-28  Sat 2432-09-18  Ven 2433-02-24  
+     Sun 2433-07-03  Mars 2433-07-27  Jup 2433-10-17  
+Moon  Moon 2433-12-24  Merc 2434-01-16  Rah 2434-04-05  
+      Sat 2434-08-26  Ven 2435-02-02  Sun 2435-06-09  
+      Mars 2435-07-03  Jup 2435-09-24  Ket 2435-12-02  
+Merc  Merc 2435-12-25  Rah 2436-10-05  Sat 2438-02-02  
+      Ven 2439-08-26  Sun 2440-11-15  Mars 2441-02-01  
+      Jup 2441-11-15  Ket 2442-07-15  Moon 2442-10-06  
+Rah  Rah 2442-12-25  Sat 2445-04-05  Ven 2447-12-08  
+     Sun 2450-01-10  Mars 2450-05-28  Jup 2451-09-30  
+     Ket 2452-11-20  Moon 2453-04-05  Merc 2453-08-25  
+Sat  Sat 2454-12-25  Ven 2458-02-02  Sun 2460-07-14  
+     Mars 2460-12-24  Jup 2462-07-15  Ket 2463-11-15  
+     Moon 2464-04-22  Merc 2464-10-05  Rah 2466-04-23  
+Ven  Ven 2468-12-24  Sun 2470-11-27  Mars 2471-03-31  
+     Jup 2472-06-21  Ket 2473-07-09  Moon 2473-11-15  
+     Merc 2474-03-19  Rah 2475-06-09  Sat 2477-07-15  
+Sun  Sun 2479-12-25  Mars 2480-01-17  Jup 2480-04-05  
+     Ket 2480-06-15  Moon 2480-07-09  Merc 2480-08-02  
+     Rah 2480-10-23  Sat 2481-03-08  Ven 2481-08-20  
+Mars  Mars 2481-12-25  Jup 2482-10-06  Ket 2483-06-04  
+      Moon 2483-08-26  Merc 2483-11-16  Rah 2484-08-25  
+      Sat 2485-12-25  Ven 2487-07-15  Sun 2488-10-06  
+
+Ashtottari Dasa (conditional nakshatra dasa):
+
+Ven  Ven 2412-07-30  Sun 2416-08-30  Moon 2417-10-31  
+     Mars 2420-09-30  Merc 2422-04-18  Sat 2425-08-10  
+     Jup 2427-07-20  Rah 2431-03-29  
+Sun  Sun 2433-07-30  Moon 2433-11-30  Mars 2434-10-01  
+     Merc 2435-03-09  Sat 2436-02-17  Jup 2436-09-10  
+     Rah 2437-10-01  Ven 2438-05-29  
+Moon  Moon 2439-07-31  Mars 2441-08-31  Merc 2442-10-11  
+      Sat 2445-02-16  Jup 2446-07-10  Rah 2449-02-26  
+      Ven 2450-10-31  Sun 2453-10-01  
+Mars  Mars 2454-07-31  Merc 2455-03-02  Sat 2456-06-04  
+      Jup 2457-03-02  Rah 2458-07-31  Ven 2459-06-19  
+      Sun 2461-01-08  Moon 2461-06-19  
+Merc  Merc 2462-07-31  Sat 2465-04-01  Jup 2466-10-31  
+      Rah 2469-10-28  Ven 2471-09-18  Sun 2475-01-05  
+      Moon 2475-12-17  Mars 2478-04-25  
+Sat  Sat 2479-07-31  Jup 2480-07-02  Rah 2482-04-04  
+     Ven 2483-05-16  Sun 2485-04-25  Moon 2485-11-17  
+     Mars 2487-04-05  Merc 2488-01-02  
+Jup  Jup 2489-07-31  Rah 2492-12-03  Ven 2495-01-12  
+     Sun 2498-09-24  Moon 2499-10-15  Mars 2502-06-03  
+     Merc 2503-11-02  Sat 2506-10-29  
+Rah  Rah 2508-08-01  Ven 2509-12-01  Sun 2512-03-29  
+     Moon 2512-12-01  Mars 2514-08-01  Merc 2515-06-20  
+     Sat 2517-05-09  Jup 2518-06-20  
+
+Kalachakra Dasa (From Moon of D-1, Apasavya, Paramayush: 86 yr, Deha: Sc, Jiva: Pi):
+
+Cn (Rohi4)  Pi (UPha1) 2412-02-23  Ar (PPha4) 2414-03-30  Ta (PPha3) 2415-09-22  
+            Ge (PPha2) 2419-01-29  Le (PPha1) 2420-12-20  Cn (Magh4) 2422-01-07  
+            Vi (Magh3) 2426-06-05  Li (Magh2) 2428-04-24  Sc (Magh1) 2431-09-07  
+Le (Mrig1)  Pi (Asre4) 2433-02-22  Aq (Asre3) 2433-09-26  Cp (Asre2) 2433-12-18  
+            Sg (Asre1) 2434-03-11  Sc (Push4) 2434-10-13  Li (Push3) 2435-03-07  
+            Vi (Push2) 2436-02-10  Le (Push1) 2436-08-22  Cn (Puna4) 2436-12-06  
+Ge (Mrig2)  Ge (Puna3) 2438-02-22  Ta (Puna2) 2439-02-14  Ar (Puna1) 2440-11-11  
+            Sg (Ardr4) 2441-08-15  Cp (Ardr3) 2442-09-16  Aq (Ardr2) 2443-02-18  
+            Pi (Ardr1) 2443-07-29  Ar (Mrig4) 2444-08-28  Ta (Mrig3) 2445-05-30  
+Ta (Mrig3)  Ge (Mrig2) 2447-02-23  Le (Mrig1) 2448-11-06  Cn (Rohi4) 2449-10-15  
+            Vi (Rohi3) 2453-09-28  Li (Rohi2) 2455-06-06  Sc (Rohi1) 2458-06-10  
+            Pi (Krit4) 2459-10-07  Aq (Krit3) 2461-08-24  Cp (Krit2) 2462-05-24  
+Ar (Mrig4)  Sg (Krit1) 2463-02-23  Sc (Bhar4) 2463-11-08  Li (Bhar3) 2464-05-02  
+            Vi (Bhar2) 2465-06-16  Le (Bhar1) 2466-02-01  Cn (Aswi4) 2466-06-09  
+            Ge (Aswi3) 2467-11-30  Ta (Aswi2) 2468-07-16  Ar (Aswi1) 2469-08-30  
+Pi (Ardr1)  Pi (Reva4) 2470-02-23  Aq (Reva3) 2471-04-23  Cp (Reva2) 2471-10-13  
+            Sg (Reva1) 2472-03-28  Sc (UBha4) 2473-05-27  Li (UBha3) 2474-03-20  
+            Vi (UBha2) 2476-01-29  Le (UBha1) 2477-02-14  Cn (PBha4) 2477-09-17  
+Aq (Ardr2)  Ge (PBha3) 2480-02-23  Ta (PBha2) 2480-08-02  Ar (PBha1) 2481-05-08  
+            Sg (Sata4) 2481-09-11  Cp (Sata3) 2482-03-03  Aq (Sata2) 2482-05-13  
+            Pi (Sata1) 2482-07-24  Ar (Dhan4) 2483-01-15  Ta (Dhan3) 2483-05-17  
+Cp (Ardr3)  Ge (Dhan2) 2484-02-23  Le (Dhan1) 2484-07-29  Cn (Srav4) 2484-10-24  
+            Vi (Srav3) 2485-10-20  Li (Srav2) 2486-03-20  Sc (Srav1) 2486-12-22  
+            Pi (USha4) 2487-04-19  Aq (USha3) 2487-10-12  Cp (USha2) 2487-12-19  
+Sg (Ardr4)  Sg (USha1) 2488-02-23  Sc (PSha4) 2489-02-22  Li (PSha3) 2489-11-08  
+            Vi (PSha2) 2491-06-13  Le (PSha1) 2492-05-06  Cn (Mool4) 2492-11-08  
+            Ge (Mool3) 2494-12-14  Ta (Mool2) 2495-11-09  Ar (Mool1) 2497-06-12  
+
+Narayana Dasa of D-1 chart (a versatile phalita rasi dasa):
+
+Sg  Aq 2425-12-24  Pi 2426-02-21  Ar 2426-04-23  
+    Ta 2426-06-24  Ge 2426-08-26  Cn 2426-10-26  
+    Le 2426-12-25  Vi 2427-02-22  Li 2427-04-23  
+    Sc 2427-06-24  Sg 2427-08-26  Cp 2427-10-26  
+Le  Li 2427-12-25  Vi 2428-08-25  Le 2429-04-22  
+    Cn 2429-12-24  Ge 2430-08-26  Ta 2431-04-23  
+    Ar 2431-12-25  Pi 2432-08-25  Aq 2433-04-22  
+    Cp 2433-12-24  Sg 2434-08-26  Sc 2435-04-23  
+Ar  Cp 2435-12-25  Aq 2436-05-23  Pi 2436-10-26  
+    Ar 2437-03-23  Ta 2437-08-25  Ge 2438-01-23  
+    Cn 2438-06-24  Le 2438-11-25  Vi 2439-04-23  
+    Li 2439-09-26  Sc 2440-02-22  Sg 2440-07-25  
+Pi  Sc 2440-12-24  Li 2441-01-23  Vi 2441-02-21  
+    Le 2441-03-23  Cn 2441-04-22  Ge 2441-05-23  
+    Ta 2441-06-24  Ar 2441-07-25  Pi 2441-08-25  
+    Aq 2441-09-25  Cp 2441-10-26  Sg 2441-11-25  
+Sc  Cp 2441-12-24  Sg 2442-03-23  Sc 2442-06-24  
+    Li 2442-09-26  Vi 2442-12-25  Le 2443-03-24  
+    Cn 2443-06-24  Ge 2443-09-26  Ta 2443-12-25  
+    Ar 2444-03-23  Pi 2444-06-23  Aq 2444-09-25  
+Cn  Li 2444-12-24  Sc 2445-03-23  Sg 2445-06-24  
+    Cp 2445-09-25  Aq 2445-12-24  Pi 2446-03-23  
+    Ar 2446-06-24  Ta 2446-09-26  Ge 2446-12-25  
+    Cn 2447-03-24  Le 2447-06-24  Vi 2447-09-26  
+Ge  Aq 2447-12-25  Pi 2448-05-23  Ar 2448-10-26  
+    Ta 2449-03-23  Ge 2449-08-25  Cn 2450-01-23  
+    Le 2450-06-24  Vi 2450-11-25  Li 2451-04-23  
+    Sc 2451-09-26  Sg 2452-02-22  Cp 2452-07-25  
+Aq  Li 2452-12-24  Vi 2453-05-23  Le 2453-10-26  
+    Cn 2454-03-23  Ge 2454-08-26  Ta 2455-01-23  
+    Ar 2455-06-24  Pi 2455-11-25  Aq 2456-04-22  
+    Cp 2456-09-25  Sg 2457-02-21  Sc 2457-07-25  
+Li  Cp 2457-12-24  Aq 2458-03-23  Pi 2458-06-24  
+    Ar 2458-09-26  Ta 2458-12-25  Ge 2459-03-24  
+    Cn 2459-06-24  Le 2459-09-26  Vi 2459-12-25  
+    Li 2460-03-23  Sc 2460-06-23  Sg 2460-09-25  
+Vi  Sc 2460-12-24  Li 2461-10-26  Vi 2462-08-26  
+    Le 2463-06-24  Cn 2464-04-22  Ge 2465-02-21  
+    Ta 2465-12-25  Ar 2466-10-26  Pi 2467-08-26  
+    Aq 2468-06-24  Cp 2469-04-23  Sg 2470-02-22  
+Ta  Cp 2470-12-25  Sg 2471-08-26  Sc 2472-04-22  
+    Li 2472-12-24  Vi 2473-08-26  Le 2474-04-23  
+    Cn 2474-12-25  Ge 2475-08-26  Ta 2476-04-22  
+    Ar 2476-12-24  Pi 2477-08-26  Aq 2478-04-23  
+Cp  Li 2478-12-25  Sc 2479-04-23  Sg 2479-08-26  
+    Cp 2479-12-25  Aq 2480-04-22  Pi 2480-08-25  
+    Ar 2480-12-24  Ta 2481-04-23  Ge 2481-08-26  
+    Cn 2481-12-25  Le 2482-04-23  Vi 2482-08-26  
+
+Sudasa (phalita dasa showing Lakshmi's blessings):
+
+Aq  Aq 2425-12-24  Cp 2426-04-15  Sg 2426-08-10  
+    Sc 2426-12-02  Li 2427-03-23  Vi 2427-07-17  
+    Le 2427-11-10  Cn 2428-02-29  Ge 2428-06-22  
+    Ta 2428-10-17  Ar 2429-02-05  Pi 2429-05-30  
+Sc  Ta 2429-09-24  Ar 2429-12-23  Pi 2430-03-22  
+    Aq 2430-06-23  Cp 2430-09-24  Sg 2430-12-23  
+    Sc 2431-03-22  Li 2431-06-23  Vi 2431-09-25  
+    Le 2431-12-24  Cn 2432-03-22  Ge 2432-06-22  
+Le  Aq 2432-09-24  Cp 2433-05-22  Sg 2434-01-22  
+    Sc 2434-09-24  Li 2435-05-23  Vi 2436-01-22  
+    Le 2436-09-24  Cn 2437-05-22  Ge 2438-01-22  
+    Ta 2438-09-24  Ar 2439-05-23  Pi 2440-01-22  
+Ta  Ta 2440-09-24  Ar 2441-05-22  Pi 2442-01-22  
+    Aq 2442-09-24  Cp 2443-05-23  Sg 2444-01-22  
+    Sc 2444-09-24  Li 2445-05-22  Vi 2446-01-22  
+    Le 2446-09-24  Cn 2447-05-23  Ge 2448-01-22  
+Sg  Sg 2448-09-24  Cp 2448-11-23  Aq 2449-01-21  
+    Pi 2449-03-22  Ar 2449-05-22  Ta 2449-07-24  
+    Ge 2449-09-24  Cn 2449-11-24  Le 2450-01-22  
+    Vi 2450-03-22  Li 2450-05-22  Sc 2450-07-24  
+Vi  Vi 2450-09-24  Le 2451-07-24  Cn 2452-05-22  
+    Ge 2453-03-22  Ta 2454-01-22  Ar 2454-11-24  
+    Pi 2455-09-25  Aq 2456-07-24  Cp 2457-05-22  
+    Sg 2458-03-22  Sc 2459-01-22  Li 2459-11-24  
+Ge  Sg 2460-09-24  Cp 2461-02-20  Aq 2461-07-24  
+    Pi 2461-12-23  Ar 2462-05-22  Ta 2462-10-25  
+    Ge 2463-03-22  Cn 2463-08-25  Le 2464-01-22  
+    Vi 2464-06-22  Li 2464-11-23  Sc 2465-04-21  
+Pi  Vi 2465-09-24  Le 2465-10-25  Cn 2465-11-24  
+    Ge 2465-12-23  Ta 2466-01-22  Ar 2466-02-20  
+    Pi 2466-03-22  Aq 2466-04-22  Cp 2466-05-23  
+    Sg 2466-06-23  Sc 2466-07-24  Li 2466-08-25  
+Li  Li 2466-09-25  Sc 2466-12-24  Sg 2467-03-23  
+    Cp 2467-06-23  Aq 2467-09-25  Pi 2467-12-24  
+    Ar 2468-03-22  Ta 2468-06-22  Ge 2468-09-24  
+    Cn 2468-12-23  Le 2469-03-22  Vi 2469-06-23  
+Cn  Cp 2469-09-24  Sg 2469-12-23  Sc 2470-03-22  
+    Li 2470-06-23  Vi 2470-09-25  Le 2470-12-24  
+    Cn 2471-03-23  Ge 2471-06-23  Ta 2471-09-25  
+    Ar 2471-12-24  Pi 2472-03-22  Aq 2472-06-22  
+Ar  Li 2472-09-24  Sc 2473-02-20  Sg 2473-07-24  
+    Cp 2473-12-23  Aq 2474-05-23  Pi 2474-10-25  
+    Ar 2475-03-23  Ta 2475-08-25  Ge 2476-01-22  
+    Cn 2476-06-22  Le 2476-11-24  Vi 2477-04-21  
+Cp  Cp 2477-09-24  Sg 2478-01-22  Sc 2478-05-23  
+    Li 2478-09-25  Vi 2479-01-22  Le 2479-05-23  
+    Cn 2479-09-25  Ge 2480-01-22  Ta 2480-05-22  
+    Ar 2480-09-24  Pi 2481-01-22  Aq 2481-05-22  
+

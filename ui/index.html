@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jhora Studio</title>
+    <script src="theme-init.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <main id="start" class="start">
+      <h1>Jhora Studio</h1>
+      <p class="tagline">The screens of Jagannatha Hora, easy to read, with its own calculation engine.</p>
+      <div class="actions">
+        <button type="button" id="open-sample" class="primary">Open the sample chart</button>
+        <button type="button" id="open-file">Open a chart file…</button>
+      </div>
+      <p id="busy" class="note" role="status" aria-live="polite"></p>
+      <p id="error" class="error" role="alert"></p>
+      <button type="button" class="quiet open-settings">Settings</button>
+      <p id="version" class="note"></p>
+    </main>
+
+    <div id="app" class="screen" hidden>
+      <header class="topbar">
+        <nav class="tabs" id="main-tabs" aria-label="JHora tabs">
+          <button type="button" aria-disabled="true" title="Not built yet.">Chakras</button>
+          <button type="button" data-tab="basics">Basics</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Strengths</button>
+          <button type="button" data-tab="dasas">Dasas</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Transits</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Tajaka</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Tithi Pravesha</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Mundane</button>
+          <button type="button" aria-disabled="true" title="Not built yet.">Miscellany</button>
+        </nav>
+        <span class="topbar-actions">
+          <button type="button" class="quiet open-settings">Settings</button>
+          <button type="button" id="back">Open chart…</button>
+        </span>
+      </header>
+      <p id="screen-error" class="error banner" role="alert" hidden></p>
+
+      <div class="workspace" id="workspace">
+        <section class="charts side" aria-label="Natal charts">
+          <figure class="chart-box">
+            <figcaption><span class="chart-name">Rasi</span> Natal Chart</figcaption>
+            <div id="rasi-chart" class="chart-area"></div>
+          </figure>
+          <figure class="chart-box">
+            <figcaption><span class="chart-name">D-9</span> Natal Chart</figcaption>
+            <div id="navamsa-chart" class="chart-area"></div>
+          </figure>
+          <p class="chart-notes">Arudha padas (AL, A2 … A12, UL) and Pranapada (PP): not built yet.</p>
+        </section>
+
+        <!-- Basics -->
+        <div class="panel keyinfo" data-panel="basics/keyinfo">
+          <section class="bodies" aria-labelledby="bodies-heading">
+            <h2 id="bodies-heading">Bodies</h2>
+            <p class="legend"><span class="approx-mark">≈</span> The sign, nakshatra, pada and navamsa match JHora. The seconds can differ by up to 0.3″.</p>
+            <div class="table-wrap" tabindex="0" role="region" aria-labelledby="bodies-heading">
+              <table>
+                <caption class="visually-hidden">Bodies: longitude, nakshatra, pada, rasi and navamsa</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Body</th>
+                    <th scope="col" class="num">Longitude</th>
+                    <th scope="col">Nakshatra</th>
+                    <th scope="col">Pada</th>
+                    <th scope="col">Rasi</th>
+                    <th scope="col">Navamsa</th>
+                  </tr>
+                </thead>
+                <tbody id="body-rows"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="natal" tabindex="0" aria-labelledby="natal-heading">
+            <h2 id="natal-heading">Natal Chart</h2>
+            <dl id="natal-fields"></dl>
+          </section>
+          <section class="bav" tabindex="0" aria-labelledby="bav-heading">
+            <h2 id="bav-heading">D-1 of the Natal Chart</h2>
+            <p class="not-available"><strong>Not built yet.</strong> Bhinna and sarva ashtakavarga.</p>
+          </section>
+        </div>
+        <section tabindex="0" class="panel" data-panel="basics/houses" aria-labelledby="houses-heading">
+          <h2 id="houses-heading">Houses</h2>
+          <p class="not-available"><strong>Not built yet.</strong> House cusps and the planets in each house.</p>
+        </section>
+        <section tabindex="0" class="panel" data-panel="basics/amsa" aria-labelledby="amsa-heading">
+          <h2 id="amsa-heading">Amsa rulers</h2>
+          <p class="not-available"><strong>Not built yet.</strong> The ruler of each body in the divisional charts.</p>
+        </section>
+        <section tabindex="0" class="panel" data-panel="basics/kp" aria-labelledby="kp-heading">
+          <h2 id="kp-heading">KP</h2>
+          <p class="not-available"><strong>Not built yet.</strong> KP nakshatra lords and sub lords.</p>
+        </section>
+
+        <!-- Dasas -->
+        <section tabindex="0" class="panel dasa-panel" data-panel="dasas/nakshatra" aria-label="Nakshatra dasas">
+          <div id="dasa-view"></div>
+        </section>
+        <section tabindex="0" class="panel" data-panel="dasas/rasi" aria-labelledby="rasi-dasa-heading">
+          <h2 id="rasi-dasa-heading">Rasi dasas</h2>
+          <p class="not-available"><strong>Not built yet.</strong> Sudasa (JHora's default here), Narayana and the other rasi dasas.</p>
+        </section>
+        <section tabindex="0" class="panel" data-panel="dasas/other" aria-labelledby="other-dasa-heading">
+          <h2 id="other-dasa-heading">Other dasas</h2>
+          <p class="not-available"><strong>Not built yet.</strong> Moola (JHora's default here), Ashtottari, Kalachakra and the others.</p>
+        </section>
+      </div>
+
+      <footer class="bottombar">
+        <nav class="tabs subtabs" id="bottom-subtabs" aria-label="Sub-tabs"></nav>
+        <span id="chart-label" class="chart-label" tabindex="-1"></span>
+      </footer>
+    </div>
+
+    <dialog id="settings" aria-labelledby="settings-title">
+      <form method="dialog" class="settings-form">
+        <h2 id="settings-title">Settings</h2>
+        <fieldset>
+          <legend>Theme</legend>
+          <div class="theme-choices">
+            <label class="theme-card"><input type="radio" name="theme" value="system"><span class="swatch swatch-system" aria-hidden="true"></span>Follow the system</label>
+            <label class="theme-card"><input type="radio" name="theme" value="daylight"><span class="swatch swatch-daylight" aria-hidden="true"></span>Daylight</label>
+            <label class="theme-card"><input type="radio" name="theme" value="night"><span class="swatch swatch-night" aria-hidden="true"></span>Night</label>
+            <label class="theme-card"><input type="radio" name="theme" value="parchment"><span class="swatch swatch-parchment" aria-hidden="true"></span>Parchment</label>
+            <label class="theme-card"><input type="radio" name="theme" value="contrast"><span class="swatch swatch-contrast" aria-hidden="true"></span>High contrast</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Text size</legend>
+          <div class="size-choices">
+            <label><input type="radio" name="text-size" value="standard"> Standard</label>
+            <label><input type="radio" name="text-size" value="large"> Large</label>
+            <label><input type="radio" name="text-size" value="xlarge"> Extra large</label>
+          </div>
+        </fieldset>
+        <div class="dialog-actions">
+          <button type="submit" class="primary">Done</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

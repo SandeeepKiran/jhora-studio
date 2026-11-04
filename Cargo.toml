@@ -1,0 +1,16 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/jhd",
+    "crates/swisseph-sys",
+    "crates/jhora-engine",
+    "crates/answer-key",
+    "tools/jhora-oracle",
+    "tools/parity",
+    "src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"

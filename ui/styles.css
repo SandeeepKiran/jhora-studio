@@ -1,0 +1,713 @@
+/* Use rem units only. Then the text-size setting changes every screen.
+   The themes follow the sister project Jhora Kundli, which the maintainer approved. */
+
+:root,
+:root[data-theme="daylight"] {
+  color-scheme: light;
+  --bg: #f2f3f7;
+  --surface: #ffffff;
+  --surface-2: #f5f6fa;
+  --text: #1a1f2e;
+  --muted: #586074;
+  --border: #d8dce6;
+  --accent: #3f3db5;
+  --on-accent: #ffffff;
+  --accent-soft: #e9e9fb;
+  --error: #b42318;
+  --shadow: 0 1px 2px rgb(16 24 40 / 6%), 0 1px 3px rgb(16 24 40 / 8%);
+  --chart-bg: #fffdf8;
+  --chart-line: #8a92a6;
+  --chart-planet: #1a1f2e;
+  --chart-special: #5d6578;
+  --chart-lagna: #b54708;
+  --chart-sign: #6b7386;
+}
+
+:root[data-theme="night"] {
+  color-scheme: dark;
+  --bg: #0d1016;
+  --surface: #151922;
+  --surface-2: #1b202b;
+  --text: #e8ebf1;
+  --muted: #a2aabb;
+  --border: #2a303d;
+  --accent: #a8b3ff;
+  --on-accent: #111433;
+  --accent-soft: #232947;
+  --error: #f4a39b;
+  --shadow: 0 1px 2px rgb(0 0 0 / 40%);
+  --chart-bg: #11151c;
+  --chart-line: #5a637a;
+  --chart-planet: #f0f2f7;
+  --chart-special: #a2aabb;
+  --chart-lagna: #fbbf24;
+  --chart-sign: #8d96aa;
+}
+
+:root[data-theme="parchment"] {
+  color-scheme: light;
+  --bg: #ece3d1;
+  --surface: #faf5ea;
+  --surface-2: #f3ebdb;
+  --text: #2a2116;
+  --muted: #66563f;
+  --border: #d6c8ad;
+  --accent: #8a3a12;
+  --on-accent: #fff8ec;
+  --accent-soft: #f1dfc6;
+  --error: #9f1d1d;
+  --shadow: 0 1px 2px rgb(60 40 10 / 10%);
+  --chart-bg: #fffaf0;
+  --chart-line: #a6957a;
+  --chart-planet: #2a2116;
+  --chart-special: #66563f;
+  --chart-lagna: #a1361b;
+  --chart-sign: #7a684e;
+}
+
+:root[data-theme="contrast"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #000000;
+  --surface-2: #121212;
+  --text: #ffffff;
+  --muted: #e6e6e6;
+  --border: #ffffff;
+  --accent: #ffd60a;
+  --on-accent: #000000;
+  --accent-soft: #333000;
+  --error: #ff9b8f;
+  --shadow: none;
+  --chart-bg: #000000;
+  --chart-line: #ffffff;
+  --chart-planet: #ffffff;
+  --chart-special: #9fdcff;
+  --chart-lagna: #ffd60a;
+  --chart-sign: #e6e6e6;
+}
+
+:root {
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  font-size: 112.5%;
+  line-height: 1.5;
+}
+
+:root[data-text-size="large"] {
+  font-size: 125%;
+}
+
+:root[data-text-size="xlarge"] {
+  font-size: 140%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 650;
+}
+
+/* Click targets: 2.75rem is 49.5 px at the standard text size (48 px or more). */
+button {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled, [aria-disabled="true"]) {
+  border-color: var(--accent);
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+button.quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--accent);
+}
+
+button[aria-disabled="true"] {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+button.link {
+  padding: 0.1rem 0.4rem;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.note {
+  color: var(--muted);
+}
+
+.error {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.banner {
+  margin: 0.6rem 0.6rem 0;
+  padding: 0.5rem 0.9rem;
+  border: 2px solid var(--error);
+  border-radius: 0.6rem;
+  background: var(--surface);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A part of a screen that the engine does not calculate yet. It must never look like a value. */
+.not-available {
+  margin: 0.25rem 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.not-available strong {
+  color: var(--text);
+}
+
+td.not-built {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* "≈": the seconds can differ from JHora. Shown with a word in the legend, so colour is not the only sign. */
+.approx-mark {
+  color: var(--chart-lagna);
+  font-weight: 700;
+}
+
+.legend {
+  margin: 0 0 0.4rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+dd.partial {
+  color: var(--muted);
+}
+
+/* ---- Start page ---- */
+
+.start {
+  min-height: 100vh;
+  box-sizing: border-box;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.start h1 {
+  margin-bottom: 0.5rem;
+  font-size: 2.5rem;
+}
+
+.tagline {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.start .open-settings {
+  align-self: flex-start;
+  margin-top: 1rem;
+  padding-inline: 0;
+}
+
+/* ---- The screen of one chart: the same layout as JHora ---- */
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.topbar,
+.bottombar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--surface);
+}
+
+.topbar {
+  border-bottom: 1px solid var(--border);
+}
+
+.bottombar {
+  border-top: 1px solid var(--border);
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+.chart-label {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+}
+
+.tabs button {
+  padding: 0.25rem 0.75rem;
+  border-color: transparent;
+  background: transparent;
+}
+
+.tabs button[aria-current="page"] {
+  background: var(--accent-soft);
+  font-weight: 700;
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+.workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+  padding: 0.6rem;
+}
+
+.side,
+.panel > section,
+.panel:not(.keyinfo) {
+  min-width: 0;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.panel.keyinfo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+.panel h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+/* ---- Charts ---- */
+
+.charts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.chart-box {
+  flex: 1 1 18rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chart-box figcaption {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.chart-name {
+  color: var(--text);
+  font-weight: 700;
+  margin-right: 0.3rem;
+}
+
+.chart-area {
+  aspect-ratio: 1;
+}
+
+svg.chart {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.chart-frame {
+  fill: var(--chart-bg);
+  stroke: var(--chart-line);
+  stroke-width: 0.6;
+}
+
+.chart-lines {
+  fill: none;
+  stroke: var(--chart-line);
+  stroke-width: 0.45;
+}
+
+.chart-label,
+.chart-sign {
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+.chart-planet {
+  fill: var(--chart-planet);
+  font-weight: 600;
+}
+
+.chart-lagna {
+  fill: var(--chart-lagna);
+  font-weight: 700;
+}
+
+.chart-special {
+  fill: var(--chart-special);
+  font-weight: 500;
+}
+
+.chart-sign {
+  fill: var(--chart-sign);
+}
+
+.chart-notes {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---- Tables and fields ---- */
+
+.table-wrap {
+  overflow: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  padding: 0.25rem 0.6rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 600;
+  border-bottom: 2px solid var(--border);
+}
+
+tbody th {
+  font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--surface-2);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+#natal-fields {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.2rem 1rem;
+  margin: 0;
+}
+
+#natal-fields dt {
+  color: var(--muted);
+}
+
+#natal-fields dd {
+  margin: 0;
+  font-weight: 600;
+  white-space: pre-line;
+}
+
+#natal-fields .group-start {
+  margin-top: 0.75rem;
+}
+
+/* ---- Dasas ---- */
+
+.dasa-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.dasa-title {
+  color: var(--accent);
+}
+
+.dasa-subtitle {
+  margin: 0.75rem 0 0.25rem;
+  font-weight: 600;
+}
+
+.dasa-table {
+  width: auto;
+  font-size: 1.05rem;
+}
+
+.dasa-table th,
+.dasa-table td {
+  padding: 0.15rem 0.6rem;
+}
+
+.dasa-table .date,
+.dasa-table .time {
+  font-variant-numeric: tabular-nums;
+}
+
+.dasa-table .time,
+.dasa-table .dash {
+  color: var(--muted);
+}
+
+.dasa-help {
+  margin-top: 1rem;
+  padding-left: 1.2rem;
+}
+
+/* ---- Wide windows: JHora's layout. The screen fills the window and each pane scrolls inside itself. ---- */
+
+@media (min-width: 70rem) {
+  .screen {
+    height: 100vh;
+  }
+
+  .workspace {
+    min-height: 0;
+    grid-template-columns: minmax(16rem, 24rem) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .panel {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .panel.keyinfo {
+    overflow: hidden;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-areas:
+      "bodies bodies"
+      "natal bav";
+  }
+
+  .keyinfo > section {
+    overflow: auto;
+  }
+
+  .bodies {
+    grid-area: bodies;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .bodies .table-wrap {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .natal {
+    grid-area: natal;
+  }
+
+  .bav {
+    grid-area: bav;
+  }
+
+  .side {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    overflow: auto;
+  }
+
+  .side .chart-box {
+    flex: none;
+  }
+}
+
+/* ---- Settings dialog ---- */
+
+dialog {
+  width: min(40rem, calc(100vw - 2rem));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 35%);
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.4rem 1.6rem;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+legend {
+  margin-bottom: 0.5rem;
+  font-weight: 650;
+}
+
+.theme-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.6rem;
+}
+
+.theme-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+
+.theme-card:has(input:checked) {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.theme-card input {
+  position: absolute;
+  opacity: 0;
+}
+
+.theme-card:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.swatch {
+  height: 3rem;
+  border-radius: 0.4rem;
+  border: 1px solid rgb(127 127 127 / 35%);
+}
+
+.swatch-daylight {
+  background: linear-gradient(90deg, #3f3db5 0 18%, #ffffff 18% 70%, #f2f3f7 70%);
+}
+
+.swatch-night {
+  background: linear-gradient(90deg, #a8b3ff 0 18%, #151922 18% 70%, #0d1016 70%);
+}
+
+.swatch-parchment {
+  background: linear-gradient(90deg, #8a3a12 0 18%, #faf5ea 18% 70%, #ece3d1 70%);
+}
+
+.swatch-contrast {
+  background: linear-gradient(90deg, #ffd60a 0 18%, #000000 18% 70%, #ffffff 70%);
+}
+
+.swatch-system {
+  background: linear-gradient(135deg, #ffffff 0 50%, #151922 50%);
+}
+
+.size-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.size-choices label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+}

@@ -1,0 +1,10 @@
+[package]
+name = "answer-key"
+description = "Reads JHora's text exports (the answer key) into fields that a test can compare."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }

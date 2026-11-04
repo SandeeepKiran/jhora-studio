@@ -1,0 +1,29 @@
+# Build output
+/target/
+/node_modules/
+/src-tauri/gen/schemas/
+
+# Settings of one machine. Never commit them.
+/local/
+.env
+
+# Swiss Ephemeris data files. They are downloaded by tools/fetch-ephemeris.ps1 (too big for git).
+/ephe/
+
+# JHora files. JHora is not our software. Never commit them.
+*.exe
+*.dll
+*.adb
+*.hlp
+*.cnt
+jhora.ini
+*.pristine-backup
+
+# Charts and JHora exports. A real chart is personal data.
+# Only generated (fake) charts in tests/fixtures/generated/ are allowed.
+*.jhd
+!/tests/fixtures/generated/**/*.jhd
+/exports/
+
+# Logs can contain chart data.
+*.log

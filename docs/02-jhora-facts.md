@@ -1,0 +1,120 @@
+# 02: How JHora calculates (measured)
+
+**Updated:** 2026-11-04 · JHora 8.0, clean default settings (`AutoUpdateOn=0`), English, North Indian.
+Every rule here was found by measurement against JHora's own text export, on 300 generated (fake) charts,
+and then confirmed on 200 hold-out charts that were not used for fixing. Never on JHora's code.
+
+**[M]** = measured on the answer key. **[S]** = from the open-source Swiss Ephemeris code (AGPL), which JHora ships.
+
+## 1. Time
+
+- JHora ships Swiss Ephemeris **2.02.01** (2015). Studio uses 2.10.03 with the astronomical models of 2.02.01
+  (`swe_set_astro_models("SE2.02.01")`) and **JHora's own ΔT** (`crates/jhora-engine/src/delta_t.rs`). [M, S]
+- ΔT of 2.02: a table of yearly values for 1620–2019 (the values for 2016–2019 are predictions made in 2015);
+  Bessel interpolation with the year = (JD − J2000) / 365.2425; before 1633 the polynomials of Espenak & Meeus
+  (2006); after 2019 the formula of Stephenson (1997) with a 100-year transition; tidal acceleration of DE431
+  (−25.80″/cy²), applied before 1955 only. [S]
+- Without this ΔT, the Moon differs from JHora by 8″ in 2028 and by about 460″ in 2750. [M]
+- Years before 1 AD: JHora uses astronomical numbering (year 0 = 1 BC). It prints "January 1, 0" and "-100". [M]
+- `.jhd` line 15 = 0: the date is in the Julian calendar. [M]
+
+## 2. Ephemeris files
+
+- JHora's 100 `.se1` files are **byte-identical** to the official Swiss Ephemeris files that are built on
+  JPL **DE431** (official repository, commit `ad0935c2`). `tools/fetch-ephemeris.ps1` downloads them. [M]
+- The 2026 files (DE441) give other Moon positions for old dates. Do not use them for JHora parity. [M]
+
+## 3. Positions
+
+- Planets and nodes: **true (geometric) positions, mean equinox of date** (Swiss Ephemeris flags
+  `SEFLG_TRUEPOS | SEFLG_NONUT`), minus the ayanamsa at the birth moment in TT. JHora setting `TruePositions=1`. [M]
+- Rahu = the mean node (`TrueNodes=0`), no nutation. Ketu = Rahu + 180°. [M]
+- Lagna = the ascendant of date **with** nutation (true obliquity, apparent sidereal time), minus the printed ayanamsa. [M]
+- Sidereal Time = local **apparent** sidereal time, rounded to the second. [M]
+- Retrograde mark "(R)": the planet's speed is negative. Never on Rahu and Ketu. [M]
+- Chara karakas: 8-karaka scheme (Sun … Saturn and Rahu), by the degrees in the sign; Rahu counts from the end
+  of its sign. Order: AK, AmK, BK, MK, PiK, PK, GK, DK. [M]
+
+## 4. Ayanamsa ("True Lahiri/Chitrapaksha", JHora's default)
+
+- Ayanamsa = the **true position of Spica, mean equinox of date (no nutation), minus 180°**. [M]
+- Spica data: the Swiss Ephemeris star catalogue of **11 Jan 2006** (file `fixstars.cat` that JHora ships):
+  RA 13h25m11.5793s, Dec −11°09′40.759″, proper motion −0.2833 s/cy and −3.173″/cy, parallax 0.01244″,
+  radial velocity 1 km/s. The newer values move the ayanamsa by about 0.26 mas per year. [M]
+- ⚠️ Swiss Ephemeris 2.10 has the NEWER Spica values built in and ignores the star file for every name that starts
+  with "Spica". So Studio's star file calls the 2006 star "JhoraSpica" (`crates/jhora-engine/data/sefstars.txt`). [S, M]
+- ⚠️ The ayanamsa that JHora **prints**, and the one that it takes from the **Lagna**, uses the UT moment as if it were
+  TT (ΔT is not added). The planets use the correct TT. Difference: 0.09″ in 2378 BC (ΔT ≈ 15.7 h), 0.0001″ today. [M]
+
+## 5. Sunrise and sunset
+
+- `SunriseDefinition=0` = "The center of Sun's disk is truly on the eastern horizon". [M, JHora's own option text]
+- Rule: the Sun's **true position of date (with nutation)**, the centre of the disc at true altitude 0 for the observer
+  (geocentric altitude minus the Sun's horizontal parallax 8.794″/distance), no refraction, observer's height ignored. [M]
+- Measured with JHora's Janma Ghatis (±0.04 s): JHora minus Studio = −0.002 s on average, largest 0.08 s. [M]
+- The Vedic day starts at sunrise. A birth before sunrise belongs to the previous Vedic day; JHora then prints the date
+  of that sunrise and sunset in brackets, for example `6:42:43 (January 30)`. [M]
+- Polar day or night: JHora prints Julian day 0 plus the time zone (for example `17:30:00 (November 24)`), and Janma
+  Ghatis becomes huge. Studio does the same. In 1 of 18 polar charts JHora printed another value (not explained). [M]
+- Janma Ghatis = (birth − sunrise) × 60, 4 decimals. [M]
+
+## 6. Panchanga
+
+- Tithi = (Moon − Sun) / 12°. Names "Sukla …", "Krishna …", "Pournimasya", "Amavasya". Lords Sun, Moon, Mars,
+  Mercury, Jupiter, Venus, Saturn, Rahu, repeated; Pournimasya = Saturn, Amavasya = Rahu. [M]
+- Nakshatra of the Moon; lords = Vimsottari lords. Yoga = (Sun + Moon) / 13°20′; lord of yoga *i* = Vimsottari lord
+  (*i* + 7) mod 9. "% left" = the part not yet passed, 2 decimals. [M]
+- Karana = half a tithi: Kimstughna, then Bava, Balava, Kaulava, Taitula, Garija, Vanija, Vishti (8 times), then
+  Sakuna, Chatushpada, Naga. Movable karanas have fixed lords. ⚠️ The lords of the 4 fixed karanas change from chart to
+  chart: rule not found yet. [M]
+- Vedic weekday = the weekday of the sunrise of the Vedic day. [M]
+- Lunar month (amanta): named by the sidereal sign of the Sun at the new moon that starts it (Pisces → Chaitra).
+  No sign change during the month → "Adhika"; the month after it → "Nija". [M]
+- Lunar year: the 60-year cycle, index = (year in which Chaitra began − 1987) mod 60. Spellings in `lunar.rs`. [M]
+- Hora lord: 24 equal horas from sunrise to next sunrise; Chaldean order from the weekday lord. [M]
+- Mahakala hora lord: horas of exactly 1 hour from **6 am local mean time**; Chaldean order from the weekday lord
+  of that 6-am day. [M]
+- Kaala lord: day (sunrise–sunset) and night (sunset–sunrise) in 8 equal parts each; lords in the cycle Sun, Mars,
+  Jupiter, Mercury, Venus, Saturn, Moon, Rahu; the day starts at the weekday lord, the night 4 places later. [M]
+- ⚠️ Not found yet: the "5 min sign" of the horas (always counted forward from one of the two signs of the hora lord,
+  but which one is not known), and the "Mahakala" lord on the Kaala line (best rule found: 78 %). [M]
+
+## 7. Special points of the body table
+
+| Point | Rule | Status |
+|---|---|---|
+| Dhooma, Vyatipata, Parivesha, Indra Chapa, Upaketu | Sun + 133°20′; 360° − Dhooma; + 180°; 360° − Parivesha; + 16°40′ | ✅ exact |
+| Bhrigu Bindu | Rahu + half the arc from Rahu to the Moon | ✅ |
+| Tithi Sphuta, Yoga Sphuta (Sun-Moon), Rahu Tithi Sphuta | Moon − Sun; Sun + Moon; Rahu − Sun | ✅ |
+| Yoga Sphuta, Avayoga Sphuta | Sun + Moon + 93°20′; + 186°40′ more | ✅ |
+| Beeja, Kshetra Sphuta | Sun + Venus + Jupiter; Moon + Mars + Jupiter | ✅ |
+| Gulika, Maandi | Lagna at the start (Gulika) and the middle (Maandi) of Saturn's part of the day or night (8 parts; day lords from the weekday lord in weekday order, night lords from the 5th) | ⚠️ sign 100 %, seconds differ |
+| Bhava, Hora, Ghati Lagna | Sun at sunrise + 6°, 12°, 30° for each ghati after sunrise | ⚠️ sign 100 %, seconds differ |
+| Sree Lagna | Lagna + (part of the Moon's nakshatra passed) × 360° | ⚠️ sign 100 %, seconds differ |
+| Kaala, Mrityu, Artha Prahara, Yama Ghantaka | Not the Gulika rule for their planets. Not found yet | ❌ |
+| Others (Vighati, Varnada, Pranapada, Indu Lagna, Prana/Deha/Mrityu Sphuta, Tri/Chatus/Pancha Sphuta, V2–V12, Kunda) | Not built yet | ❌ |
+
+Why the ⚠️ rows differ in the seconds: they magnify tiny differences. Sree Lagna moves 27 times faster than the Moon,
+so 0.003″ in the Moon becomes 0.08″. The time-based lagnas move 15–75″ per second of time; the residual matches a
+sunrise difference of about ±0.003 s, the step size of the bisection in JHora's Swiss Ephemeris (2 h / 2²⁰ = 0.007 s).
+
+## 8. Vimsottari dasa
+
+- "Using true sidereal solar years": a year = the time in which JHora's sidereal Sun moves 360°. A period of *y* years
+  ends when the Sun has moved *y* × 360° after the period started. [M]
+- Balance: the part of the Moon's nakshatra that the Moon has passed is the part of the first maha dasa that has passed. [M]
+- The export lists 9 maha dasas from the one that runs at birth, each with 9 antardasas, start dates only. [M]
+- Result: maha dasa lords 100 %; antardasa start dates 24 296 of 24 300 (development) and 16 200 of 16 200 (hold-out). [M]
+- ⚠️ Times (JHora's screen only): Studio's times are 2–4 s later than JHora's on the one chart checked (reference picture). [M]
+
+## 9. Text formats
+
+- Longitude `16 Pi 29' 49.94"` (degrees without leading zero, rounded to 0.01″). Ayanamsa `23-42-06.50`; below 0 it is
+  printed as 360° minus the value (`354-39-57.52`). Clock times `6:34:56` (no leading zero, rounded to the second). [M]
+- Time zone `5:30:00 (East of GMT)`; zone 0 is printed as West. Place `80 E 16' 43", 13 N 05' 16"` then `City, Country`. [M]
+- Dasa dates `1983-02-05`, local date in the calendar of the chart. [M]
+
+## 10. Remaining small differences (inside the pass rule)
+
+- Moon: 0.01″ in about 16 % of charts (both signs, all eras). Cause not found (TT→TDB is off in both versions). [M]
+- Lagna and ayanamsa: 0.01″ in 1–2 % of charts (rounding at the last digit). [M]

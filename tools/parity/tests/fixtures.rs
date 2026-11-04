@@ -1,0 +1,46 @@
+//! Regression test: runs the parity tool on the 12 generated charts in `tests/fixtures/generated/dev-001-sample`
+//! (JHora's own exports, line 1 replaced). Every VERIFIED field must pass.
+//!
+//! It needs the Swiss Ephemeris files in the folder `ephe` (run `tools/fetch-ephemeris.ps1`).
+//! Without them it prints "NOT RUN". ⚠️ A test that did not run did not pass (`AGENTS.md` §8).
+//!
+//! Only the fields in `VERIFIED` are checked here. A field with a known gap (for example Sree Lagna) is
+//! not in the list; `docs/00-status.md` lists those gaps.
+
+use std::path::Path;
+use std::process::Command;
+
+const VERIFIED: &[&str] = &[
+    "Date", "Time", "Time Zone", "Place", "Altitude", "Ayanamsa", "Sidereal Time", "Lunar Yr-Mo", "Tithi", "Nakshatra",
+    "Yoga", "Hora Lord.lord", "Mahakala Hora.lord", "Kaala Lord.lord", "Lagna.longitude", "Sun.longitude",
+    "Moon.longitude", "Mars.longitude", "Mercury.longitude", "Jupiter.longitude", "Venus.longitude", "Saturn.longitude",
+    "Rahu.longitude", "Ketu.longitude", "Moon.nakshatra", "Moon.pada", "Lagna.navamsa", "Sun.karaka", "Mercury.retrograde",
+    "Dhooma.longitude", "Upaketu.longitude", "Bhrigu Bindu.longitude", "Beeja Sphuta.longitude", "Tithi Sphuta.longitude",
+    "Gulika.rasi", "Maandi.rasi", "Vimsottari maha dasa lords",
+];
+
+#[test]
+fn verified_fields_pass_on_the_committed_sample() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let ephe = root.join("ephe");
+    if !ephe.join("sepl_18.se1").is_file() {
+        println!("NOT RUN: the folder ephe has no Swiss Ephemeris files. Run tools/fetch-ephemeris.ps1.");
+        return;
+    }
+    let set = root.join("tests/fixtures/generated/dev-001-sample");
+    let output = Command::new(env!("CARGO_BIN_EXE_parity"))
+        .args(["--set", &set.to_string_lossy(), "--ephe", &ephe.to_string_lossy(), "--show", "0"])
+        .output()
+        .expect("the parity tool starts");
+    let text = String::from_utf8_lossy(&output.stdout);
+    assert!(text.contains("Set: 12 charts"), "unexpected output:\n{text}");
+    for field in VERIFIED {
+        let line = text
+            .lines()
+            .find(|l| l.starts_with(&format!("{field} ")) && l[field.len()..].trim_start().starts_with(char::is_numeric))
+            .unwrap_or_else(|| panic!("no result line for {field}:\n{text}"));
+        let columns: Vec<&str> = line[field.len()..].split_whitespace().collect();
+        let failed: usize = columns[2].parse().expect("the Fail column is a number");
+        assert_eq!(failed, 0, "{field} failed on the sample: {line}");
+    }
+}

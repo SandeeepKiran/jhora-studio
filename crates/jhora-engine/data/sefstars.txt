@@ -1,0 +1,17 @@
+# sefstars.txt for Jhora Studio. The Swiss Ephemeris reads this file from the ephemeris folder.
+#
+# JHora 8.0 (Swiss Ephemeris 2.02.01) reads its star data from the old file "fixstars.cat"
+# (the Swiss Ephemeris star catalogue of 11 Jan 2006, data from the SIMBAD database).
+# Its default ayanamsa ("True Chitrapaksha") comes from the position of Spica.
+# So this file has the 2006 Spica values, converted to the units of the newer file format:
+#   proper motion in RA:  -0.283333 s of time per century  ->  -42.5 mas/year
+#   proper motion in Dec: -3.173 arc seconds per century   ->  -31.73 mas/year
+#   parallax:             0.01244 arc seconds               ->  12.44 mas
+# Why: the newer catalogue values of Spica move the ayanamsa by about 0.26 mas per year.
+#
+# ⚠️ The name is "JhoraSpica", not "Spica". Why: Swiss Ephemeris 2.10 has the newer Spica values
+# built in, and it ignores this file for every star name that starts with "Spica".
+#
+# Record: name, nomenclature, equinox, RA h m s, Dec d m s, pm RA (mas/yr * cos dec), pm Dec (mas/yr),
+#         radial velocity (km/s), parallax (mas), magnitude V, DM zone, DM number.
+JhoraSpica,alVir,ICRS,13,25,11.5793,-11,09,40.759,-42.5,-31.73,1.0,12.44,0.97,-10,3672

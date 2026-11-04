@@ -1,0 +1,10 @@
+[package]
+name = "jhd"
+description = "Reads and writes the .jhd chart files of Jagannatha Hora."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }

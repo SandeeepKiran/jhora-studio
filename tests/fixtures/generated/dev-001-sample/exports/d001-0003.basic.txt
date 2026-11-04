@@ -1,0 +1,144 @@
+<chart path>
+
+Natal Chart
+
+Date:          March 4, 1684
+Time:          10:14:14
+Time Zone:     9:00:00 (East of GMT)
+Place:         136 E 50' 45", 24 N 55' 52"
+               TestCity0003, TestLand
+Altitude:      0.00 meters
+
+Lunar Yr-Mo:   Rudhirodgaari - Phalguna
+Tithi:         Krishna Tritiya (Ma) (24.50% left)
+Vedic Weekday: Saturday (Sa)
+Nakshatra:     Chitra (Ma) (64.74% left)
+Yoga:          Vriddhi (Me) (27.44% left)
+Karana:        Vishti (Sa) (48.99% left)
+Hora Lord:     Sun (5 min sign: Cn)
+Mahakala Hora: Venus (5 min sign: Aq)
+Kaala Lord:    Rahu (Mahakala: Rahu)
+
+Sunrise:       6:16:17
+Sunset:        17:53:18
+Janma Ghatis:  9.9147
+
+Ayanamsa:      19-26-11.38
+Sidereal Time: 21:12:10
+
+Body                    Longitude        Nakshatra Pada Rasi Navamsa
+
+Lagna                   10 Ta 38' 22.62" Rohi      1    Ta   Ar
+Sun - MK                24 Aq 58' 25.69" PBha      2    Aq   Ta
+Moon - AmK              28 Vi 02' 02.88" Chit      2    Vi   Vi
+Mars - PK               22 Pi 51' 17.97" Reva      2    Pi   Cp
+Mercury (R) - PiK       23 Aq 53' 41.58" PBha      2    Aq   Ta
+Jupiter (R) - AK        28 Le 42' 04.75" UPha      1    Le   Sg
+Venus - GK              20 Pi 12' 54.78" Reva      2    Pi   Cp
+Saturn (R) - DK         10 Le 02' 19.25" Magh      4    Le   Cn
+Rahu - BK                4 Cn 01' 41.56" Push      1    Cn   Le
+Ketu                     4 Cp 01' 41.56" USha      3    Cp   Aq
+Maandi                   9 Pi 37' 25.11" UBha      2    Pi   Vi
+Gulika                  24 Aq 48' 29.29" PBha      2    Aq   Ta
+Bhava Lagna             24 Ar 17' 48.08" Bhar      4    Ar   Sc
+Hora Lagna              23 Ge 47' 04.64" Puna      2    Ge   Ta
+Ghati Lagna             22 Sg 14' 54.32" PSha      3    Sg   Li
+Vighati Lagna           14 Ge 34' 02.71" Ardr      3    Ge   Aq
+Varnada Lagna           10 Le 38' 22.62" Magh      4    Le   Cp
+Sree Lagna              17 Vi 33' 40.33" Hast      3    Vi   Ge
+Pranapada Lagna         14 Aq 43' 56.87" Sata      3    Aq   Aq
+Indu Lagna              28 Vi 02' 02.88" Chit      2    Vi   Vi
+Bhrigu Bindu            16 Le 01' 52.22" PPha      1    Le   Le
+Dhooma                   8 Cn 18' 25.69" Push      2    Cn   Vi
+Vyatipata               21 Sg 41' 34.31" PSha      3    Sg   Li
+Parivesha               21 Ge 41' 34.31" Puna      1    Ge   Ar
+Indra Chapa              8 Cp 18' 25.69" USha      4    Cp   Pi
+Upaketu                 24 Cp 58' 25.69" Dhan      1    Cp   Le
+Kaala                    5 Ta 06' 21.39" Krit      3    Ta   Aq
+Mrityu                  18 Ge 05' 52.77" Ardr      4    Ge   Pi
+Artha Prahara            7 Cn 14' 41.42" Push      2    Cn   Vi
+Yama Ghantaka           26 Cn 12' 07.83" Asre      3    Cn   Aq
+Prana Sphuta            18 Vi 00' 22.38" Hast      3    Vi   Ge
+Deha Sphuta              9 Aq 04' 52.32" Sata      1    Aq   Sg
+Mrityu Sphuta           18 Ge 37' 50.72" Ardr      4    Ge   Pi
+Sookshma TriSphuta      15 Li 43' 05.41" Swat      3    Li   Aq
+Tithi Sphuta             3 Sc 03' 37.19" Visa      4    Sc   Cn
+Yoga Sphuta (Sun-Moon)  23 Le 00' 28.57" PPha      3    Le   Li
+Rahu Tithi Sphuta        9 Le 03' 15.87" Magh      3    Le   Ge
+Kshetra Sphuta          19 Aq 35' 25.60" Sata      4    Aq   Pi
+Beeja Sphuta            13 Cn 53' 25.22" Push      4    Cn   Sc
+TriSphuta                3 Li 28' 54.79" Chit      4    Li   Sc
+ChatusSphuta            28 Le 27' 20.48" UPha      1    Le   Sg
+PanchaSphuta             2 Sg 29' 02.03" Mool      1    Sg   Ar
+V2                      10 Vi 38' 22.62" Hast      1    Vi   Le
+V3                      10 Sg 38' 22.62" Mool      4    Sg   Vi
+V4                      10 Ta 38' 22.62" Rohi      1    Ta   Sg
+V5                      10 Ar 38' 22.62" Aswi      4    Ar   Ta
+V6                      10 Ta 38' 22.62" Rohi      1    Ta   Ar
+V7                      10 Sg 38' 22.62" Mool      4    Sg   Ta
+V8                      10 Vi 38' 22.62" Hast      1    Vi   Sg
+V9                      10 Le 38' 22.62" Magh      4    Le   Vi
+V10                     10 Cp 38' 22.62" Srav      1    Cp   Le
+V11                     10 Ar 38' 22.62" Aswi      4    Ar   Cp
+V12                     10 Cp 38' 22.62" Srav      1    Cp   Ar
+Kunda                   21 Ta 48' 32.08" Rohi      4    Ta   Cn
+Yoga Sphuta             26 Sc 20' 28.57" Jye       3    Sc   Aq
+Avayoga Sphuta           3 Ge 00' 28.57" Mrig      3    Ge   Li
+
+                      Rasi                       
++-----------------------------------------------+
+| \                   /   \                   / |
+|   \      HL       /       \               /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /     Md  |
+|Ra         x          As           x  Ve   Ma  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /      SaR      \   2   /      MeR      \   |
+| /                   \   /                   \ |
+|          JuR          x          Su           |
+| \                   /   \                   / |
+|   \               /       \      Gk       /   |
+|     \           /           \           /     |
+|       \       /               \       /       |
+|         \   /                   \   /         |
+|Mo         x                       x  AL   Ke  |
+|         /   \                   /   \         |
+|       /       \               /       \       |
+|     /           \           /           \     |
+|   /               \       /      GL       \   |
+| /                   \   /                   \ |
++-----------------------------------------------+
+ 
+Vimsottari Dasa ():
+
+Mars  Mars 1681-09-18  Rah 1682-02-11  Jup 1683-03-01  
+      Sat 1684-02-06  Merc 1685-03-16  Ket 1686-03-13  
+      Ven 1686-08-12  Sun 1687-10-13  Moon 1688-02-15  
+Rah  Rah 1688-09-18  Jup 1691-05-29  Sat 1693-10-25  
+     Merc 1696-08-31  Ket 1699-03-16  Ven 1700-04-04  
+     Sun 1703-04-05  Moon 1704-02-28  Mars 1705-09-01  
+Jup  Jup 1706-09-20  Sat 1708-11-06  Merc 1711-05-18  
+     Ket 1713-08-26  Ven 1714-08-01  Sun 1717-03-29  
+     Moon 1718-01-17  Mars 1719-05-18  Rah 1720-04-22  
+Sat  Sat 1722-09-20  Merc 1725-09-23  Ket 1728-05-30  
+     Ven 1729-07-10  Sun 1732-09-10  Moon 1733-08-23  
+     Mars 1735-03-21  Rah 1736-04-29  Jup 1739-03-06  
+Merc  Merc 1741-09-20  Ket 1744-02-13  Ven 1745-02-09  
+      Sun 1747-12-13  Moon 1748-10-20  Mars 1750-03-17  
+      Rah 1751-03-15  Jup 1753-10-05  Sat 1756-01-09  
+Ket  Ket 1758-09-20  Ven 1759-02-13  Sun 1760-04-13  
+     Moon 1760-08-23  Mars 1761-03-20  Rah 1761-08-20  
+     Jup 1762-09-08  Sat 1763-08-14  Merc 1764-09-23  
+Ven  Ven 1765-09-20  Sun 1769-01-17  Moon 1770-01-17  
+     Mars 1771-09-20  Rah 1772-11-19  Jup 1775-11-20  
+     Sat 1778-07-20  Merc 1781-09-20  Ket 1784-07-19  
+Sun  Sun 1785-09-20  Moon 1786-01-05  Mars 1786-07-07  
+     Rah 1786-11-13  Jup 1787-10-09  Sat 1788-07-26  
+     Merc 1789-07-07  Ket 1790-05-12  Ven 1790-09-20  
+Moon  Moon 1791-09-20  Mars 1792-07-19  Rah 1793-02-15  
+      Jup 1794-08-20  Sat 1795-12-19  Merc 1797-07-20  
+      Ket 1798-12-19  Ven 1799-07-20  Sun 1801-03-19  
+

@@ -1,0 +1,15 @@
+[package]
+name = "jhora-engine"
+description = "The calculation engine of Jhora Studio: Vedic astrology (Jyotish) maths that match Jagannatha Hora 8.0."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+jhd = { path = "../jhd" }
+swisseph-sys = { path = "../swisseph-sys" }
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1"
