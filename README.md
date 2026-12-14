@@ -8,7 +8,7 @@ open-source rewrite. No JHora source code is used.
 
 *23-second video with the built-in sample chart: [MP4 with sound](brag-output/brag.mp4) · [poster](brag-output/brag.jpg)*
 
-**Status: early (0.1.1).** The engine calculates the main values of JHora's Basics and Dasas tabs, and the app shows
+**Status: early (0.1.2).** The engine calculates the main values of JHora's Basics and Dasas tabs, and the app shows
 them in JHora's layout. Every value is compared with JHora's own output on generated charts; see
 [`docs/00-status.md`](docs/00-status.md).
 

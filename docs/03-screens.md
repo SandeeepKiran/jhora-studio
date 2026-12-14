@@ -19,7 +19,7 @@ They are not in this repo (they show JHora's own screens).
 |---|---|
 | Basics > Key Info: body table | ✅ All 56 JHora rows in JHora's order. Each row: verified, "≈" (approximate seconds) or "Not built yet" |
 | Basics > Key Info: Natal Chart pane | ✅ All 19 lines in JHora's blocks. Parts not built say so (for example "5 min sign: not built yet") |
-| Basics > Key Info: D-1 ashtakavarga | ❌ "Not built yet" |
+| Basics > Key Info: D-1 ashtakavarga | ✅ (0.1.2) Bhinna rows As … Sa with "*" on the own sign, the sarva total, and the 3 pindas of each row |
 | Basics > Houses, Amsa rulers, KP | ❌ "Not built yet" |
 | Rasi and D-9 charts | ✅ As, planets, Md, Gk, HL, GL, SL, BB. Arudha padas and PP: not built yet (the screen says so) |
 | Dasas > Nakshatra dasas | ✅ Vimsottari maha dasas (start and end, date and time); antardasas of a selected maha dasa; JHora's notes |

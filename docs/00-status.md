@@ -1,6 +1,20 @@
 # 00: Status
 
-**Updated:** 2026-12-14 · **Version:** 0.1.1 · **Stage:** engine core + answer key + first Basics and Dasas screens
+**Updated:** 2026-12-14 · **Version:** 0.1.2 · **Stage:** engine core + answer key + first Basics and Dasas screens
+
+## Done in 0.1.2 (2026-12-14; no JHora available: measured on the 12 committed sample charts only)
+
+- **Ashtakavarga of the Rasi chart** (`crates/jhora-engine/src/ashtakavarga.rs`, `02-jhora-facts.md` §11): the 8 bhinna
+  rows (As, Su … Sa), the sarva total (the 7 planets) and the sodhya, rasi and graha pinda of each row.
+- Shown on Basics > Key Info, in the pane "D-1 of the Natal Chart" ("*" marks the sign of the row's own body, as in
+  JHora's export). Status on the screen: verified.
+- Sample results: 1 536 of 1 536 values the same as JHora's export (8 rows × 12 signs + 3 pindas, 12 charts).
+  `parity` now reads JHora's ashtakavarga block, and the regression test checks every row. It failed when one table
+  cell was changed on purpose (Venus row, 24 failures), so it can fail.
+- ⚠️ JHora uses 4 table entries that differ from the common books (Moon and Venus rows). They were found on the same
+  12 charts that now pass, so this sample alone does not prove them (`AGENTS.md` §8). Run the development (300) and
+  hold-out (200) sets on Windows to confirm. If they fail, the screen status must go back to "not built".
+- Not built yet: the ashtakavarga of the other divisional charts, and JHora's other ashtakavarga screens.
 
 ## Done in 0.1.1 (2026-12-14; no JHora available: measured on the 12 committed sample charts only)
 
@@ -52,7 +66,7 @@
 
 - Start page, JHora's tab row (Basics and Dasas work; the others say "Not built yet").
 - Basics > Key Info: Rasi and D-9 charts (North Indian), the body table (every row has a status: verified,
-  ≈ approximate, not built), the Natal Chart pane. Houses, Amsa rulers, KP, D-1 ashtakavarga: "Not built yet".
+  ≈ approximate, not built), the Natal Chart pane. Houses, Amsa rulers, KP: "Not built yet". D-1 ashtakavarga: built in 0.1.2.
 - Dasas > Nakshatra dasas: Vimsottari maha dasas with start and end date and time; select a lord for its antardasas.
   Rasi dasas and Other dasas: "Not built yet".
 - Themes (Follow the system, Daylight, Night, Parchment, High contrast) and text size, as in Jhora Kundli.
@@ -74,7 +88,7 @@
 2. **Not found yet:** the lords of the 4 fixed karanas; the "5 min sign" of the horas; the "Mahakala" lord of the kaala line;
    Kaala, Mrityu, Artha Prahara and Yama Ghantaka.
 3. **Not built yet:** Vighati, Varnada, Pranapada and Indu Lagna, Prana/Deha/Mrityu/Sookshma/Tri/Chatus/Pancha Sphuta,
-   V2–V12, Kunda, arudha padas, the Houses, Amsa rulers and KP sub-tabs, ashtakavarga, the other dasas, deeper dasa levels.
+   V2–V12, Kunda, arudha padas, the Houses, Amsa rulers and KP sub-tabs, the ashtakavarga of the other divisional charts, the other dasas, deeper dasa levels.
 4. **Polar charts:** JHora prints Julian day 0 for a missing sunrise. Studio copies that. The maintainer decides if the
    screen must also warn (it is a JHora value, but it is not a real sunrise).
 5. **Dasa times** were checked on one chart only (2–4 s later than JHora's screen). Find a source for more charts.
@@ -84,10 +98,11 @@
 
 ## Next steps
 
-1. Re-run the development and hold-out sets on Windows; then finish open problem 1 (Sree Lagna, Ghati Lagna).
+1. Re-run the development and hold-out sets on Windows (they also confirm the 0.1.2 ashtakavarga); then finish open problem 1 (Sree Lagna, Ghati Lagna).
 2. Find the rules of open problem 2 (more measurements; JHora's option texts help).
 3. Build the missing special points and the Basics sub-tabs (Houses, Amsa rulers, KP; need new JHora sources:
-   these values are not in the text export).
+   these values are not in the text export). Houses: first get JHora's default house setting and a picture of
+   its Houses sub-tab (fake chart). The books and websites do not agree on JHora's default.
 4. Run the accessibility checks. Build the installer.
 5. Grow the answer key; make a second hold-out set.
 

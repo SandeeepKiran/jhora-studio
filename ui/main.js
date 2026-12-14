@@ -134,6 +134,35 @@ function renderNatal() {
   }
 }
 
+function renderAshtakavarga() {
+  const table = state.screens.ashtakavarga;
+  const head = $("bav-head");
+  head.replaceChildren(element("th", { scope: "col" }, ""));
+  head.firstChild.append(element("span", { class: "visually-hidden" }, "Row"));
+  for (const sign of table.signs) head.append(element("th", { scope: "col", class: "num" }, sign));
+  const body = $("bav-rows");
+  const pindas = $("pinda-rows");
+  body.replaceChildren();
+  pindas.replaceChildren();
+  for (const line of table.rows) {
+    const row = element("tr", line.own_sign === null ? { class: "total" } : {});
+    row.append(element("th", { scope: "row" }, line.code));
+    line.points.forEach((points, sign) => {
+      const own = sign === line.own_sign;
+      const cell = element("td", { class: own ? "num own" : "num" }, own ? `${points}*` : String(points));
+      if (own) cell.setAttribute("aria-label", `${points}, own sign`);
+      row.append(cell);
+    });
+    body.append(row);
+    if (line.pindas) {
+      const pindaRow = element("tr");
+      pindaRow.append(element("th", { scope: "row" }, line.code));
+      for (const value of line.pindas) pindaRow.append(element("td", { class: "num" }, String(value)));
+      pindas.append(pindaRow);
+    }
+  }
+}
+
 // ---- Dasas ----
 
 function periodLine(period, onOpen) {
@@ -209,6 +238,7 @@ function renderAll() {
   renderCharts();
   renderBodies();
   renderNatal();
+  renderAshtakavarga();
   renderDasa();
 }
 

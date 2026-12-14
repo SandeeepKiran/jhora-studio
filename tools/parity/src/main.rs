@@ -190,6 +190,14 @@ fn run() -> Result<bool, String> {
                 }
             }
         }
+        let jhora_ashtakavarga = answer_key::parse_ashtakavarga(&export_text);
+        if !jhora_ashtakavarga.is_empty() {
+            expected.extend(jhora_ashtakavarga);
+            let ours = jhora_engine::ashtakavarga::calculate(&chart);
+            for (name, text) in jhora_engine::ashtakavarga::report_fields(&ours) {
+                engine_fields.push(jhora_engine::report::ReportField { name, text });
+            }
+        }
         for name in expected.keys() {
             let composite = expected.contains_key(&format!("{name}.lord"));
             if !composite && !engine_fields.iter().any(|f| &f.name == name) {
@@ -220,7 +228,11 @@ fn run() -> Result<bool, String> {
     // The 90 dasa fields of a chart are shown as two summary rows, so the table stays short.
     let mut grouped: BTreeMap<String, Tally> = BTreeMap::new();
     for (name, tally) in tallies {
-        let group = if name.starts_with("Vimsottari.") {
+        let group = if let Some(rest) = name.strip_prefix("Ashtakavarga.") {
+            // One summary row for each ashtakavarga row: its 12 signs, and its 3 pindas.
+            let (row, column) = rest.split_once('.').unwrap_or((rest, ""));
+            if column.ends_with("Pinda") { format!("Ashtakavarga {row} pindas") } else { format!("Ashtakavarga {row} points") }
+        } else if name.starts_with("Vimsottari.") {
             if name.ends_with(".lord") { "Vimsottari maha dasa lords".to_string() } else { "Vimsottari antardasa starts".to_string() }
         } else {
             name
