@@ -23,7 +23,8 @@ They are not in this repo (they show JHora's own screens).
 | Basics > Houses, Amsa rulers, KP | ❌ "Not built yet" |
 | Rasi and D-9 charts | ✅ As, planets, Md, Gk, HL, GL, SL, BB. Arudha padas and PP: not built yet (the screen says so) |
 | Dasas > Nakshatra dasas | ✅ Vimsottari maha dasas (start and end, date and time); antardasas of a selected maha dasa; JHora's notes |
-| Dasas > Rasi dasas, Other dasas | ❌ "Not built yet" |
+| Dasas > Rasi dasas | ≈ (0.1.4) Sudasa (first, JHora's default) and Narayana: maha dasas and antardasas, with a "Dasa:" list. Approximate: rules from the 12 sample charts only |
+| Dasas > Other dasas | ≈ (0.1.4) Moola (first, JHora's default), Ashtottari and Kalachakra. Approximate, as above. JHora's other dasas: not built yet |
 | Other main tabs | ❌ Disabled, "Not built yet" |
 
 ## 3. Readability rules (every screen)

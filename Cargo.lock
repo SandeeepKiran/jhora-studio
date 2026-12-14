@@ -43,7 +43,7 @@ dependencies = [
 
 [[package]]
 name = "answer-key"
-version = "0.1.2"
+version = "0.1.4"
 dependencies = [
  "serde",
 ]
@@ -1508,14 +1508,14 @@ dependencies = [
 
 [[package]]
 name = "jhd"
-version = "0.1.2"
+version = "0.1.4"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "jhora-engine"
-version = "0.1.2"
+version = "0.1.4"
 dependencies = [
  "jhd",
  "serde",
@@ -1525,7 +1525,7 @@ dependencies = [
 
 [[package]]
 name = "jhora-oracle"
-version = "0.1.2"
+version = "0.1.4"
 dependencies = [
  "jhd",
  "serde",
@@ -1536,7 +1536,7 @@ dependencies = [
 
 [[package]]
 name = "jhora-studio"
-version = "0.1.2"
+version = "0.1.4"
 dependencies = [
  "jhd",
  "jhora-engine",
@@ -2160,7 +2160,7 @@ dependencies = [
 
 [[package]]
 name = "parity"
-version = "0.1.2"
+version = "0.1.4"
 dependencies = [
  "answer-key",
  "jhd",
@@ -2980,7 +2980,7 @@ dependencies = [
 
 [[package]]
 name = "swisseph-sys"
-version = "0.1.2"
+version = "0.1.4"
 dependencies = [
  "cc",
 ]

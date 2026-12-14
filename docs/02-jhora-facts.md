@@ -150,3 +150,68 @@ Why the ⚠️ rows differ in the seconds: they magnify tiny differences.
     Graha pinda = Σ over Sun … Saturn of the points in the planet's sign × (Su 5, Mo 5, Ma 8, Me 5, Ju 10, Ve 7, Sa 5).
     Sodhya pinda = rasi pinda + graha pinda. The Lagna is not a planet in these rules.
 - ⚠️ The 4 table entries were fitted on the same 12 charts. Confirm them on the development and hold-out sets. [R]
+
+## 12. Moola, Ashtottari, Kalachakra, Narayana and Sudasa dasa (0.1.4; found on the 12 committed sample charts only)
+
+The complete export has these 5 tables after Vimsottari, each with maha dasas and antardasas (no deeper levels). All
+lengths use true sidereal solar years (§8). On the sample, every maha dasa and antardasa name and date is the same as
+JHora's, except 1 Sudasa antardasa date (1 day; see Sudasa). Code: `more_dasas.rs`, `rasi_strength.rs`. [M]
+⚠️ Each rule below was found on the same 12 charts. Rules that no sample chart needed may be missing. Run the
+development and hold-out sets before the screens call these dasas verified. [R]
+
+**Strength of signs** (Moola, Narayana, Sudasa). The first rule that differs decides: [M]
+1. More planets in the sign (Rahu and Ketu count).
+2. More of Jupiter, Mercury and the sign's lords (both lords for Sc and Aq) in the sign or aspecting it (rasi drishti).
+3. More exalted planets in the sign (Rahu and Ketu: no exaltation).
+4. The stronger lord is in a sign of the other oddity.
+5. The stronger lord has the higher degree in its sign.
+- Stronger lord of Sc (Mars, Ketu) and Aq (Saturn, Rahu): if only one lord is in the sign, the other one. Else the lord
+  in the stronger sign by rules 1–5. (Found from 3 charts; the Aq case of `d001-0037` decides it.)
+- Equal signs: the first one in the order of the calculation wins (for example the Sun's sign before the Moon's).
+
+**Ashtottari** ("conditional nakshatra dasa"; JHora prints it for every chart). [M]
+- Lords and years: Sun 6, Moon 15, Mars 8, Merc 17, Sat 10, Jup 19, Rah 12, Ven 21 (108). Nakshatras from Ardra: Sun 4,
+  Moon 3, Mars 4, Merc 3, Sat 3, Jup 3, Rah 4, Ven 3 (no Abhijit).
+- Passed part of the first maha dasa = the passed part of the lord's group of nakshatras (by nakshatra count).
+- Antardasas: from the maha dasa lord, in order; maha dasa years × antardasa years / 108. 8 maha dasas are printed.
+- ⚠️ No sample chart has the Moon in Saturn's group (PSha, USha, Srav), where JHora could count Abhijit.
+
+**Moola** ("root of events"). [M]
+- Start sign: the stronger of the Sun's and the Moon's sign. Groups: the kendras from it, then the panapharas (odd start
+  sign) or the apoklimas (even start sign), then the third group. In each group: signs from the strongest. In a sign:
+  exalted, then own or moolatrikona, then other, then debilitated planets; then the higher degree (Rahu, Ketu: the
+  plain degree).
+- Years: n = signs from the planet to its moolatrikona (0–11; Rahu Aq, Ketu Sc). n = 0 → 12; else exalted +1,
+  debilitated −1 (not Rahu, Ketu). Years = |Vimsottari years − n|; 0 → the full Vimsottari years.
+- From birth, no balance. Antardasas: the same order from the maha dasa planet; maha dasa years × antardasa years /
+  the total of the 9. 9 maha dasas are printed.
+
+**Kalachakra** ("From Moon of D-1"). [M]
+- Each of the 108 padas has a sign. The pattern repeats every 24 padas: savya group (Aswini, Bharani, Krittika …)
+  Ar Ta Ge Cn Le Vi Li Sc Sg Cp Aq Pi; apasavya group (Rohini, Mrigasira, Ardra …) Sc Li Vi Cn Le Ge Ta Ar Pi Aq Cp Sg.
+- Years: Ar 7, Ta 16, Ge 9, Cn 21, Le 5, Vi 9, Li 16, Sc 7, Sg 10, Cp 4, Aq 4, Pi 10.
+- Maha dasas: the 9 padas from the Moon's pada, each with its sign ("Pi (Sata1)"). The passed part of the first maha
+  dasa = the passed part of the Moon's pada.
+- Antardasas of the maha dasa of pada p (place j = p mod 24): savya (j < 12): padas 9j … 9j+8, forwards; apasavya:
+  block b = (19 − j) mod 12, padas 9b+8 … 9b, backwards. Length: maha dasa years × sign years / the block total.
+- Title: Savya or Apasavya = the Moon's pada. Paramayush = the total of the 9 maha dasas. Deha and Jiva = the signs of the
+  lowest and highest pada of the Moon's block.
+
+**Narayana** (D-1). [M]
+- Start sign: the stronger of the Lagna and the 7th. Order: movable start: every sign; fixed: every 6th; dual: 1, 5, 9,
+  10, 2, 6, 7, 11, 3, 4, 8, 12. Forwards if the 9th from the start is odd-footed (Ar Ta Ge Li Sc Sg). Saturn in the start
+  sign: every sign, forwards. Ketu in the start sign: the other direction.
+- Years: signs from the sign to its stronger lord (forwards for an odd-footed sign, else backwards), minus 1. Lord in the
+  sign: 12. Exalted lord +1, debilitated lord −1. 0 years is possible; JHora prints it. From birth, no balance.
+- Antardasas: 12 equal parts. Start: the sign of the stronger lord of R, R = the stronger of the dasa sign and its 7th.
+  Direction: Saturn in R: forwards. Else forwards for an odd start sign, reversed when Ketu is in R.
+- Only the first cycle (12 maha dasas) is printed; the second cycle is not measured.
+
+**Sudasa**. [M]
+- Groups: the kendras, panapharas and apoklimas from the Sree Lagna's sign. Each group starts at its strongest sign and
+  goes on in steps of 3 signs: forwards for an odd Sree Lagna sign, else backwards.
+- Years: as Narayana. The first dasa starts at birth and lasts (1 − Sree Lagna degree / 30) × its years.
+- Antardasas: 12 equal parts of the (first: shortened) dasa, from R = the stronger of the dasa sign and its 7th.
+  Direction as Narayana, with R as the start sign.
+- The 1 failed date (`d001-0049`, 1941-12-14 against 12-15): Studio's Sree Lagna is 0.03″ smaller than JHora's, which
+  moves later dates by about 100 s. It is the open Sree Lagna problem (§7), not a Sudasa rule.

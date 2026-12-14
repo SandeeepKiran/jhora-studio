@@ -190,6 +190,33 @@ fn run() -> Result<bool, String> {
                 }
             }
         }
+        // The other dasas: one field per maha dasa name and per antardasa ("name date").
+        let more = jhora_engine::more_dasas::all_of(&ephemeris, &chart).map_err(|e| e.to_string())?;
+        for (key, dasa) in ["Moola", "Ashtottari", "Kalachakra", "Sudasa", "Narayana"].iter().zip(&more) {
+            let title_start = if *key == "Sudasa" { "Sudasa (".to_string() } else { format!("{key} Dasa") };
+            let Some(table) = answer_key::parse_dasa(&export_text, &title_start) else { continue };
+            if let Some(line) = export_text.lines().find(|l| l.starts_with(&title_start)) {
+                expected.insert(format!("{key}.title"), line.trim_end().trim_end_matches(':').to_string());
+                engine_fields.push(jhora_engine::report::ReportField { name: format!("{key}.title"), text: dasa.title.clone() });
+            }
+            for (i, theirs) in table.iter().enumerate() {
+                let md = i + 1;
+                expected.insert(format!("{key}.MD{md}.lord"), theirs.lord.clone());
+                let mine = dasa.periods.get(i);
+                engine_fields.push(jhora_engine::report::ReportField {
+                    name: format!("{key}.MD{md}.lord"),
+                    text: mine.map_or("(none)".to_string(), |p| p.label.clone()),
+                });
+                for (j, (lord, date)) in theirs.sub_periods.iter().enumerate() {
+                    let name = format!("{key}.MD{md}.AD{}", j + 1);
+                    expected.insert(name.clone(), format!("{lord} {date}"));
+                    let text = mine.and_then(|p| p.sub_periods.get(j)).map_or("(none)".to_string(), |sub| {
+                        format!("{} {}", sub.label, jhora_engine::dasa::date_text(&sub.start_local))
+                    });
+                    engine_fields.push(jhora_engine::report::ReportField { name, text });
+                }
+            }
+        }
         let jhora_ashtakavarga = answer_key::parse_ashtakavarga(&export_text);
         if !jhora_ashtakavarga.is_empty() {
             expected.extend(jhora_ashtakavarga);
@@ -234,6 +261,8 @@ fn run() -> Result<bool, String> {
             if column.ends_with("Pinda") { format!("Ashtakavarga {row} pindas") } else { format!("Ashtakavarga {row} points") }
         } else if name.starts_with("Vimsottari.") {
             if name.ends_with(".lord") { "Vimsottari maha dasa lords".to_string() } else { "Vimsottari antardasa starts".to_string() }
+        } else if let Some(key) = ["Moola", "Ashtottari", "Kalachakra", "Narayana", "Sudasa"].iter().find(|k| name.starts_with(&format!("{k}.MD"))) {
+            if name.ends_with(".lord") { format!("{key} maha dasas") } else { format!("{key} antardasa starts") }
         } else {
             name
         };

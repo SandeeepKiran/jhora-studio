@@ -69,6 +69,10 @@ pub struct DasaRow {
 
 #[derive(Debug, Clone, Serialize)]
 pub struct DasaTable {
+    /// A short name for the screens, for example "Narayana".
+    pub name: String,
+    /// The Dasas sub-tab: "nakshatra", "rasi" or "other".
+    pub group: String,
     pub title: String,
     pub notes: Vec<String>,
     pub periods: Vec<DasaRow>,
@@ -83,6 +87,8 @@ pub struct Screens {
     pub bodies: Vec<BodyRow>,
     pub natal: Vec<NatalLine>,
     pub vimsottari: DasaTable,
+    /// Moola, Ashtottari, Kalachakra, Narayana and Sudasa (0.1.4).
+    pub other_dasas: Vec<DasaTable>,
     pub ashtakavarga: AshtakavargaTable,
 }
 
@@ -270,10 +276,43 @@ pub fn build(ephemeris: &Ephemeris, chart: &Chart) -> Result<Screens, EngineErro
     }
 
     let vimsottari = vimsottari_table(ephemeris, chart)?;
+    let other_dasas = other_dasa_tables(ephemeris, chart)?;
     let birth = &chart.birth;
     let chart_name = format!("{}, {}", birth.city, format::date(birth.year, birth.month, birth.day));
     let ashtakavarga = ashtakavarga_table(chart);
-    Ok(Screens { chart_name, bodies, natal, vimsottari, ashtakavarga })
+    Ok(Screens { chart_name, bodies, natal, vimsottari, other_dasas, ashtakavarga })
+}
+
+fn labeled_row(period: &crate::more_dasas::LabeledPeriod) -> DasaRow {
+    DasaRow {
+        lord: period.label.clone(),
+        start_date: dasa::date_text(&period.start_local),
+        start_time: format::clock(period.start_local.hours),
+        end_date: dasa::date_text(&period.end_local),
+        end_time: format::clock(period.end_local.hours),
+        sub_periods: period.sub_periods.iter().map(labeled_row).collect(),
+    }
+}
+
+/// The dasas of `more_dasas.rs`. ⚠️ Their rules were found on the 12 sample charts only, so they are "approximate"
+/// until the development and hold-out sets pass (`docs/00-status.md`).
+fn other_dasa_tables(ephemeris: &Ephemeris, chart: &Chart) -> Result<Vec<DasaTable>, EngineError> {
+    let dasas = crate::more_dasas::all_of(ephemeris, chart)?;
+    // (name, sub-tab) in the order of `more_dasas::all_of`. JHora's defaults: Moola for "Other dasas", Sudasa for
+    // "Rasi dasas" (the screens show the first table of a sub-tab first).
+    let places = [("Moola", "other"), ("Ashtottari", "other"), ("Kalachakra", "other"), ("Sudasa", "rasi"), ("Narayana", "rasi")];
+    Ok(dasas
+        .iter()
+        .zip(places)
+        .map(|(dasa, (name, group))| DasaTable {
+            name: name.into(),
+            group: group.into(),
+            title: dasa.title.clone(),
+            notes: vec!["Using true sidereal solar years".into()],
+            periods: dasa.periods.iter().map(labeled_row).collect(),
+            status: Status::Approximate,
+        })
+        .collect())
 }
 
 fn row(lord: usize, start: &crate::chart::LocalMoment, end: &crate::chart::LocalMoment, sub_periods: Vec<DasaRow>) -> DasaRow {
@@ -297,6 +336,8 @@ fn vimsottari_table(ephemeris: &Ephemeris, chart: &Chart) -> Result<DasaTable, E
         })
         .collect();
     Ok(DasaTable {
+        name: "Vimsottari".into(),
+        group: "nakshatra".into(),
         title: "Vimsottari Dasa".into(),
         notes: vec!["Using true sidereal solar years".into(), "Started from Moon".into()],
         periods: rows,
