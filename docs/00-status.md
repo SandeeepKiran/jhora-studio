@@ -1,6 +1,15 @@
 # 00: Status
 
-**Updated:** 2026-11-04 · **Version:** 0.1.0 · **Stage:** engine core + answer key + first Basics and Dasas screens
+**Updated:** 2026-11-04 · **Version:** 0.1.3 · **Stage:** engine core + answer key + first Basics and Dasas screens
+
+## Done in 0.1.3 (2026-12-14): builds for every platform
+
+- GitHub Actions: tests and clippy on Linux, Windows and macOS for every push to `main` and every pull request.
+- Installers as workflow artifacts: Windows x64 and ARM64 (NSIS), macOS universal (`.dmg`), Linux x64 and ARM64
+  (`.deb`, `.rpm`, `.AppImage`), Android ARM64 (debug `.apk`). Not code-signed. Details: [`06-builds.md`](06-builds.md).
+- The frame code moved from `src-tauri/src/main.rs` to `lib.rs`, so that Android can start it. No change on the desktop.
+- Narrow screens: the dasa table scrolls inside its pane.
+- Android is not usable yet: the app does not find the ephemeris files there (`06-builds.md` §4).
 
 ## Done in 0.1.0 (2026-11-04, first build session)
 
@@ -64,7 +73,7 @@
 5. **Dasa times** were checked on one chart only (2–4 s later than JHora's screen). Find a source for more charts.
 6. **Accessibility checks** (zoom 200/300 %, keyboard, Narrator, contrast, 48 px): NOT RUN yet.
 7. **The answer key is small.** 300 + 200 charts (maintainer's choice for the first run). Grow it to thousands.
-8. **Install:** the NSIS installer (per user, no admin) is configured but not built or tested.
+8. **Install:** CI builds the installers for every platform (`06-builds.md`). They are not signed and not tested by hand yet.
 
 ## Next steps
 
