@@ -1,7 +1,7 @@
 # Jhora Studio — Agent Rules
 
 > Read this file first. It is the single source of truth for this project. Then read `docs\00-status.md`.
-> **Status: 🟢 BUILDING. Version 0.1.0 (2026-11-04):** engine core, answer key (300 + 200 charts), first Basics and Dasas screens.
+> **Status: 🟢 BUILDING. Version 0.1.1 (2026-12-14):** engine core, answer key (300 + 200 charts), first Basics and Dasas screens.
 > This file is public. Never add personal data, real birth data or private file paths to it.
 
 ## 1. What this project is

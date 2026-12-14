@@ -17,6 +17,9 @@ const VERIFIED: &[&str] = &[
     "Rahu.longitude", "Ketu.longitude", "Moon.nakshatra", "Moon.pada", "Lagna.navamsa", "Sun.karaka", "Mercury.retrograde",
     "Dhooma.longitude", "Upaketu.longitude", "Bhrigu Bindu.longitude", "Beeja Sphuta.longitude", "Tithi Sphuta.longitude",
     "Gulika.rasi", "Maandi.rasi", "Vimsottari maha dasa lords",
+    // Pass on the sample since JHora's sunrise search is copied (`sun.rs`). Still "approximate" on the screens
+    // until the development and hold-out sets are run again.
+    "Gulika.longitude", "Maandi.longitude", "Bhava Lagna.longitude", "Hora Lagna.longitude", "Sunrise", "Sunset", "Janma Ghatis",
 ];
 
 #[test]

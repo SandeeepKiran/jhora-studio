@@ -1,6 +1,18 @@
 # 00: Status
 
-**Updated:** 2026-11-04 · **Version:** 0.1.0 · **Stage:** engine core + answer key + first Basics and Dasas screens
+**Updated:** 2026-12-14 · **Version:** 0.1.1 · **Stage:** engine core + answer key + first Basics and Dasas screens
+
+## Done in 0.1.1 (2026-12-14; no JHora available: measured on the 12 committed sample charts only)
+
+- **JHora's sunrise search copied** (`crates/jhora-engine/src/sun.rs`, `02-jhora-facts.md` §5). JHora's sunrise, sunset
+  and next sunrise come from the old Swiss Ephemeris bisection, which rounds each by up to 0.0069 s. Studio now does the
+  same search from the same kind of start moment, instead of finding the exact moment.
+- Sample results, before → after: Gulika 0 → 11 of 11, Maandi 0 → 11, Bhava Lagna 0 → 11, Hora Lagna 0 → 11,
+  Ghati Lagna 0 → 9 of 11 (2 charts 0.02″ off), Sunrise exact 11 → 12 of 12. Sree Lagna unchanged (2 of 12).
+- The regression test now also checks Gulika, Maandi, Bhava and Hora Lagna, Sunrise, Sunset and Janma Ghatis.
+  It failed when the start moment was changed on purpose (Gulika 11 of 11 wrong), so it can fail.
+- ⚠️ The development (300) and hold-out (200) sets were NOT run again: they are on the maintainer's Windows computer.
+  So the 6 rows stay "approximate" on the screens until that run.
 
 ## Done in 0.1.0 (2026-11-04, first build session)
 
@@ -34,6 +46,7 @@
 | Vimsottari: maha dasa lords / antardasa dates | 100 % / 99.98 % | 100 % / 100 % |
 | Karana | 95 % (fixed karana lords not built) | 93 % |
 | Sree, Bhava, Hora, Ghati Lagna, Gulika, Maandi: longitude | 3–27 % (sign 100 %) | 6–27 % (sign 100 %) |
+| (2026-12-14, sample of 12 only) Gulika, Maandi, Bhava, Hora / Ghati / Sree | 100 % / 82 % / 17 % | not run |
 
 ### App (Tauri 2 frame + HTML/CSS/JS)
 
@@ -52,9 +65,12 @@
 
 ## Open problems (in this order)
 
-1. **Precision of the magnified points.** Sree, Bhava, Hora, Ghati Lagna, Gulika and Maandi have the right sign and
-   nakshatra, but their seconds differ (up to about 0.3″). Cause: they magnify the Moon's 0.003″ noise and a ±0.003 s
-   sunrise difference. Next: copy the 2.02 bisection of the sunrise exactly; find the Moon's 0.003″.
+1. **Precision of the magnified points.** Sunrise part fixed on 2026-12-14 (see above). Still open:
+   - Run the development and hold-out sets again (Windows). If Gulika, Maandi, Bhava and Hora Lagna pass, mark them
+     verified on the screens (`screens.rs`, `APPROXIMATE`).
+   - Sree Lagna (2 of 12): JHora's internal Moon differs from Studio's by up to 0.0035″ (`02-jhora-facts.md` §7).
+     A wider answer key with more Moon digits would help: JHora prints only 0.01″.
+   - Ghati Lagna: 2 of 11 sample charts are 0.015″ (0.0002 s) off.
 2. **Not found yet:** the lords of the 4 fixed karanas; the "5 min sign" of the horas; the "Mahakala" lord of the kaala line;
    Kaala, Mrityu, Artha Prahara and Yama Ghantaka.
 3. **Not built yet:** Vighati, Varnada, Pranapada and Indu Lagna, Prana/Deha/Mrityu/Sookshma/Tri/Chatus/Pancha Sphuta,
@@ -68,7 +84,7 @@
 
 ## Next steps
 
-1. Fix open problem 1 (it blocks 6 rows of the body table).
+1. Re-run the development and hold-out sets on Windows; then finish open problem 1 (Sree Lagna, Ghati Lagna).
 2. Find the rules of open problem 2 (more measurements; JHora's option texts help).
 3. Build the missing special points and the Basics sub-tabs (Houses, Amsa rulers, KP; need new JHora sources:
    these values are not in the text export).
