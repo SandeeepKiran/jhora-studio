@@ -145,10 +145,10 @@ jobs:
 
       # The Android project (src-tauri/gen/android) is not in git yet. It is generated here for each build.
       # Debug build: Gradle signs it with its own debug key, so the APK installs without a release certificate.
+      # ANDROID_NDK_LATEST_HOME is a variable of the runner machine, not of the workflow, so it is read in the shell.
       - name: Build
-        env:
-          NDK_HOME: ${{ env.ANDROID_NDK_LATEST_HOME }}
         run: |
+          export NDK_HOME="${ANDROID_NDK_LATEST_HOME:?the runner image has no Android NDK}"
           npx tauri android init --ci
           npx tauri android build --ci --debug --apk --target aarch64
 
