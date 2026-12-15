@@ -52,6 +52,13 @@ and then confirmed on 200 hold-out charts that were not used for fixing. Never o
 - Rule: the Sun's **true position of date (with nutation)**, the centre of the disc at true altitude 0 for the observer
   (geocentric altitude minus the Sun's horizontal parallax 8.794″/distance), no refraction, observer's height ignored. [M]
 - Measured with JHora's Janma Ghatis (±0.04 s): JHora minus Studio = −0.002 s on average, largest 0.08 s. [M]
+- The search (measured 2026-12-14 on the 11 sample charts with a sunrise, through Bhava, Hora and Ghati Lagna, which
+  magnify the sunrise 15–75 times): JHora uses the Swiss Ephemeris rise function in its old "slow method": the Sun's
+  altitude every 2 hours from the start moment, then 20 halvings of the 2-hour interval with the event; the answer is
+  the midpoint of the 20th interval (2 h / 2¹⁹ = 0.0137 s). So JHora's sunrise is up to 0.0069 s off the true moment,
+  and the error depends only on the start moment modulo 0.0137 s. These starts reproduce JHora to 0.0003 s: sunrise
+  from the birth + 0.0069 s (minus whole half days); sunset from that sunrise; next sunrise from the birth. [M]
+  Without this, the time-based lagnas, Gulika and Maandi are off by 0.02–0.6″.
 - The Vedic day starts at sunrise. A birth before sunrise belongs to the previous Vedic day; JHora then prints the date
   of that sunrise and sunset in brackets, for example `6:42:43 (January 30)`. [M]
 - Polar day or night: JHora prints Julian day 0 plus the time zone (for example `17:30:00 (November 24)`), and Janma
@@ -88,15 +95,20 @@ and then confirmed on 200 hold-out charts that were not used for fixing. Never o
 | Tithi Sphuta, Yoga Sphuta (Sun-Moon), Rahu Tithi Sphuta | Moon − Sun; Sun + Moon; Rahu − Sun | ✅ |
 | Yoga Sphuta, Avayoga Sphuta | Sun + Moon + 93°20′; + 186°40′ more | ✅ |
 | Beeja, Kshetra Sphuta | Sun + Venus + Jupiter; Moon + Mars + Jupiter | ✅ |
-| Gulika, Maandi | Lagna at the start (Gulika) and the middle (Maandi) of Saturn's part of the day or night (8 parts; day lords from the weekday lord in weekday order, night lords from the 5th) | ⚠️ sign 100 %, seconds differ |
-| Bhava, Hora, Ghati Lagna | Sun at sunrise + 6°, 12°, 30° for each ghati after sunrise | ⚠️ sign 100 %, seconds differ |
-| Sree Lagna | Lagna + (part of the Moon's nakshatra passed) × 360° | ⚠️ sign 100 %, seconds differ |
+| Gulika, Maandi | Lagna at the start (Gulika) and the middle (Maandi) of Saturn's part of the day or night (8 parts; day lords from the weekday lord in weekday order, night lords from the 5th) | ✅ on the sample (11 of 11) with JHora's sunrise search (§5); dev and hold-out not run again yet |
+| Bhava, Hora, Ghati Lagna | Sun at sunrise + 6°, 12°, 30° for each ghati after sunrise | ✅ Bhava, Hora on the sample (11 of 11); ⚠️ Ghati 9 of 11 (2 charts 0.02″ off) |
+| Sree Lagna | Lagna + (part of the Moon's nakshatra passed) × 360° | ⚠️ sign 100 %, seconds differ (JHora's Moon) |
 | Kaala, Mrityu, Artha Prahara, Yama Ghantaka | Not the Gulika rule for their planets. Not found yet | ❌ |
 | Others (Vighati, Varnada, Pranapada, Indu Lagna, Prana/Deha/Mrityu Sphuta, Tri/Chatus/Pancha Sphuta, V2–V12, Kunda) | Not built yet | ❌ |
 
-Why the ⚠️ rows differ in the seconds: they magnify tiny differences. Sree Lagna moves 27 times faster than the Moon,
-so 0.003″ in the Moon becomes 0.08″. The time-based lagnas move 15–75″ per second of time; the residual matches a
-sunrise difference of about ±0.003 s, the step size of the bisection in JHora's Swiss Ephemeris (2 h / 2²⁰ = 0.007 s).
+Why the ⚠️ rows differ in the seconds: they magnify tiny differences.
+- Sree Lagna moves 27 times faster than the Moon, so 0.003″ in the Moon becomes 0.08″. On the 12 sample charts,
+  Sree Lagna shows that JHora's internal Moon differs from Studio's by −0.0035″ to +0.0025″ (as if the Moon were
+  computed up to 0.0064 s earlier or later). JHora's printed Moon (0.01″) agrees with that internal Moon on all 12
+  charts. Not the cause (tested): JHora's printed (rounded) Moon or Lagna, 32-bit floats for the time, the Moon,
+  the fraction or the degrees in the nakshatra, the speed flag, ΔT taken at TT, and a bisection rounding of the birth
+  time from midnight, J2000 or TT. The rule is not found yet.
+- Ghati Lagna moves 75″ per second of time. The 2 charts that still fail are 0.015″ off, which is 0.0002 s of time.
 
 ## 8. Vimsottari dasa
 
