@@ -6,6 +6,11 @@ edition.workspace = true
 license.workspace = true
 publish = false
 
+# The library holds the frame code. Android and iOS load it as a shared or static library.
+[lib]
+name = "jhora_studio_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
