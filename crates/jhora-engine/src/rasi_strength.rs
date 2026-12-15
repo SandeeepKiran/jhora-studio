@@ -8,7 +8,8 @@
 //! 1. The sign with more planets (Rahu and Ketu count).
 //! 2. The sign with more aspects from Jupiter, Mercury and its lords (both lords for Scorpio and Aquarius).
 //!    A planet in the sign also counts. The aspects are the rasi aspects (rasi drishti).
-//! 3. The sign with more exalted planets (never Rahu or Ketu).
+//! 3. The sign with more exalted planets. Then (rule 3b) the sign with fewer debilitated planets (measured on the
+//!    development set).
 //! 4. The sign whose (stronger) lord is in a sign of the other oddity.
 //! 5. The sign whose (stronger) lord has the higher degree in its sign.
 //!
@@ -61,7 +62,7 @@ pub fn lords(sign: usize) -> Vec<BodyId> {
     }
 }
 
-/// The exaltation sign. `None` for Rahu and Ketu (JHora's dasas give them no exaltation).
+/// The exaltation sign of the 7 planets. `None` for Rahu and Ketu: [`dignity`] gives them their own table.
 pub fn exaltation(id: BodyId) -> Option<usize> {
     match id {
         BodyId::Sun => Some(0),
@@ -116,6 +117,24 @@ pub enum Dignity {
 
 pub fn dignity(chart: &Chart, id: BodyId) -> Dignity {
     let sign = sign_of(chart.body(id).longitude);
+    // Rahu and Ketu: exalted in Gemini and Sagittarius, own signs Aquarius and Virgo, Scorpio and Pisces
+    // (measured on the development set).
+    let node = match id {
+        BodyId::Rahu => Some((2, &[10usize, 5][..])),
+        BodyId::Ketu => Some((8, &[7usize, 11][..])),
+        _ => None,
+    };
+    if let Some((exalted, own)) = node {
+        return if sign == exalted {
+            Dignity::Exalted
+        } else if sign == (exalted + 6) % 12 {
+            Dignity::Debilitated
+        } else if own.contains(&sign) {
+            Dignity::Own
+        } else {
+            Dignity::Neutral
+        };
+    }
     if let Some(exalted) = exaltation(id) {
         if sign == exalted {
             return Dignity::Exalted;
@@ -134,6 +153,12 @@ pub fn sign_of_body(chart: &Chart, id: BodyId) -> usize {
 /// The degree of a body in its sign, `[0, 30)`.
 pub fn degree_in_sign(chart: &Chart, id: BodyId) -> f64 {
     chart.body(id).longitude.rem_euclid(30.0)
+}
+
+/// The degree of a body in its sign as it moves: Rahu and Ketu move backwards, so 30° − degree.
+pub fn node_degree(chart: &Chart, id: BodyId) -> f64 {
+    let degree = degree_in_sign(chart, id);
+    if matches!(id, BodyId::Rahu | BodyId::Ketu) { 30.0 - degree } else { degree }
 }
 
 /// An odd sign: Aries, Gemini … (index 0, 2 …).
@@ -172,9 +197,9 @@ pub struct Strength<'a> {
     occupants: [Vec<BodyId>; 12],
 }
 
-/// The values of rules 1 to 5, in order. A greater value is stronger.
+/// The values of rules 1, 2, 3, 3b (negative count), 4 and 5, in order. A greater value is stronger.
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd)]
-struct SignKey(usize, usize, usize, bool, f64);
+struct SignKey(usize, usize, usize, i64, bool, f64);
 
 impl<'a> Strength<'a> {
     pub fn new(chart: &'a Chart) -> Self {
@@ -200,7 +225,8 @@ impl<'a> Strength<'a> {
         let exalted = self.occupants[sign].iter().filter(|p| dignity(self.chart, **p) == Dignity::Exalted).count();
         let lord = self.lord_of(sign, nested);
         let lord_sign = sign_of_body(self.chart, lord);
-        SignKey(self.occupants[sign].len(), aspect_count, exalted, is_odd(sign) != is_odd(lord_sign), degree_in_sign(self.chart, lord))
+        let debilitated = self.occupants[sign].iter().filter(|p| dignity(self.chart, **p) == Dignity::Debilitated).count();
+        SignKey(self.occupants[sign].len(), aspect_count, exalted, -(debilitated as i64), is_odd(sign) != is_odd(lord_sign), degree_in_sign(self.chart, lord))
     }
 
     fn lord_of(&self, sign: usize, nested: bool) -> BodyId {
@@ -216,13 +242,18 @@ impl<'a> Strength<'a> {
         }
         let a_wins = if nested {
             let simple = |id: BodyId, at: usize| {
-                (self.occupants[at].len(), dignity(self.chart, id) == Dignity::Exalted, degree_in_sign(self.chart, id))
+                (self.occupants[at].len(), dignity(self.chart, id) == Dignity::Exalted, node_degree(self.chart, id))
             };
             simple(a, sign_a).partial_cmp(&simple(b, sign_b)) != Some(std::cmp::Ordering::Less)
         } else {
             self.key(sign_a, true).partial_cmp(&self.key(sign_b, true)) != Some(std::cmp::Ordering::Less)
         };
         if a_wins { a } else { b }
+    }
+
+    /// The rule values of a sign, for diagnosis.
+    pub fn explain(&self, sign: usize) -> String {
+        format!("{:?}", self.key(sign, false))
     }
 
     /// The stronger lord of a sign (see the module notes).
@@ -233,6 +264,13 @@ impl<'a> Strength<'a> {
     /// The order of strength of two signs. `Greater` = `a` is stronger.
     pub fn compare(&self, a: usize, b: usize) -> std::cmp::Ordering {
         self.key(a, false).partial_cmp(&self.key(b, false)).unwrap_or(std::cmp::Ordering::Equal)
+    }
+
+    /// The order of strength of two signs for Moola dasa: as [`Self::compare`], but rules 3 and 3b (exalted and
+    /// debilitated planets) come before rule 2 (aspects). Measured on the development set.
+    pub fn compare_moola(&self, a: usize, b: usize) -> std::cmp::Ordering {
+        let reorder = |k: SignKey| (k.0, k.2, k.3, k.1, k.4, k.5);
+        reorder(self.key(a, false)).partial_cmp(&reorder(self.key(b, false))).unwrap_or(std::cmp::Ordering::Equal)
     }
 
     /// The stronger of two signs. `a` if they are equal.

@@ -151,23 +151,27 @@ Why the ⚠️ rows differ in the seconds: they magnify tiny differences.
     Sodhya pinda = rasi pinda + graha pinda. The Lagna is not a planet in these rules.
 - ⚠️ The 4 table entries were fitted on the same 12 charts. Confirm them on the development and hold-out sets. [R]
 
-## 12. Moola, Ashtottari, Kalachakra, Narayana and Sudasa dasa (0.1.4; found on the 12 committed sample charts only)
+## 12. Moola, Ashtottari, Kalachakra, Narayana and Sudasa dasa (0.1.4; corrected in 0.1.5 on the development set)
 
 The complete export has these 5 tables after Vimsottari, each with maha dasas and antardasas (no deeper levels). All
 lengths use true sidereal solar years (§8). On the sample, every maha dasa and antardasa name and date is the same as
 JHora's, except 1 Sudasa antardasa date (1 day; see Sudasa). Code: `more_dasas.rs`, `rasi_strength.rs`. [M]
-⚠️ Each rule below was found on the same 12 charts. Rules that no sample chart needed may be missing. Run the
-development and hold-out sets before the screens call these dasas verified. [R]
+0.1.5: the rules marked "(0.1.5)" were found on the 300 development charts with `tools/parity` bin `dasa_diag`
+(it refuses a hold-out set). Hold-out results (maha / antar): Moola 97.9 / 97.4 %, Narayana 98.8 / 92.0 %, Sudasa
+96.7 / 91.2 %, Ashtottari 100 / 100 %, Kalachakra 100 / 99.97 %. The open gaps are listed at the end of this section. [M]
 
 **Strength of signs** (Moola, Narayana, Sudasa). The first rule that differs decides: [M]
 1. More planets in the sign (Rahu and Ketu count).
 2. More of Jupiter, Mercury and the sign's lords (both lords for Sc and Aq) in the sign or aspecting it (rasi drishti).
-3. More exalted planets in the sign (Rahu and Ketu: no exaltation).
+3. More exalted planets in the sign.
+3b. Fewer debilitated planets in the sign (0.1.5).
 4. The stronger lord is in a sign of the other oddity.
 5. The stronger lord has the higher degree in its sign.
 - Stronger lord of Sc (Mars, Ketu) and Aq (Saturn, Rahu): if only one lord is in the sign, the other one. Else the lord
   in the stronger sign by rules 1–5. (Found from 3 charts; the Aq case of `d001-0037` decides it.)
 - Equal signs: the first one in the order of the calculation wins (for example the Sun's sign before the Moon's).
+- Dignity of Rahu and Ketu (0.1.5; for these rules, the Moola order and the years): Rahu exalted in Ge, debilitated in
+  Sg, own in Aq and Vi; Ketu exalted in Sg, debilitated in Ge, own in Sc and Pi.
 
 **Ashtottari** ("conditional nakshatra dasa"; JHora prints it for every chart). [M]
 - Lords and years: Sun 6, Moon 15, Mars 8, Merc 17, Sat 10, Jup 19, Rah 12, Ven 21 (108). Nakshatras from Ardra: Sun 4,
@@ -177,12 +181,14 @@ development and hold-out sets before the screens call these dasas verified. [R]
 - ⚠️ No sample chart has the Moon in Saturn's group (PSha, USha, Srav), where JHora could count Abhijit.
 
 **Moola** ("root of events"). [M]
-- Start sign: the stronger of the Sun's and the Moon's sign. Groups: the kendras from it, then the panapharas (odd start
-  sign) or the apoklimas (even start sign), then the third group. In each group: signs from the strongest. In a sign:
-  exalted, then own or moolatrikona, then other, then debilitated planets; then the higher degree (Rahu, Ketu: the
-  plain degree).
+- Start sign: the strongest of the Lagna's, the Sun's and the Moon's sign (JHora's settings use all three). For this
+  choice only, the Lagna counts as one more body in its sign (0.1.5). Groups: the kendras from it, then the panapharas
+  (odd start sign) or the apoklimas (even start sign), then the third group. In each group: signs from the strongest,
+  with rule 3 (exalted) and 3b (debilitated) before rule 2 (0.1.5). In a sign: exalted, then own or moolatrikona, then
+  other, then debilitated planets; then the higher degree (Rahu, Ketu: 30° − degree, because they move backwards;
+  0.1.5).
 - Years: n = signs from the planet to its moolatrikona (0–11; Rahu Aq, Ketu Sc). n = 0 → 12; else exalted +1,
-  debilitated −1 (not Rahu, Ketu). Years = |Vimsottari years − n|; 0 → the full Vimsottari years.
+  debilitated −1 (Rahu and Ketu too, with their dignity above; 0.1.5). Years = |Vimsottari years − n|; 0 → the full Vimsottari years.
 - From birth, no balance. Antardasas: the same order from the maha dasa planet; maha dasa years × antardasa years /
   the total of the 9. 9 maha dasas are printed.
 
@@ -209,9 +215,17 @@ development and hold-out sets before the screens call these dasas verified. [R]
 
 **Sudasa**. [M]
 - Groups: the kendras, panapharas and apoklimas from the Sree Lagna's sign. Each group starts at its strongest sign and
-  goes on in steps of 3 signs: forwards for an odd Sree Lagna sign, else backwards.
+  goes on in steps of 3 signs: forwards for an odd Sree Lagna sign, else backwards. Saturn in the Sree Lagna's sign:
+  forwards. Else Ketu there: the other direction (0.1.5; 300 of 300 development charts).
 - Years: as Narayana. The first dasa starts at birth and lasts (1 − Sree Lagna degree / 30) × its years.
 - Antardasas: 12 equal parts of the (first: shortened) dasa, from R = the stronger of the dasa sign and its 7th.
   Direction as Narayana, with R as the start sign.
 - The 1 failed date (`d001-0049`, 1941-12-14 against 12-15): Studio's Sree Lagna is 0.03″ smaller than JHora's, which
   moves later dates by about 100 s. It is the open Sree Lagna problem (§7), not a Sudasa rule.
+
+**Open gaps (0.1.5, development set).**
+- Sudasa: in about 20 of 300 charts, JHora starts the panaphara or apoklima group at a sign that is not the strongest by
+  these rules (often a weaker sign wins over Ar). The rule is not found yet.
+- Stronger lord of Sc and Aq when neither lord is in the sign: the rules above give JHora's lord in 327 of 350 cases.
+- Narayana and Sudasa antardasa direction when both Saturn and Ketu are in R and the start sign is odd: JHora goes
+  backwards in 20 rows and forwards in 10. The rule is not found yet.
