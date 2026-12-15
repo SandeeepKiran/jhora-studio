@@ -235,6 +235,47 @@ pub fn parse_dasa(text: &str, title_start: &str) -> Option<Vec<DasaPeriod>> {
     Some(periods)
 }
 
+/// Reads the block "Ashtakavarga of Rasi Chart:" of the complete export as named fields, with JHora's text:
+/// `Ashtakavarga.<row>.<sign>` (for example `Ashtakavarga.Su.Ar` = `4`, without the "*" mark) and
+/// `Ashtakavarga.<row>.<pinda>` (`Sodhya Pinda`, `Rasi Pinda`, `Graha Pinda`). Empty if the export has no such block.
+pub fn parse_ashtakavarga(text: &str) -> Vec<(String, String)> {
+    let lines: Vec<&str> = text.split('\n').map(|l| l.trim_end_matches('\r')).collect();
+    let Some(title) = lines.iter().position(|l| l.starts_with("Ashtakavarga of Rasi Chart:")) else {
+        return Vec::new();
+    };
+    let mut fields = Vec::new();
+    let mut pinda_names: Vec<&str> = Vec::new();
+    let mut blank_lines = 0;
+    for line in lines.iter().skip(title + 1) {
+        if line.trim().is_empty() {
+            blank_lines += 1;
+            if blank_lines > 2 {
+                break;
+            }
+            continue;
+        }
+        if line.contains("Pinda") {
+            pinda_names = ["Sodhya Pinda", "Rasi Pinda", "Graha Pinda"].into_iter().filter(|n| line.contains(n)).collect();
+            continue;
+        }
+        let words: Vec<&str> = line.split_whitespace().collect();
+        let Some((row, values)) = words.split_first() else { continue };
+        if !["As", "Su", "Mo", "Ma", "Me", "Ju", "Ve", "Sa"].contains(row) {
+            continue;
+        }
+        if values.len() == 12 && pinda_names.is_empty() {
+            for (sign, value) in SIGNS.iter().zip(values) {
+                fields.push((format!("Ashtakavarga.{row}.{sign}"), value.trim_end_matches('*').to_string()));
+            }
+        } else if values.len() == pinda_names.len() {
+            for (name, value) in pinda_names.iter().zip(values) {
+                fields.push((format!("Ashtakavarga.{row}.{name}"), value.to_string()));
+            }
+        }
+    }
+    fields
+}
+
 pub const SIGNS: [&str; 12] = ["Ar", "Ta", "Ge", "Cn", "Le", "Vi", "Li", "Sc", "Sg", "Cp", "Aq", "Pi"];
 
 /// 0 = Aries.
@@ -292,5 +333,15 @@ mod tests {
         assert_eq!(parse_longitude("0 Ar 00' 00.00\""), Some(0));
         assert_eq!(parse_longitude("16 Pi 29' 49.9\""), None);
         assert_eq!(parse_longitude("31 Pi 29' 49.94\""), None);
+    }
+
+    #[test]
+    fn reads_the_ashtakavarga_block() {
+        let text = "Ashtakavarga of Rasi Chart:\r\n\r\n      Ar  Ta  Ge  Cn  Le  Vi  Li  Sc  Sg  Cp  Aq  Pi\r\nAs   5   5   2*  4   4   4   4   6   3   6   3   3 \r\n\r\n      Sodhya Pinda  Rasi Pinda  Graha Pinda\r\nAs           143          85           58\r\n\r\nPlanet  Shadbala\r\n";
+        let fields = parse_ashtakavarga(text);
+        assert_eq!(fields.len(), 15);
+        assert_eq!(fields[2], ("Ashtakavarga.As.Ge".to_string(), "2".to_string()));
+        assert_eq!(fields[12], ("Ashtakavarga.As.Sodhya Pinda".to_string(), "143".to_string()));
+        assert_eq!(fields[14], ("Ashtakavarga.As.Graha Pinda".to_string(), "58".to_string()));
     }
 }

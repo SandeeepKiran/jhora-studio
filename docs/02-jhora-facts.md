@@ -4,7 +4,7 @@
 Every rule here was found by measurement against JHora's own text export, on 300 generated (fake) charts,
 and then confirmed on 200 hold-out charts that were not used for fixing. Never on JHora's code.
 
-**[M]** = measured on the answer key. **[S]** = from the open-source Swiss Ephemeris code (AGPL), which JHora ships.
+**[M]** = measured on the answer key. **[S]** = from the open-source Swiss Ephemeris code (AGPL), which JHora ships. **[R]** = reasoned or derived, not measured.
 
 ## 1. Time
 
@@ -130,3 +130,23 @@ Why the ⚠️ rows differ in the seconds: they magnify tiny differences.
 
 - Moon: 0.01″ in about 16 % of charts (both signs, all eras). Cause not found (TT→TDB is off in both versions). [M]
 - Lagna and ayanamsa: 0.01″ in 1–2 % of charts (rounding at the last digit). [M]
+
+## 11. Ashtakavarga of the Rasi chart (0.1.2; measured on the 12 committed sample charts only)
+
+- Export block "Ashtakavarga of Rasi Chart:": rows As, Su, Mo, Ma, Me, Ju, Ve, Sa; columns Ar … Pi. "*" marks the sign
+  of the row's own body. Then the table "Sodhya Pinda, Rasi Pinda, Graha Pinda" for the same 8 rows. [M]
+- The export has no sarva row. Studio's "Total" row is the sum of the 7 planet rows (337 points). [R]
+- Benefic places: the classical tables, with these 4 entries that JHora uses (found by a search on the sample): [M]
+  - Moon's row: from the Moon 1 3 6 7 9 10 11; from Mars 2 3 5 6 10 11; from Jupiter 1 2 4 7 8 10 11.
+  - Venus's row: from Mars 3 4 6 9 11 12.
+  - The totals stay the classical ones: As 49, Su 48, Mo 49, Ma 39, Me 54, Ju 56, Ve 52, Sa 39.
+- Pindas (all 288 values on the sample match with the first rules tried): [M]
+  - Trikona reduction: in each group of 3 trine signs, subtract the smallest value from each.
+  - Ekadhipatya reduction for the 5 sign pairs of one lord. A pair with a 0 after the trikona reduction, or with a
+    planet (Sun … Saturn) in both signs: no change. A planet in one sign: the empty sign becomes 0 if its value is the
+    same or less, else it gets the value of the occupied sign. No planet in either sign: equal values both become 0;
+    else both get the smaller value.
+  - Rasi pinda = Σ points × sign multiplier (Ar 7, Ta 10, Ge 8, Cn 4, Le 10, Vi 5, Li 7, Sc 8, Sg 9, Cp 5, Aq 11, Pi 12).
+    Graha pinda = Σ over Sun … Saturn of the points in the planet's sign × (Su 5, Mo 5, Ma 8, Me 5, Ju 10, Ve 7, Sa 5).
+    Sodhya pinda = rasi pinda + graha pinda. The Lagna is not a planet in these rules.
+- ⚠️ The 4 table entries were fitted on the same 12 charts. Confirm them on the development and hold-out sets. [R]

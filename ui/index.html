@@ -83,7 +83,28 @@
           </section>
           <section class="bav" tabindex="0" aria-labelledby="bav-heading">
             <h2 id="bav-heading">D-1 of the Natal Chart</h2>
-            <p class="not-available"><strong>Not built yet.</strong> Bhinna and sarva ashtakavarga.</p>
+            <p class="legend">Ashtakavarga of the Rasi chart. <span aria-hidden="true">*</span> = the sign of the row's own body. Total = sarva ashtakavarga (the 7 planets).</p>
+            <div class="table-wrap">
+              <table class="bav-table">
+                <caption class="visually-hidden">Bhinna and sarva ashtakavarga: points in each sign</caption>
+                <thead><tr id="bav-head"></tr></thead>
+                <tbody id="bav-rows"></tbody>
+              </table>
+            </div>
+            <div class="table-wrap">
+              <table class="bav-table pinda-table">
+                <caption class="visually-hidden">Pindas of each ashtakavarga</caption>
+                <thead>
+                  <tr>
+                    <th scope="col"><span class="visually-hidden">Row</span></th>
+                    <th scope="col" class="num">Sodhya Pinda</th>
+                    <th scope="col" class="num">Rasi Pinda</th>
+                    <th scope="col" class="num">Graha Pinda</th>
+                  </tr>
+                </thead>
+                <tbody id="pinda-rows"></tbody>
+              </table>
+            </div>
           </section>
         </div>
         <section tabindex="0" class="panel" data-panel="basics/houses" aria-labelledby="houses-heading">

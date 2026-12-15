@@ -1,5 +1,6 @@
 //! The pass rules. Written before the first comparison (maintainer's decision, 2026-11-04):
 //! - Names, signs, nakshatras, padas, dates and other words: the same text.
+//! - Counts (ashtakavarga points and pindas): the same text only (added 2026-12-14; stricter, not wider).
 //! - Numbers (longitudes to 0.01″, percentages, times): the same text, or 1 unit in the last printed digit.
 //! - Every result also says if the text is exactly the same, so the exact-match rate is reported separately.
 //!
@@ -18,6 +19,10 @@ pub enum Outcome {
 pub fn compare(name: &str, expected: &str, actual: &str) -> Outcome {
     if expected == actual {
         return Outcome::Exact;
+    }
+    // Ashtakavarga points and pindas are counts, not measurements: only the same text passes.
+    if name.starts_with("Ashtakavarga.") {
+        return Outcome::Fail;
     }
     let within_one = if name.ends_with(".longitude") {
         circular_within_one(answer_key::parse_longitude(expected), answer_key::parse_longitude(actual), 360 * 3600 * 100)
