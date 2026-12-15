@@ -19,7 +19,13 @@ const SUB_TABS = {
   ],
 };
 
-const state = { screens: null, tab: "basics", sub: { basics: "keyinfo", dasas: "nakshatra" }, openPeriod: null };
+const state = {
+  screens: null,
+  tab: "basics",
+  sub: { basics: "keyinfo", dasas: "nakshatra" },
+  // For each Dasas sub-tab: the selected dasa (its name) and the open maha dasa (index or null).
+  dasa: { nakshatra: { name: null, open: null }, rasi: { name: null, open: null }, other: { name: null, open: null } },
+};
 
 const $ = (id) => document.getElementById(id);
 
@@ -53,7 +59,8 @@ async function run(action) {
 
 function openScreens(screens) {
   state.screens = screens;
-  state.openPeriod = state.pendingPeriod ?? null;
+  for (const group of Object.values(state.dasa)) group.open = null;
+  state.dasa.nakshatra.open = state.pendingPeriod ?? null;
   state.pendingPeriod = null;
   $("start").hidden = true;
   $("app").hidden = false;
@@ -184,16 +191,50 @@ function periodLine(period, onOpen) {
   return row;
 }
 
-function renderDasa() {
-  const view = $("dasa-view");
+const STATUS_NOTES = {
+  verified: "Dates: checked against JHora on 300 generated charts. Times: they can differ from JHora by a few seconds.",
+  approximate:
+    "≈ Approximate. The rules of this dasa were found on 12 sample charts only. There, the dates match JHora " +
+    "(Sudasa: 1 antardasa date of 1,728 is 1 day off, because of the Sree Lagna). " +
+    "The larger test sets (300 and 200 charts) were not run yet. Times: they can differ from JHora by a few seconds.",
+};
+
+function dasaTables(group) {
+  const all = [state.screens.vimsottari, ...(state.screens.other_dasas || [])];
+  return all.filter((table) => table.group === group);
+}
+
+function renderDasa(group) {
+  const view = $(`dasa-view-${group}`);
   view.replaceChildren();
-  const table = state.screens.vimsottari;
+  const tables = dasaTables(group);
+  if (!tables.length) return;
+  const choice = state.dasa[group];
+  const table = tables.find((t) => t.name === choice.name) || tables[0];
+  const redraw = () => renderDasa(group);
+
   const toolbar = element("div", { class: "dasa-toolbar" });
-  if (state.openPeriod !== null) {
+  if (tables.length > 1) {
+    const label = element("label", { class: "dasa-choice" }, "Dasa: ");
+    const select = element("select");
+    for (const option of tables) {
+      const item = element("option", { value: option.name }, option.name);
+      if (option === table) item.selected = true;
+      select.append(item);
+    }
+    select.addEventListener("change", () => {
+      choice.name = select.value;
+      choice.open = null;
+      redraw();
+    });
+    label.append(select);
+    toolbar.append(label);
+  }
+  if (choice.open !== null) {
     const back = element("button", { type: "button" }, "< Back to the maha dasas");
     back.addEventListener("click", () => {
-      state.openPeriod = null;
-      renderDasa();
+      choice.open = null;
+      redraw();
     });
     toolbar.append(back);
   }
@@ -203,16 +244,16 @@ function renderDasa() {
 
   const list = element("table", { class: "dasa-table" });
   const body = element("tbody");
-  if (state.openPeriod === null) {
+  const period = choice.open === null ? null : table.periods[choice.open];
+  if (!period) {
     view.append(element("p", { class: "dasa-subtitle" }, "Maha Dasas:"));
-    table.periods.forEach((period, index) =>
-      body.append(periodLine(period, () => {
-        state.openPeriod = index;
-        renderDasa();
+    table.periods.forEach((item, index) =>
+      body.append(periodLine(item, () => {
+        choice.open = index;
+        redraw();
       })),
     );
   } else {
-    const period = table.periods[state.openPeriod];
     const head = element("table", { class: "dasa-table" });
     const headBody = element("tbody");
     headBody.append(periodLine({ ...period, lord: `${period.lord} MD` }, null));
@@ -223,12 +264,10 @@ function renderDasa() {
   }
   list.append(body);
   view.append(list);
-  view.append(
-    element("p", { class: "note" }, "Dates: checked against JHora on 300 generated charts. Times: they can differ from JHora by a few seconds."),
-  );
+  view.append(element("p", { class: `note status-${table.status}` }, STATUS_NOTES[table.status] || ""));
   const help = element("ul", { class: "dasa-help note" });
   help.append(element("li", {}, "Want to divide a period further? Select its lord."));
-  help.append(element("li", {}, "Deeper levels, the entry chart of a period and other dasas: not built yet."));
+  help.append(element("li", {}, "Deeper levels (below the antardasas), the entry chart of a period and the other JHora dasas: not built yet."));
   view.append(help);
 }
 
@@ -239,7 +278,7 @@ function renderAll() {
   renderBodies();
   renderNatal();
   renderAshtakavarga();
-  renderDasa();
+  for (const group of Object.keys(state.dasa)) renderDasa(group);
 }
 
 // ---- Settings ----

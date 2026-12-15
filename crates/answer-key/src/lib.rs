@@ -220,15 +220,25 @@ pub fn parse_dasa(text: &str, title_start: &str) -> Option<Vec<DasaPeriod>> {
             }
             break;
         }
-        let mut words: Vec<&str> = line.split_whitespace().collect();
+        // A Kalachakra name has two words, for example "Pi (Sata1)": join them.
+        let mut words: Vec<String> = Vec::new();
+        for word in line.split_whitespace() {
+            match words.last_mut() {
+                Some(last) if word.starts_with('(') => {
+                    last.push(' ');
+                    last.push_str(word);
+                }
+                _ => words.push(word.to_string()),
+            }
+        }
         if !line.starts_with(char::is_whitespace) {
             let lord = words.remove(0);
-            periods.push(DasaPeriod { lord: lord.to_string(), sub_periods: Vec::new() });
+            periods.push(DasaPeriod { lord, sub_periods: Vec::new() });
         }
         let current = periods.last_mut()?;
         for pair in words.chunks(2) {
             if let [lord, date] = pair {
-                current.sub_periods.push((lord.to_string(), date.to_string()));
+                current.sub_periods.push((lord.clone(), date.clone()));
             }
         }
     }

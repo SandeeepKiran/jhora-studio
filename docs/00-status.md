@@ -1,6 +1,44 @@
 # 00: Status
 
-**Updated:** 2026-12-15 · **Version:** 0.1.3 · **Stage:** engine core + answer key + first Basics and Dasas screens
+**Updated:** 2026-12-15 · **Version:** 0.1.4 · **Stage:** engine core + answer key + first Basics and Dasas screens
+
+## Full check on 2026-12-15 (300 development + 200 hold-out charts, frozen JHora answer keys)
+
+Pass = exact or 1 unit in the last printed digit. Hold-out / development:
+
+| Field | 0.1.0 | Now |
+|---|---|---|
+| Bhava Lagna, Hora Lagna (0.1.1) | 17 % / 10 % | 97.5 % / 97.5 % (dev 97.3 / 96.9) |
+| Gulika, Maandi (0.1.1) | 23 % / 22 % | 97.0 % / 96.0 % (dev 97.6 / 97.6) |
+| Ghati Lagna (0.1.1) | 6 % | 90.5 % (dev 87.1) |
+| Sree Lagna | 27 % | 27 % (not fixed) |
+| Ashtakavarga, all rows and pindas (0.1.2) | — | **100 %** (dev 100) |
+| Ashtottari maha / antar (0.1.4) | — | **100 % / 100 %** (dev 100 / 100) |
+| Kalachakra maha / antar (0.1.4) | — | 100 % / 99.97 % |
+| Narayana maha / antar (0.1.4) | — | 98.8 % / 85.5 % (dev 98.8 / 85.6) |
+| Sudasa maha / antar (0.1.4) | — | 90.0 % / 76.6 % (dev 89.8 / 77.0) |
+| Moola maha / antar (0.1.4) | — | 76.0 % / 62.0 % (dev 78.6 / 64.9) |
+
+- The 0.1.1 rows stay "approximate" on the screens. The ashtakavarga stays "verified".
+- Ashtottari: 30 development charts have the Moon in PSha, USha or Srav (the Abhijit question). All 30 pass.
+- The 0.1.4 dasas stay "approximate". Moola, Sudasa and Narayana need more work on the development set.
+
+## Done in 0.1.4 (2026-12-14; no JHora available: found and measured on the 12 committed sample charts only)
+
+- **5 more dasas** (`more_dasas.rs`, `rasi_strength.rs`, `02-jhora-facts.md` §12): Moola, Ashtottari, Kalachakra,
+  Narayana and Sudasa, with maha dasas and antardasas, as in JHora's complete export.
+- Shown on Dasas > Rasi dasas (Sudasa, Narayana) and Dasas > Other dasas (Moola, Ashtottari, Kalachakra), with a
+  "Dasa:" list. Status on the screen: approximate.
+- Sample results: every name and date the same as JHora's export, except 1 Sudasa antardasa date of 1 728 (1 day; it
+  comes from the known Sree Lagna gap). Moola 1 080 of 1 080, Ashtottari 864, Kalachakra 1 080 (+ 12 titles),
+  Narayana 1 872, Sudasa 1 871 of 1 872. The regression test checks them. It failed when a rule was broken on
+  purpose (Narayana antardasa direction: 100 failures; Moola years: 947 failures), so it can fail.
+- ⚠️ The rules (the strength of signs above all) were found on these same 12 charts, so this sample does not prove
+  them (`AGENTS.md` §8). Run the development (300) and hold-out (200) sets on Windows. Until then the screens say
+  "approximate". Known gaps: Ashtottari with the Moon in PSha/USha/Srav (Abhijit?) is not in the sample; the second
+  cycle of Narayana and Sudasa is not in the export.
+- **Deeper dasa levels: not built.** JHora's export has only maha dasas and antardasas, so a deeper level cannot be
+  checked against the answer key. It needs another JHora source (a picture or a copy of JHora's dasa screen).
 
 ## Done in 0.1.3 (2026-12-14): builds for every platform
 
@@ -77,7 +115,7 @@
 - Basics > Key Info: Rasi and D-9 charts (North Indian), the body table (every row has a status: verified,
   ≈ approximate, not built), the Natal Chart pane. Houses, Amsa rulers, KP: "Not built yet". D-1 ashtakavarga: built in 0.1.2.
 - Dasas > Nakshatra dasas: Vimsottari maha dasas with start and end date and time; select a lord for its antardasas.
-  Rasi dasas and Other dasas: "Not built yet".
+  Rasi dasas and Other dasas: built in 0.1.4 (approximate).
 - Themes (Follow the system, Daylight, Night, Parchment, High contrast) and text size, as in Jhora Kundli.
 - Pictures checked by eye: Basics, Dasas (maha dasas) and antardasas, Night theme, sample chart.
 
@@ -97,7 +135,7 @@
 2. **Not found yet:** the lords of the 4 fixed karanas; the "5 min sign" of the horas; the "Mahakala" lord of the kaala line;
    Kaala, Mrityu, Artha Prahara and Yama Ghantaka.
 3. **Not built yet:** Vighati, Varnada, Pranapada and Indu Lagna, Prana/Deha/Mrityu/Sookshma/Tri/Chatus/Pancha Sphuta,
-   V2–V12, Kunda, arudha padas, the Houses, Amsa rulers and KP sub-tabs, the ashtakavarga of the other divisional charts, the other dasas, deeper dasa levels.
+   V2–V12, Kunda, arudha padas, the Houses, Amsa rulers and KP sub-tabs, the ashtakavarga of the other divisional charts, JHora's dasas that are not in the export, deeper dasa levels.
 4. **Polar charts:** JHora prints Julian day 0 for a missing sunrise. Studio copies that. The maintainer decides if the
    screen must also warn (it is a JHora value, but it is not a real sunrise).
 5. **Dasa times** were checked on one chart only (2–4 s later than JHora's screen). Find a source for more charts.
@@ -107,7 +145,7 @@
 
 ## Next steps
 
-1. Re-run the development and hold-out sets on Windows (they also confirm the 0.1.2 ashtakavarga); then finish open problem 1 (Sree Lagna, Ghati Lagna).
+1. Re-run the development and hold-out sets on Windows (they also confirm the 0.1.2 ashtakavarga and the 0.1.4 dasas); then finish open problem 1 (Sree Lagna, Ghati Lagna).
 2. Find the rules of open problem 2 (more measurements; JHora's option texts help).
 3. Build the missing special points and the Basics sub-tabs (Houses, Amsa rulers, KP; need new JHora sources:
    these values are not in the text export). Houses: first get JHora's default house setting and a picture of

@@ -28,7 +28,7 @@ pub const VIMSOTTARI: [(&str, f64); 9] = [
 
 const TOTAL_YEARS: f64 = 120.0;
 /// The mean speed of the Sun, degrees per day. Only for first estimates.
-const SUN_SPEED: f64 = 0.985_6;
+pub(crate) const SUN_SPEED: f64 = 0.985_6;
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct Period {
@@ -44,7 +44,7 @@ pub struct Period {
 }
 
 /// The moment when the Sun has moved `degrees` (can be negative or more than 360) from where it was at `from`.
-fn sun_moved(swe: &Swe<'_>, from: f64, sun_at_from: f64, degrees: f64, ayanamsa: Ayanamsa) -> Result<f64, EngineError> {
+pub(crate) fn sun_moved(swe: &Swe<'_>, from: f64, sun_at_from: f64, degrees: f64, ayanamsa: Ayanamsa) -> Result<f64, EngineError> {
     let target = (sun_at_from + degrees).rem_euclid(360.0);
     let mut t = from + degrees / SUN_SPEED;
     for _ in 0..30 {
@@ -59,7 +59,7 @@ fn sun_moved(swe: &Swe<'_>, from: f64, sun_at_from: f64, degrees: f64, ayanamsa:
     Ok(t)
 }
 
-fn local(swe: &Swe<'_>, jd_ut: f64, chart: &Chart) -> LocalMoment {
+pub(crate) fn local(swe: &Swe<'_>, jd_ut: f64, chart: &Chart) -> LocalMoment {
     let gregorian = chart.birth.calendar == jhd::Calendar::Gregorian;
     let (year, month, day, hours) = swe.revjul(jd_ut + chart.birth.zone_hours_east / 24.0, gregorian);
     LocalMoment { year, month, day, hours }
