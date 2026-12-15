@@ -1,6 +1,25 @@
 # 00: Status
 
-**Updated:** 2026-12-15 · **Version:** 0.1.4 · **Stage:** engine core + answer key + first Basics and Dasas screens
+**Updated:** 2026-12-15 · **Version:** 0.1.5 · **Stage:** engine core + answer key + first Basics and Dasas screens
+
+## Done in 0.1.5 (2026-12-15): Moola, Sudasa and Narayana fixed on the development set
+
+Rules found on the 300 development charts (`02-jhora-facts.md` §12), then checked once on the 200 hold-out charts.
+Maha dasas / antardasas, hold-out:
+
+| Dasa | 0.1.4 | 0.1.5 |
+|---|---|---|
+| Moola | 76.0 / 62.0 % | **97.9 / 97.4 %** |
+| Sudasa | 90.0 / 76.6 % | **96.7 / 91.2 %** |
+| Narayana | 98.8 / 85.5 % | 98.8 / **92.0 %** |
+
+- Rahu and Ketu now have a dignity (exalted Ge / Sg). This changes the Moola order, the dasa years and the sign strength.
+- Moola: the Lagna also chooses the start sign; fewer debilitated planets make a sign stronger; Rahu and Ketu count
+  their degree backwards.
+- Sudasa: Saturn or Ketu in the Sree Lagna's sign changes the direction, as in Narayana.
+- New tool: `cargo run --release -p parity --bin dasa_diag -- <dev set> ephe <Moola|Narayana|Sudasa>` lists the charts
+  that differ (development sets only).
+- The screens still say "approximate" for these dasas: they are not 100 % yet. Open gaps: `02-jhora-facts.md` §12.
 
 ## Full check on 2026-12-15 (300 development + 200 hold-out charts, frozen JHora answer keys)
 

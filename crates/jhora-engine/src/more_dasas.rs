@@ -4,8 +4,8 @@
 //! Every period length is in "true sidereal solar years", as for Vimsottari (`dasa.rs`): a period of `y` years ends
 //! when JHora's sidereal Sun has moved `y × 360°` from where it was at the start.
 //!
-//! ⚠️ The rules were found on the 12 sample charts only (`docs/02-jhora-facts.md` §12). The development (300) and
-//! hold-out (200) sets were not run. So the screens show these dasas as "approximate".
+//! ⚠️ The rules were found on the 12 sample charts and corrected on the 300 development charts
+//! (`docs/02-jhora-facts.md` §12). They are not 100 % yet, so the screens show these dasas as "approximate".
 
 use serde::Serialize;
 use swisseph_sys as swe;
@@ -15,7 +15,7 @@ use crate::chart::{BodyId, Chart, LocalMoment, sidereal_planet};
 use crate::dasa::{local, sun_moved};
 use crate::ephemeris::{Ephemeris, Swe};
 use crate::rasi_strength::{
-    Dignity, Strength, degree_in_sign, dignity, exaltation, is_odd, is_odd_footed, moolatrikona, short_name,
+    Dignity, Strength, degree_in_sign, dignity, is_odd, is_odd_footed, moolatrikona, short_name,
     sign_of_body,
 };
 use crate::zodiac::{NAKSHATRA_ABBREVIATIONS, NAKSHATRA_SPAN, SIGN_ABBREVIATIONS, sign_of};
@@ -152,14 +152,14 @@ fn vimsottari_years(id: BodyId) -> f64 {
 }
 
 /// The Moola dasa years of a planet: count the signs from the planet to its moolatrikona sign (0 to 11; in the
-/// moolatrikona itself 12). Exalted: one more; debilitated: one less (not Rahu and Ketu). Take the count from the
+/// moolatrikona itself 12). Exalted: one more; debilitated: one less (Rahu and Ketu too). Take the count from the
 /// Vimsottari years. A negative result counts without its sign; 0 gives the full Vimsottari years.
 pub fn moola_years(chart: &Chart, id: BodyId) -> f64 {
     let sign = sign_of_body(chart, id);
     let mut count = (moolatrikona(id) + 12 - sign) % 12;
     if count == 0 {
         count = 12;
-    } else if exaltation(id).is_some() {
+    } else {
         match dignity(chart, id) {
             Dignity::Exalted => count += 1,
             Dignity::Debilitated => count -= 1,
@@ -172,30 +172,44 @@ pub fn moola_years(chart: &Chart, id: BodyId) -> f64 {
 }
 
 /// The order of the Moola dasa planets.
-/// 1. The start sign is the stronger of the signs of the Sun and the Moon.
+/// 1. The start sign is the strongest of the signs of the Lagna, the Sun and the Moon; the Lagna counts as one more
+///    body in its sign.
 /// 2. First the kendras from the start sign, then the panapharas (odd start sign) or the apoklimas (even start
 ///    sign), then the other group. In each group the signs go from the strongest to the weakest.
 /// 3. In a sign: exalted, then own or moolatrikona, then other, then debilitated planets; then the higher degree.
 pub fn moola_order(chart: &Chart) -> Vec<BodyId> {
     let strength = Strength::new(chart);
-    let start = strength.stronger(sign_of_body(chart, BodyId::Sun), sign_of_body(chart, BodyId::Moon));
+    let lagna = sign_of(chart.body(BodyId::Lagna).longitude);
+    // For the start sign, the Lagna counts as one more body in its sign.
+    let with_lagna = |a: usize, b: usize| {
+        let count = |s: usize| strength.occupants(s).len() + usize::from(s == lagna);
+        count(a).cmp(&count(b)).then_with(|| strength.compare_moola(a, b))
+    };
+    let stronger = |a: usize, b: usize| if with_lagna(a, b) == std::cmp::Ordering::Less { b } else { a };
+    let start = stronger(stronger(lagna, sign_of_body(chart, BodyId::Sun)), sign_of_body(chart, BodyId::Moon));
     let groups: [[usize; 4]; 3] =
         if is_odd(start) { [[0, 3, 6, 9], [1, 4, 7, 10], [2, 5, 8, 11]] } else { [[0, 3, 6, 9], [2, 5, 8, 11], [1, 4, 7, 10]] };
     let mut order = Vec::with_capacity(9);
     for group in groups {
         let mut signs: Vec<usize> =
             group.iter().map(|k| (start + k) % 12).filter(|s| !strength.occupants(*s).is_empty()).collect();
-        strength.sort(&mut signs);
+        signs.sort_by(|a, b| strength.compare_moola(*b, *a));
         for sign in signs {
             let mut planets = strength.occupants(sign).to_vec();
             planets.sort_by(|a, b| {
-                let key = |id: BodyId| (dignity(chart, id), degree_in_sign(chart, id));
+                let key = |id: BodyId| (dignity(chart, id), node_aware_degree(chart, id));
                 key(*b).partial_cmp(&key(*a)).unwrap_or(std::cmp::Ordering::Equal)
             });
             order.extend(planets);
         }
     }
     order
+}
+
+/// The degree of a body in its sign, counted the way it moves: Rahu and Ketu move backwards, so 30° − degree.
+fn node_aware_degree(chart: &Chart, id: BodyId) -> f64 {
+    let degree = degree_in_sign(chart, id);
+    if matches!(id, BodyId::Rahu | BodyId::Ketu) { 30.0 - degree } else { degree }
 }
 
 /// Moola dasa: the 9 planets in [`moola_order`], from birth, each for its [`moola_years`]. Antardasas: the same
@@ -289,8 +303,8 @@ pub fn rasi_years(chart: &Chart, strength: &Strength<'_>, sign: usize) -> f64 {
         return 12.0;
     }
     let count = match dignity(chart, lord) {
-        Dignity::Exalted if exaltation(lord).is_some() => count + 1,
-        Dignity::Debilitated if exaltation(lord).is_some() => count - 1,
+        Dignity::Exalted => count + 1,
+        Dignity::Debilitated => count - 1,
         _ => count,
     };
     count as f64
@@ -365,11 +379,16 @@ fn sree_lagna(chart: &Chart) -> f64 {
 
 /// The order of the Sudasa signs. The groups: the kendras, the panapharas and the apoklimas from the Sree Lagna.
 /// Each group starts at its strongest sign and goes on in steps of 3 signs: forwards for an odd Sree Lagna sign,
-/// backwards else.
+/// backwards else; Saturn in the Sree Lagna sign: forwards; else Ketu there reverses the direction.
 pub fn sudasa_order(chart: &Chart) -> Vec<usize> {
     let strength = Strength::new(chart);
     let sree = sign_of(sree_lagna(chart));
-    let forwards = is_odd(sree);
+    // Saturn in the Sree Lagna sign: forwards. Else Ketu there: reversed. (Measured on the development set.)
+    let forwards = if strength.contains(sree, BodyId::Saturn) {
+        true
+    } else {
+        is_odd(sree) != strength.contains(sree, BodyId::Ketu)
+    };
     let mut order = Vec::with_capacity(12);
     for group in 0..3 {
         let signs: Vec<usize> = (0..4).map(|k| (sree + group + 3 * k) % 12).collect();
