@@ -83,6 +83,27 @@ pub struct Screens {
     pub bodies: Vec<BodyRow>,
     pub natal: Vec<NatalLine>,
     pub vimsottari: DasaTable,
+    pub ashtakavarga: AshtakavargaTable,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct AshtakavargaLine {
+    /// "As", "Su" ... "Sa", or "Total" for the sarva ashtakavarga.
+    pub code: String,
+    /// The points, Aries to Pisces.
+    pub points: Vec<u8>,
+    /// The sign of the row's own body (JHora marks it with "*"). `None` for the total.
+    pub own_sign: Option<usize>,
+    /// Sodhya, rasi and graha pinda. `None` for the total.
+    pub pindas: Option<[u32; 3]>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct AshtakavargaTable {
+    pub signs: Vec<&'static str>,
+    /// The 8 bhinna rows (As, Su ... Sa), then the sarva row ("Total", the 7 planets only).
+    pub rows: Vec<AshtakavargaLine>,
+    pub status: Status,
 }
 
 /// JHora's body table rows in JHora's order, with the code in JHora's charts (empty = not in the charts).
@@ -251,7 +272,8 @@ pub fn build(ephemeris: &Ephemeris, chart: &Chart) -> Result<Screens, EngineErro
     let vimsottari = vimsottari_table(ephemeris, chart)?;
     let birth = &chart.birth;
     let chart_name = format!("{}, {}", birth.city, format::date(birth.year, birth.month, birth.day));
-    Ok(Screens { chart_name, bodies, natal, vimsottari })
+    let ashtakavarga = ashtakavarga_table(chart);
+    Ok(Screens { chart_name, bodies, natal, vimsottari, ashtakavarga })
 }
 
 fn row(lord: usize, start: &crate::chart::LocalMoment, end: &crate::chart::LocalMoment, sub_periods: Vec<DasaRow>) -> DasaRow {
@@ -282,3 +304,20 @@ fn vimsottari_table(ephemeris: &Ephemeris, chart: &Chart) -> Result<DasaTable, E
     })
 }
 
+
+fn ashtakavarga_table(chart: &Chart) -> AshtakavargaTable {
+    let values = crate::ashtakavarga::calculate(chart);
+    let mut rows: Vec<AshtakavargaLine> = values
+        .rows
+        .iter()
+        .map(|row| AshtakavargaLine {
+            code: row.code.to_string(),
+            points: row.points.to_vec(),
+            own_sign: Some(row.own_sign),
+            pindas: Some([row.sodhya_pinda, row.rasi_pinda, row.graha_pinda]),
+        })
+        .collect();
+    rows.push(AshtakavargaLine { code: "Total".into(), points: values.sarva.to_vec(), own_sign: None, pindas: None });
+    // Every point and pinda is equal to JHora's export on the 12 sample charts (`tools/parity`).
+    AshtakavargaTable { signs: SIGN_ABBREVIATIONS.to_vec(), rows, status: Status::Verified }
+}

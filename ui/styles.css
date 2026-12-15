@@ -550,6 +550,28 @@ tbody tr:nth-child(even) {
   padding-left: 1.2rem;
 }
 
+/* ---- Ashtakavarga (Key Info, D-1 pane) ---- */
+
+.bav-table th,
+.bav-table td {
+  padding-inline: 0.4rem;
+}
+
+.bav-table .own {
+  font-weight: 700;
+}
+
+.bav-table tr.total th,
+.bav-table tr.total td {
+  border-top: 2px solid var(--border);
+  font-weight: 700;
+}
+
+.pinda-table {
+  margin-top: 0.75rem;
+  width: auto;
+}
+
 /* ---- Wide windows: JHora's layout. The screen fills the window and each pane scrolls inside itself. ---- */
 
 @media (min-width: 70rem) {

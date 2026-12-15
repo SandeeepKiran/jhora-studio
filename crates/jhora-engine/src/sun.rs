@@ -6,12 +6,12 @@
 //! JHora's default (`SunriseDefinition=0`): "The center of Sun's disk is truly on the eastern horizon".
 //! Measured on 227 generated charts (|latitude| < 60°), from JHora's Janma Ghatis (±0.04 s):
 //! - the Sun's TRUE position (no aberration, no light deflection) of date, WITH nutation;
-//! - the centre of the disc at true altitude 0 as seen from the observer: the geocentric altitude
-//!   minus the Sun's horizontal parallax (8.794″ at 1 AU);
+//! - the centre of the disc at true altitude 0 as seen from the observer (topocentric, so with the Sun's parallax);
 //! - no refraction, and the observer's altitude above sea has no effect.
 //!
-//! Result: JHora minus engine = −0.002 s on average, largest difference 0.08 s.
-//! (The Swiss Ephemeris rise function gives 1.4 s earlier times: it uses the apparent position.)
+//! This is the Swiss Ephemeris rise function with `SEFLG_TRUEPOS`, the disc centre and no refraction, in its
+//! "slow method" (the method of JHora's version 2.02). (Without `SEFLG_TRUEPOS` it gives 1.4 s earlier times.)
+//! The search itself rounds the moment by up to 0.007 s; JHora's rounding is copied (see [`LAST_INTERVAL`]).
 
 use serde::Serialize;
 use swisseph_sys as swe;
@@ -47,61 +47,40 @@ pub struct VedicDay {
     pub next_sunrise: Option<f64>,
 }
 
-/// The Sun's horizontal parallax at 1 AU, in degrees.
-const SOLAR_PARALLAX: f64 = 8.794 / 3600.0;
+/// The last interval of JHora's rise and set search: 2 hours / 2¹⁹, in days (0.0137 s).
+///
+/// JHora's Swiss Ephemeris (2.02) finds a rise or set like the "slow method" of 2.10: it takes the Sun's altitude
+/// every 2 hours from the start moment, then halves the 2-hour interval that has the event, and gives the midpoint
+/// of the 20th interval (this one). So the answer can be up to half of it (0.0069 s) from the true moment, and which
+/// way it is off depends only on the start moment, modulo this interval. Measured on the 11 sample charts that have a sunrise
+/// (Bhava, Hora and Ghati Lagna magnify the sunrise 15–75 times): JHora's sunrise, sunset and next sunrise are
+/// reproduced to 0.0003 s when the starts are these:
+/// - sunrise: the birth + ½ interval − whole half days (a start of the same class as a moment that the search gave);
+/// - sunset: the sunrise that was found;
+/// - next sunrise: the birth moment.
+///
+/// The true moment (Newton iteration) gives the Gulika and the three lagnas 0.1–0.6″ off; this search gives them to 0.01″.
+pub const LAST_INTERVAL: f64 = 1.0 / 12.0 / 524_288.0;
 
-/// The true altitude (degrees) of the centre of the Sun for the observer.
-fn sun_altitude(swe: &Swe<'_>, jd_ut: f64, observer: &Observer) -> Result<f64, EngineError> {
-    let flags = swe::SEFLG_SWIEPH | swe::SEFLG_EQUATORIAL | swe::SEFLG_TRUEPOS;
-    let sun = swe.calc_ut(jd_ut, swe::SE_SUN, flags)?;
-    let hour_angle = (swe.sidereal_time(jd_ut) * 15.0 + observer.longitude - sun.longitude).to_radians();
-    let (phi, delta) = (observer.latitude.to_radians(), sun.latitude.to_radians());
-    let geocentric = (phi.sin() * delta.sin() + phi.cos() * delta.cos() * hour_angle.cos()).asin().to_degrees();
-    Ok(geocentric - SOLAR_PARALLAX / sun.distance * geocentric.to_radians().cos())
-}
-
-/// The moment near `estimate` when the true altitude of the Sun's centre is 0. Newton iteration.
-fn refine(swe: &Swe<'_>, estimate: f64, observer: &Observer) -> Result<f64, EngineError> {
-    let mut t = estimate;
-    let step = 1e-5;
-    for _ in 0..20 {
-        let value = sun_altitude(swe, t, observer)?;
-        let slope = (sun_altitude(swe, t + step, observer)? - sun_altitude(swe, t - step, observer)?) / (2.0 * step);
-        if slope.abs() < 1e-3 {
-            break;
-        }
-        let next = t - value / slope;
-        if (next - t).abs() < 1e-10 {
-            return Ok(next);
-        }
-        t = next;
-    }
-    Ok(t)
-}
-
-/// A first estimate from the Swiss Ephemeris rise function. It also tells if the event happens at all.
-fn estimate(swe: &Swe<'_>, start: f64, kind: i32, observer: &Observer) -> Result<Option<f64>, EngineError> {
+/// The first rise or set after `start`, found as JHora's Swiss Ephemeris finds it (see [`LAST_INTERVAL`]).
+/// `None` = the event does not happen within about a day (polar day or polar night).
+fn event(swe: &Swe<'_>, start: f64, kind: i32, observer: &Observer) -> Result<Option<f64>, EngineError> {
+    // The observer's height has no effect in JHora; pressure and temperature have none without refraction.
     let geo = [observer.longitude, observer.latitude, 0.0];
     let rule = swe::SE_BIT_DISC_CENTER | swe::SE_BIT_NO_REFRACTION | swe::SE_BIT_FORCE_SLOW_METHOD;
     swe.rise_trans(start, swe::SE_SUN, kind | rule, swe::SEFLG_TRUEPOS, geo, observer.pressure, observer.temperature)
 }
 
-fn event(swe: &Swe<'_>, start: f64, kind: i32, observer: &Observer) -> Result<Option<f64>, EngineError> {
-    match estimate(swe, start, kind, observer)? {
-        Some(t) => Ok(Some(refine(swe, t, observer)?)),
-        None => Ok(None),
-    }
-}
-
 /// Finds the last sunrise at or before `jd_ut`, the sunset after it, and the next sunrise.
 pub fn vedic_day(swe: &Swe<'_>, jd_ut: f64, _rule: SunriseRule, observer: &Observer) -> Result<VedicDay, EngineError> {
-    // The sunrise after (birth − 1 day) is the sunrise of the birth day or the day before.
-    let mut sunrise = event(swe, jd_ut - 1.0, swe::SE_CALC_RISE, observer)?;
+    // Half a day is a whole number of last intervals, so these starts all give the rounding that JHora gives.
+    let shifted = jd_ut + LAST_INTERVAL / 2.0;
+    let mut sunrise = event(swe, shifted - 1.0, swe::SE_CALC_RISE, observer)?;
     if let Some(first) = sunrise {
         if first > jd_ut {
             // That sunrise is after the birth. Search again one day earlier.
-            sunrise = event(swe, jd_ut - 2.0, swe::SE_CALC_RISE, observer)?;
-        } else if let Some(later) = event(swe, first + 0.001, swe::SE_CALC_RISE, observer)?
+            sunrise = event(swe, shifted - 2.0, swe::SE_CALC_RISE, observer)?;
+        } else if let Some(later) = event(swe, shifted - 0.5, swe::SE_CALC_RISE, observer)?
             && later <= jd_ut
         {
             sunrise = Some(later);
@@ -111,6 +90,6 @@ pub fn vedic_day(swe: &Swe<'_>, jd_ut: f64, _rule: SunriseRule, observer: &Obser
         return Ok(VedicDay { sunrise: None, sunset: None, next_sunrise: None });
     };
     let sunset = event(swe, rise, swe::SE_CALC_SET, observer)?;
-    let next_sunrise = event(swe, rise + 0.001, swe::SE_CALC_RISE, observer)?;
+    let next_sunrise = event(swe, jd_ut, swe::SE_CALC_RISE, observer)?;
     Ok(VedicDay { sunrise: Some(rise), sunset, next_sunrise })
 }

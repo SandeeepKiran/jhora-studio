@@ -35,6 +35,7 @@ with `<chart path>`, keeps a copy of the `jhora.ini` that made the set, and reco
 - Numbers with decimals (longitudes to 0.01″, percentages, clock times, ghatis): the same text **or 1 unit in the last
   printed digit**. The rule handles carries (59.99″ → 00.00″, 23:59:59 → 0:00:00).
 - A whole number inside a text (a day, a year, a pada) is a word: it must be the same.
+- Counts (ashtakavarga points and pindas, added 2026-12-14): the same text only. This rule is stricter, not wider.
 - The exact-match rate is reported next to the pass rate.
 - ⚠️ Never widen a rule to make a test pass. A field that the engine does not calculate is listed as "not built", never as a pass.
 

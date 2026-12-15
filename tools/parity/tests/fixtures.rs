@@ -17,6 +17,14 @@ const VERIFIED: &[&str] = &[
     "Rahu.longitude", "Ketu.longitude", "Moon.nakshatra", "Moon.pada", "Lagna.navamsa", "Sun.karaka", "Mercury.retrograde",
     "Dhooma.longitude", "Upaketu.longitude", "Bhrigu Bindu.longitude", "Beeja Sphuta.longitude", "Tithi Sphuta.longitude",
     "Gulika.rasi", "Maandi.rasi", "Vimsottari maha dasa lords",
+    // Pass on the sample since JHora's sunrise search is copied (`sun.rs`). Still "approximate" on the screens
+    // until the development and hold-out sets are run again.
+    "Gulika.longitude", "Maandi.longitude", "Bhava Lagna.longitude", "Hora Lagna.longitude", "Sunrise", "Sunset", "Janma Ghatis",
+    // Ashtakavarga of the Rasi chart: every point and every pinda (0.1.2).
+    "Ashtakavarga As points", "Ashtakavarga Su points", "Ashtakavarga Mo points", "Ashtakavarga Ma points",
+    "Ashtakavarga Me points", "Ashtakavarga Ju points", "Ashtakavarga Ve points", "Ashtakavarga Sa points",
+    "Ashtakavarga As pindas", "Ashtakavarga Su pindas", "Ashtakavarga Mo pindas", "Ashtakavarga Ma pindas",
+    "Ashtakavarga Me pindas", "Ashtakavarga Ju pindas", "Ashtakavarga Ve pindas", "Ashtakavarga Sa pindas",
 ];
 
 #[test]

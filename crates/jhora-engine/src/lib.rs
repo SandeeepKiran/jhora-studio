@@ -6,6 +6,7 @@
 //! - This crate has no UI code and no Tauri code.
 //! - A value that the engine cannot calculate is an error, never a guess.
 
+pub mod ashtakavarga;
 pub mod chart;
 pub mod dasa;
 pub mod delta_t;
