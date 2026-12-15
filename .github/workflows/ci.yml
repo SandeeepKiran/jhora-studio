@@ -1,0 +1,66 @@
+# Tests on every push to main and on every pull request (AGENTS.md §12: cargo test + cargo clippy).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the Linux libraries of Tauri
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libayatana-appindicator3-dev libsoup-3.0-dev
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Cache the ephemeris files
+        uses: actions/cache@v4
+        with:
+          path: ephe
+          key: ephe-ad0935c2-${{ hashFiles('tools/fetch-ephemeris.ps1', 'crates/jhora-engine/data/sefstars.txt') }}
+
+      - name: Fetch the ephemeris files
+        shell: pwsh
+        run: ./tools/fetch-ephemeris.ps1
+
+      # The regression test prints "NOT RUN" and passes without the files. That is not a pass (AGENTS.md §8).
+      - name: Check that the ephemeris files are there
+        shell: pwsh
+        run: if (-not (Test-Path ephe/sepl_18.se1)) { throw 'ephe/sepl_18.se1 is missing' }
+
+      - name: Test
+        run: cargo test --workspace --locked
+
+      # tools/jhora-oracle has Windows-only code. On Linux and macOS it gives 4 dead-code warnings (expected).
+      # So warnings fail the job on Windows only.
+      - name: Clippy (warnings are errors)
+        if: runner.os == 'Windows'
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      - name: Clippy
+        if: runner.os != 'Windows'
+        run: cargo clippy --workspace --all-targets --locked

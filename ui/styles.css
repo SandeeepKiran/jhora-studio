@@ -519,6 +519,11 @@ tbody tr:nth-child(even) {
   font-weight: 600;
 }
 
+/* A phone is narrower than the dasa table. The table then scrolls inside its pane, not the whole screen. */
+.dasa-panel {
+  overflow-x: auto;
+}
+
 .dasa-table {
   width: auto;
   font-size: 1.05rem;
@@ -537,6 +542,13 @@ tbody tr:nth-child(even) {
 .dasa-table .time,
 .dasa-table .dash {
   color: var(--muted);
+}
+
+@media (max-width: 30rem) {
+  .dasa-table th,
+  .dasa-table td {
+    padding: 0.15rem 0.3rem;
+  }
 }
 
 .dasa-help {

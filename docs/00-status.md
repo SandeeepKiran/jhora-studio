@@ -1,6 +1,27 @@
 # 00: Status
 
-**Updated:** 2026-12-14 · **Version:** 0.1.4 · **Stage:** engine core + answer key + first Basics and Dasas screens
+**Updated:** 2026-12-15 · **Version:** 0.1.4 · **Stage:** engine core + answer key + first Basics and Dasas screens
+
+## Full check on 2026-12-15 (300 development + 200 hold-out charts, frozen JHora answer keys)
+
+Pass = exact or 1 unit in the last printed digit. Hold-out / development:
+
+| Field | 0.1.0 | Now |
+|---|---|---|
+| Bhava Lagna, Hora Lagna (0.1.1) | 17 % / 10 % | 97.5 % / 97.5 % (dev 97.3 / 96.9) |
+| Gulika, Maandi (0.1.1) | 23 % / 22 % | 97.0 % / 96.0 % (dev 97.6 / 97.6) |
+| Ghati Lagna (0.1.1) | 6 % | 90.5 % (dev 87.1) |
+| Sree Lagna | 27 % | 27 % (not fixed) |
+| Ashtakavarga, all rows and pindas (0.1.2) | — | **100 %** (dev 100) |
+| Ashtottari maha / antar (0.1.4) | — | **100 % / 100 %** (dev 100 / 100) |
+| Kalachakra maha / antar (0.1.4) | — | 100 % / 99.97 % |
+| Narayana maha / antar (0.1.4) | — | 98.8 % / 85.5 % (dev 98.8 / 85.6) |
+| Sudasa maha / antar (0.1.4) | — | 90.0 % / 76.6 % (dev 89.8 / 77.0) |
+| Moola maha / antar (0.1.4) | — | 76.0 % / 62.0 % (dev 78.6 / 64.9) |
+
+- The 0.1.1 rows stay "approximate" on the screens. The ashtakavarga stays "verified".
+- Ashtottari: 30 development charts have the Moon in PSha, USha or Srav (the Abhijit question). All 30 pass.
+- The 0.1.4 dasas stay "approximate". Moola, Sudasa and Narayana need more work on the development set.
 
 ## Done in 0.1.4 (2026-12-14; no JHora available: found and measured on the 12 committed sample charts only)
 
@@ -18,6 +39,15 @@
   cycle of Narayana and Sudasa is not in the export.
 - **Deeper dasa levels: not built.** JHora's export has only maha dasas and antardasas, so a deeper level cannot be
   checked against the answer key. It needs another JHora source (a picture or a copy of JHora's dasa screen).
+
+## Done in 0.1.3 (2026-12-14): builds for every platform
+
+- GitHub Actions: tests and clippy on Linux, Windows and macOS for every push to `main` and every pull request.
+- Installers as workflow artifacts: Windows x64 and ARM64 (NSIS), macOS universal (`.dmg`), Linux x64 and ARM64
+  (`.deb`, `.rpm`, `.AppImage`), Android ARM64 (debug `.apk`). Not code-signed. Details: [`06-builds.md`](06-builds.md).
+- The frame code moved from `src-tauri/src/main.rs` to `lib.rs`, so that Android can start it. No change on the desktop.
+- Narrow screens: the dasa table scrolls inside its pane.
+- Android is not usable yet: the app does not find the ephemeris files there (`06-builds.md` §4).
 
 ## Done in 0.1.2 (2026-12-14; no JHora available: measured on the 12 committed sample charts only)
 
@@ -111,7 +141,7 @@
 5. **Dasa times** were checked on one chart only (2–4 s later than JHora's screen). Find a source for more charts.
 6. **Accessibility checks** (zoom 200/300 %, keyboard, Narrator, contrast, 48 px): NOT RUN yet.
 7. **The answer key is small.** 300 + 200 charts (maintainer's choice for the first run). Grow it to thousands.
-8. **Install:** the NSIS installer (per user, no admin) is configured but not built or tested.
+8. **Install:** CI builds the installers for every platform (`06-builds.md`). They are not signed and not tested by hand yet.
 
 ## Next steps
 
